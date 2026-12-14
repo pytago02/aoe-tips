@@ -47,6 +47,7 @@ Trang **Tùy chỉnh** gồm:
 | Màu chữ | Bảng màu dựng sẵn, hoặc tự chọn màu cho từng loại dòng |
 | Hiển thị | Góc màn hình, tự ẩn sau N phút, ẩn/hiện dòng đặc điểm và dòng nâng cấp |
 | Phím game | Tự bật F4 / F11 khi vào trận |
+| Cửa sổ game | Toàn màn hình (đổi độ phân giải) · Cửa sổ nhỏ (bằng game) · Cửa sổ vừa màn hình · Toàn màn hình không viền; giữ tỉ lệ khung hình. Hai chế độ cuối kéo giãn hình game mà không đổi độ phân giải của máy. Ghi vào `ddraw.ini` của cnc-ddraw có sẵn trong bản XArena; Alt+Enter trong game chuyển cửa sổ ↔ không viền |
 
 Trang **Tính năng** (mỗi mục đều bật/tắt được):
 

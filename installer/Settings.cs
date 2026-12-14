@@ -180,6 +180,101 @@ class Cfg
     }
 }
 
+// ---------------------------------------------------------------- chế độ cửa sổ của game (ddraw.ini của cnc-ddraw, XArena có sẵn)
+static class WinMode
+{
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    static extern int GetPrivateProfileString(string sec, string key, string def, StringBuilder buf, int size, string file);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+    static extern bool WritePrivateProfileString(string sec, string key, string val, string file);
+
+    // mục riêng theo tên exe sẽ ghi đè [ddraw] nếu có khoá windowed/fullscreen/maintas
+    static readonly string[] GameSections = { "empiresx", "EMPIRESX_HD", "EMPIRESX_HDR", "empires" };
+    public static string[] Names { get { return UI.En
+        ? new[] { "Fullscreen (changes resolution)", "Window, game size", "Window, fit screen", "Borderless fullscreen" }
+        : new[] { "Toàn màn hình (đổi độ phân giải)", "Cửa sổ nhỏ (bằng game)", "Cửa sổ vừa màn hình", "Toàn màn hình không viền" }; } }
+
+    static string File_(string gameDir) { return Path.Combine(gameDir ?? "", "ddraw.ini"); }
+    public static bool Available(string gameDir)
+    {
+        return !string.IsNullOrEmpty(gameDir) && File.Exists(File_(gameDir)) && File.Exists(Path.Combine(gameDir, "ddraw.dll"));
+    }
+    static string Get(string file, string sec, string key)
+    {
+        var sb = new StringBuilder(64);
+        GetPrivateProfileString(sec, key, "\u0001", sb, sb.Capacity, file);
+        string v = sb.ToString();
+        return v == "\u0001" ? null : v.Trim();
+    }
+    // giá trị thật cnc-ddraw dùng: mục của game (nếu có) ghi đè [ddraw]
+    static bool Flag(string file, string key)
+    {
+        string v = Get(file, "ddraw", key);
+        foreach (var s in GameSections) { string v2 = Get(file, s, key); if (v2 != null) { v = v2; break; } }
+        return v != null && (v.Equals("true", StringComparison.OrdinalIgnoreCase) || v == "1" || v.Equals("yes", StringComparison.OrdinalIgnoreCase));
+    }
+    static void Set(string file, string key, bool on) { Set(file, key, on ? "true" : "false"); }
+    static void Set(string file, string key, string v)
+    {
+        if (!WritePrivateProfileString("ddraw", key, v, file))
+            throw new IOException(UI.S("Không ghi được ddraw.ini (lỗi ", "Could not write ddraw.ini (error ") + System.Runtime.InteropServices.Marshal.GetLastWin32Error() + ").");
+        foreach (var s in GameSections) if (Get(file, s, key) != null) WritePrivateProfileString(s, key, v, file);
+    }
+
+    // mode: 0 = toàn màn hình thật (đổi độ phân giải máy), 1 = cửa sổ bằng độ phân giải game,
+    //       2 = cửa sổ có viền kéo giãn vừa màn hình, 3 = toàn màn hình không viền (kéo giãn, không đổi độ phân giải);
+    // aspect: giữ tỉ lệ khung hình khi kéo giãn (maintas)
+    public static int Load(string gameDir, out bool aspect)
+    {
+        aspect = true;
+        if (!Available(gameDir)) return 0;
+        string f = File_(gameDir);
+        aspect = Flag(f, "maintas");
+        if (!Flag(f, "windowed")) return 0;
+        if (Flag(f, "fullscreen")) return 3;
+        int w; int.TryParse(Get(f, "ddraw", "width"), out w);
+        return w > 0 ? 2 : 1;
+    }
+
+    const int WS_OVERLAPPEDWINDOW = 0x00CF0000;
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    struct RECT { public int L, T, R, B; }
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool AdjustWindowRectEx(ref RECT r, int style, bool menu, int exStyle);
+
+    // cửa sổ có thanh tiêu đề, lớn nhất mà vẫn nằm trọn trong màn hình (trừ taskbar): trả về vị trí cửa sổ + cỡ vùng hình.
+    // Không cho cửa sổ tràn ra ngoài màn hình (kể cả viền ẩn): cnc-ddraw tính toạ độ chuột theo vị trí cửa sổ,
+    // posX âm làm chuột không chạm được mép trái của game nên không cuộn bản đồ sang trái được.
+    static Rectangle FitScreen()
+    {
+        var wa = Screen.PrimaryScreen.WorkingArea;
+        var r = new RECT();
+        AdjustWindowRectEx(ref r, WS_OVERLAPPEDWINDOW, false, 0);
+        int top = -r.T, side = -r.L, bottom = r.B;
+        if (top < 20 || side < 0 || bottom < 0) { top = SystemInformation.CaptionHeight + 8; side = bottom = 8; }
+        return new Rectangle(wa.Left, wa.Top, wa.Width - 2 * side, wa.Height - top - bottom);
+    }
+
+    public static void Save(string gameDir, int mode, bool aspect)
+    {
+        string f = File_(gameDir);
+        Set(f, "windowed", mode != 0);
+        Set(f, "fullscreen", mode == 3);
+        Set(f, "maintas", aspect);
+        // Alt+Enter: chuyển cửa sổ <-> không viền, không đổi độ phân giải của máy
+        Set(f, "toggle_borderless", mode != 0);
+        if (mode == 2) {
+            var c = FitScreen();
+            Set(f, "width", c.Width.ToString()); Set(f, "height", c.Height.ToString());
+            Set(f, "posX", c.X.ToString()); Set(f, "posY", c.Y.ToString());
+            Set(f, "border", true); Set(f, "resizable", true);
+        } else {
+            Set(f, "width", "0"); Set(f, "height", "0");
+            Set(f, "posX", "-32000"); Set(f, "posY", "-32000");   // giữa màn hình
+        }
+    }
+}
+
 // ---------------------------------------------------------------- đọc file tips (giống mod)
 class TipsCiv
 {
@@ -394,7 +489,10 @@ class SettingsPage : Panel
     bool loading;
     string loadedDir;
     RadioList levels;
-    DropDown cbFont, cbSize, cbCorner, cbHide, cbWidth, cbPalette, cbCiv, cbLang;
+    DropDown cbFont, cbSize, cbCorner, cbHide, cbWidth, cbPalette, cbCiv, cbLang, cbWin;
+    int winMode, winLoaded;   // chế độ cửa sổ đang chọn / đọc được từ ddraw.ini
+    bool winAspect, aspectLoaded;
+    Switch tAspect;
     DropDown[] cbKey = new DropDown[4];
     Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tHideDone, tEnemy, tMap;
     Swatch[] sw = new Swatch[5];
@@ -429,6 +527,11 @@ class SettingsPage : Panel
         look.Add(new Row(W, "\uE8F1", UI.S("Cấp độ hướng dẫn", "Guide level"),
             UI.S("Trong trận: Shift + phím Đổi góc để đổi nhanh", "In a match: Shift + the Move corner key to switch"), null, levels, false), 0);
 
+        look.Add(new Section(UI.S("Cửa sổ game", "Game window"), W), 18);
+        cbWin = new DropDown(240); look.Add(new Row(W, "", UI.S("Chế độ hiển thị", "Display mode"),
+            UI.S("Alt+Enter: cửa sổ ↔ không viền", "Alt+Enter: window ↔ borderless"), cbWin), 6);
+        tAspect = new Switch(); look.Add(new Row(W, "\uE799", UI.S("Giữ tỉ lệ khung hình", "Keep aspect ratio"),
+            UI.S("Khi kéo giãn: tắt thì hình lấp kín (bị bè ngang)", "When stretched: off fills it all (looks wider)"), tAspect), 4);
         look.Add(new Section(UI.S("Chữ", "Text"), W), 18);
         cbFont = new DropDown(180); look.Add(new Row(W, "\uE8D2", "Font", null, cbFont), 6);
         cbSize = new DropDown(130); look.Add(new Row(W, "\uE8E9", UI.S("Cỡ chữ", "Font size"), UI.S("Tự động: theo độ phân giải màn hình", "Auto: follows the screen resolution"), cbSize), 4);
@@ -514,6 +617,9 @@ class SettingsPage : Panel
         cbHide.Items.Add(UI.S("Không tự ẩn", "Never")); for (int i = 1; i < HideMin.Length; i++) cbHide.Items.Add(UI.S("Sau " + HideMin[i] + " phút", "After " + HideMin[i] + " min"));
         cbPalette.Items.AddRange(Cfg.PaletteName); cbPalette.Items.Add(UI.S("Tùy chọn", "Custom"));
         cbLang.Items.AddRange(new[] { "Tiếng Việt", "English" });
+        cbWin.Items.AddRange(WinMode.Names);
+        cbWin.SelectedIndexChanged += delegate { if (!loading) winMode = Math.Max(0, cbWin.SelectedIndex); };
+        tAspect.Changed += delegate { if (!loading) winAspect = tAspect.On; };
         foreach (var cb in cbKey) foreach (var k in Cfg.KeyOpts) cb.Items.Add("F" + k);
 
         EventHandler ch = delegate { if (!loading) Read(); };
@@ -557,6 +663,9 @@ class SettingsPage : Panel
         loadedDir = dir;
         cfg = Cfg.Load(dir);
         preview.Cfg = cfg;
+        winMode = winLoaded = WinMode.Load(dir, out winAspect);
+        aspectLoaded = winAspect;
+        cbWin.Enabled = tAspect.Enabled = WinMode.Available(dir);
         docs.Clear();
         loading = true;
         int keep = cbCiv.SelectedIndex;
@@ -595,6 +704,7 @@ class SettingsPage : Panel
         cbPalette.SelectedIndex = PalIndex();
         tOnlyAge.On = cfg.OnlyAge != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0;
         cbLang.SelectedIndex = cfg.Lang;
+        cbWin.SelectedIndex = winMode; tAspect.On = winAspect;
         int[] keys = { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
         for (int i = 0; i < 4; i++) cbKey[i].SelectedIndex = Math.Max(0, Array.IndexOf(Cfg.KeyOpts, keys[i]));
         loading = false;
@@ -646,6 +756,16 @@ class SettingsPage : Panel
             var ks = new HashSet<int> { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
             if (ks.Count < 4) throw new Exception(UI.S("Mỗi phím tắt phải là một phím khác nhau (trang Tính năng).", "Each hotkey must be a different key (Features page)."));
             cfg.Save(d);
+            if (WinMode.Available(d)) {
+                // cnc-ddraw ghi lại chế độ cửa sổ khi thoát game, nên phải đổi lúc game đã tắt.
+                // Game tắt: luôn ghi lại (kể cả chọn lại chế độ cũ) để sửa vị trí/cỡ cửa sổ cũ còn lưu trong ddraw.ini.
+                if (Mod.GameRunning() && (winMode != winLoaded || winAspect != aspectLoaded)) {
+                    msg.Show(2, UI.S("Đã lưu tips. Chế độ cửa sổ chưa đổi vì game đang mở: thoát game rồi lưu lại, hoặc bấm Alt+Enter trong game.",
+                                     "Tips saved. The window mode was not changed because the game is running: quit the game and save again, or press Alt+Enter in game."));
+                    return;
+                }
+                if (!Mod.GameRunning()) { WinMode.Save(d, winMode, winAspect); winLoaded = winMode; aspectLoaded = winAspect; }
+            }
             msg.Show(1, Mod.GameRunning()
                 ? UI.S("Đã lưu. Game đang mở: mod sẽ tự áp dụng trong khoảng 1 giây.", "Saved. The game is running: the mod applies it within about 1 second.")
                 : (Mod.IsInstalled(d) ? UI.S("Đã lưu. Áp dụng khi bạn mở game.", "Saved. Applies when you start the game.")
