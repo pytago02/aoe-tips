@@ -3,7 +3,8 @@
 *.exe
 *.lib
 dist/
-installer/aoe_tips.txt
+installer/aoe_tips*.txt
+installer/preview.manifest
 
 # log
 *_log.txt

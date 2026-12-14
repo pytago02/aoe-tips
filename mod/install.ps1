@@ -58,7 +58,7 @@ try {
         Remove-Item $orig -Force
         Remove-Item (Join-Path $data 'dsound_mod_cu.dll') -Force -ErrorAction SilentlyContinue
         $keep = (Resolve-Path $here).Path -eq $GameDir   # bộ cài nằm trong thư mục game: giữ aoe_tips.txt của gói
-        foreach ($f in 'aoe_tips.txt', 'aoe_tips.txt.bak', 'aoe_tips.ini', 'aoe_tips.log') {
+        foreach ($f in 'aoe_tips.txt', 'aoe_tips.txt.bak', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nguoimoi.txt.bak', 'aoe_tips_nangcao.txt', 'aoe_tips_nangcao.txt.bak', 'aoe_tips.ini', 'aoe_tips.log') {
             if ($keep -and $f -eq 'aoe_tips.txt') { continue }
             Remove-Item (Join-Path $GameDir $f) -Force -ErrorAction SilentlyContinue
         }
@@ -75,11 +75,14 @@ try {
         Remove-Item $cu -Force -ErrorAction SilentlyContinue
         Rename-Item $target 'dsound_mod_cu.dll'
         Copy-Item $modDll $target -Force
-        $tips = Join-Path $GameDir 'aoe_tips.txt'
-        $newTips = Join-Path $here 'aoe_tips.txt'
-        if ((Resolve-Path $newTips).Path -ne $tips) {   # bộ cài nằm ngay thư mục game thì file đã đúng chỗ
-            if (Test-Path $tips) { Copy-Item $tips "$tips.bak" -Force }
-            Copy-Item $newTips $tips -Force
+        foreach ($name in 'aoe_tips.txt', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nangcao.txt') {
+            $tips = Join-Path $GameDir $name
+            $newTips = Join-Path $here $name
+            if (-not (Test-Path $newTips)) { continue }
+            if ((Resolve-Path $newTips).Path -ne $tips) {   # bộ cài nằm ngay thư mục game thì file đã đúng chỗ
+                if (Test-Path $tips) { Copy-Item $tips "$tips.bak" -Force }
+                Copy-Item $newTips $tips -Force
+            }
         }
         $ini = Join-Path $GameDir 'aoe_tips.ini'
         if (-not (Test-Path $ini)) {
@@ -89,7 +92,7 @@ try {
         if ($running) { "Game đang mở: hãy thoát và mở lại game để mod có hiệu lực." }
         ""
         "Vào trận, tips hiện ở góc trên bên phải. Phím tắt trong trận:"
-        "  F7: ẩn/hiện tips     F9: đổi góc màn hình"
+        "  F7: ẩn/hiện tips     F9: đổi góc     Shift+F9: đổi cấp độ hướng dẫn"
         "  F8 / Shift+F8: xem tips dân tộc khác     F6: về dân tộc của bạn"
     }
 } catch {

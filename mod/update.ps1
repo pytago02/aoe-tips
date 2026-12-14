@@ -9,8 +9,8 @@ try {
     Remove-Item (Join-Path $d 'dsound_mod_cu.dll') -Force -ErrorAction SilentlyContinue
     Rename-Item (Join-Path $d 'dsound.dll') 'dsound_mod_cu.dll'
     Copy-Item (Join-Path $here 'dsound.dll') (Join-Path $d 'dsound.dll') -Force
-    Copy-Item (Join-Path $here 'aoe_tips.txt') (Join-Path $g 'aoe_tips.txt') -Force
-    Set-Content -Path (Join-Path $g 'aoe_tips.ini') -Value 'corner=1','font=0','visible=1','auto_f4=1','auto_f11=1' -Encoding ascii
+    foreach ($f in 'aoe_tips.txt', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nangcao.txt') { Copy-Item (Join-Path $here $f) (Join-Path $g $f) -Force }
+    # giữ aoe_tips.ini của người dùng (mod tự dùng giá trị mặc định cho khoá còn thiếu)
     'OK'
 } catch { "LOI: $($_.Exception.Message)" }
 Stop-Transcript | Out-Null

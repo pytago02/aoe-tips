@@ -1,5 +1,5 @@
 ﻿// Bộ cài AoE Tips Mod (WinForms, C# 5 — biên dịch bằng csc.exe có sẵn trong Windows).
-// Các file của mod được nhúng làm resource: aoetips_mod.dll, aoe_tips.txt.
+// Các file của mod được nhúng làm resource: aoetips_mod.dll, aoe_tips*.txt (3 cấp độ). Tab TÙY CHỈNH ở Settings.cs.
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -29,7 +29,7 @@ static class Program
         var f = new MainForm();
         // --shot <file.png> [guide]: chụp giao diện ra ảnh để kiểm tra (không cài gì)
         if (args.Length >= 2 && args[0] == "--shot") {
-            if (args.Length >= 3) f.ShowGuide(args[2] == "end");
+            if (args.Length >= 3) { if (args[2] == "settings") f.ShowSettings(); else f.ShowGuide(args[2] == "end"); }
             f.Shown += delegate {
                 Application.DoEvents();
                 var bmp = new Bitmap(f.Width, f.Height);
@@ -44,7 +44,7 @@ static class Program
 
 static class Mod
 {
-    public const string Version = "1.0";
+    public const string Version = "1.1";
 
     public static bool IsGameDir(string d)
     {
@@ -99,7 +99,7 @@ static class Mod
         return null;
     }
 
-    static byte[] Res(string name)
+    public static byte[] Res(string name)
     {
         using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name))
         using (var m = new MemoryStream()) { s.CopyTo(m); return m.ToArray(); }
@@ -121,13 +121,13 @@ static class Mod
             File.Move(target, cu);
         }
         File.WriteAllBytes(target, Res("aoetips_mod.dll"));
-        string tips = Path.Combine(game, "aoe_tips.txt");
-        byte[] newTips = Res("aoe_tips.txt");
-        if (File.Exists(tips)) File.Copy(tips, tips + ".bak", true);
-        File.WriteAllBytes(tips, newTips);
-        string ini = Path.Combine(game, "aoe_tips.ini");
-        if (!File.Exists(ini))
-            File.WriteAllText(ini, "corner=1\r\nfont=0\r\nvisible=1\r\nauto_f4=1\r\nauto_f11=1\r\n");
+        foreach (var name in Cfg.LevelFile) {   // nội dung tips 3 cấp độ
+            string tips = Path.Combine(game, name);
+            if (File.Exists(tips)) File.Copy(tips, tips + ".bak", true);
+            File.WriteAllBytes(tips, Res(name));
+        }
+        // giữ cài đặt cũ, chỉ bổ sung khoá mới
+        Cfg.Load(game).Save(game);
         return GameRunning()
             ? "Đã cài mod. Game đang mở: hãy thoát và mở lại game để mod có hiệu lực."
             : "Đã cài mod. Mở game và vào trận để xem tips.";
@@ -142,7 +142,10 @@ static class Mod
         File.Copy(orig, Path.Combine(data, "dsound.dll"), true);
         File.Delete(orig);
         foreach (var f in Directory.GetFiles(data, "dsound_mod_cu*.dll")) { try { File.Delete(f); } catch { } }
-        foreach (var n in new[] { "aoe_tips.txt", "aoe_tips.txt.bak", "aoe_tips.ini", "aoe_tips.log" }) {
+        foreach (var n in Cfg.LevelFile) {
+            try { File.Delete(Path.Combine(game, n)); File.Delete(Path.Combine(game, n + ".bak")); } catch { }
+        }
+        foreach (var n in new[] { "aoe_tips.ini", "aoe_tips.log" }) {
             try { File.Delete(Path.Combine(game, n)); } catch { }
         }
         return "Đã gỡ mod. Game đã trở về như trước khi cài.";
@@ -351,52 +354,73 @@ class MainForm : Form
 {
     TextBox txtDir;
     Label lblGame, lblMod, lblMsg;
-    FlatBtn btnInstall, btnUninstall;
-    TabBtn tabInstall, tabGuide;
+    FlatBtn btnInstall, btnUninstall, btnOpenDir, btnEditTips, btnLog;
+    TabBtn tabInstall, tabSettings, tabGuide;
     Panel pageInstall, pageGuide;
+    SettingsPage pageSettings;
+    const int FW = 900, FH = 660;
 
     public MainForm()
     {
         Text = "AoE Tips Mod - Cài đặt";
-        ClientSize = new Size(680, 520);
+        ClientSize = new Size(FW, FH);
         FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Theme.Bg; ForeColor = Theme.Text; Font = Theme.F(10f);
         AutoScaleMode = AutoScaleMode.Dpi;
         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
-        var header = new Header { Bounds = new Rectangle(0, 0, 680, 96) };
+        var header = new Header { Bounds = new Rectangle(0, 0, FW, 96) };
         Controls.Add(header);
 
-        var tabs = new Panel { Bounds = new Rectangle(0, 96, 680, 44), BackColor = Theme.Bg };
-        tabInstall = new TabBtn("CÀI ĐẶT") { Bounds = new Rectangle(16, 0, 130, 44) };
-        tabGuide = new TabBtn("HƯỚNG DẪN") { Bounds = new Rectangle(150, 0, 140, 44) };
-        tabInstall.Click += delegate { ShowPage(true); };
-        tabGuide.Click += delegate { ShowPage(false); };
-        tabs.Controls.Add(tabInstall); tabs.Controls.Add(tabGuide);
-        tabs.Paint += (s, e) => { using (var p = new Pen(Theme.Line)) e.Graphics.DrawLine(p, 0, 43, 680, 43); };
+        var tabs = new Panel { Bounds = new Rectangle(0, 96, FW, 44), BackColor = Theme.Bg };
+        tabInstall = new TabBtn("CÀI MOD") { Bounds = new Rectangle(16, 0, 120, 44) };
+        tabSettings = new TabBtn("TÙY CHỈNH") { Bounds = new Rectangle(140, 0, 130, 44) };
+        tabGuide = new TabBtn("HƯỚNG DẪN") { Bounds = new Rectangle(274, 0, 140, 44) };
+        tabInstall.Click += delegate { ShowPage(0); };
+        tabSettings.Click += delegate { ShowPage(1); };
+        tabGuide.Click += delegate { ShowPage(2); };
+        tabs.Controls.Add(tabInstall); tabs.Controls.Add(tabSettings); tabs.Controls.Add(tabGuide);
+        tabs.Paint += (s, e) => { using (var p = new Pen(Theme.Line)) e.Graphics.DrawLine(p, 0, 43, FW, 43); };
         Controls.Add(tabs);
 
-        pageInstall = new Panel { Bounds = new Rectangle(0, 140, 680, 380), BackColor = Theme.Bg };
-        pageGuide = new Panel { Bounds = new Rectangle(0, 140, 680, 380), BackColor = Theme.Bg, Visible = false };
-        Controls.Add(pageInstall); Controls.Add(pageGuide);
+        var page = new Rectangle(0, 140, FW, FH - 140);
+        pageInstall = new Panel { Bounds = page, BackColor = Theme.Bg };
+        pageSettings = new SettingsPage(() => txtDir.Text.Trim(), TipsText) { Bounds = page, Visible = false };
+        pageGuide = new Panel { Bounds = page, BackColor = Theme.Bg, Visible = false };
+        Controls.Add(pageInstall); Controls.Add(pageSettings); Controls.Add(pageGuide);
         BuildInstallPage();
         BuildGuidePage();
-        ShowPage(true);
+        ShowPage(0);
 
         string d = Mod.FindGameDir();
         txtDir.Text = d ?? "";
         Refresh2();
+        pageSettings.Reload();
+        Shown += delegate { ActiveControl = btnInstall; txtDir.SelectionLength = 0; };
     }
 
     GuideView guide;
-    public void ShowGuide(bool end) { ShowPage(false); if (end) guide.End(); }
+    public void ShowGuide(bool end) { ShowPage(2); if (end) guide.End(); }
+    public void ShowSettings() { ShowPage(1); }
 
-    void ShowPage(bool install)
+    void ShowPage(int i)
     {
-        tabInstall.Active = install; tabGuide.Active = !install;
-        pageInstall.Visible = install; pageGuide.Visible = !install;
-        tabInstall.Invalidate(); tabGuide.Invalidate();
+        tabInstall.Active = i == 0; tabSettings.Active = i == 1; tabGuide.Active = i == 2;
+        pageInstall.Visible = i == 0; pageSettings.Visible = i == 1; pageGuide.Visible = i == 2;
+        if (i == 1) pageSettings.Reload();
+        tabInstall.Invalidate(); tabSettings.Invalidate(); tabGuide.Invalidate();
+    }
+
+    // nội dung tips cho khung xem trước: ưu tiên file trong thư mục game (có thể đã được sửa)
+    string TipsText(int level)
+    {
+        string name = Cfg.LevelFile[level];
+        try {
+            string p = Path.Combine(txtDir.Text.Trim(), name);
+            if (Mod.IsGameDir(txtDir.Text.Trim()) && File.Exists(p)) return File.ReadAllText(p, System.Text.Encoding.UTF8);
+        } catch { }
+        return System.Text.Encoding.UTF8.GetString(Mod.Res(name));
     }
 
     Label L(Control parent, string text, int x, int y, Font f, Color c)
@@ -412,19 +436,19 @@ class MainForm : Form
         L(p, "Thư mục AoE-HD, nơi có file EMPIRESX.EXE. Bộ cài đã tự tìm; nếu sai, bấm \"Chọn...\".",
             28, 40, Theme.F(9.5f), Theme.Muted);
 
-        var box = new Panel { Bounds = new Rectangle(28, 68, 500, 36), BackColor = Theme.Panel };
+        var box = new Panel { Bounds = new Rectangle(28, 68, 700, 36), BackColor = Theme.Panel };
         box.Paint += (s, e) => { using (var pen = new Pen(Theme.Line)) e.Graphics.DrawRectangle(pen, 0, 0, box.Width - 1, box.Height - 1); };
-        txtDir = new TextBox { Bounds = new Rectangle(10, 8, 482, 22), BorderStyle = BorderStyle.None, BackColor = Theme.Panel, ForeColor = Theme.Text, Font = Theme.F(10.5f) };
+        txtDir = new TextBox { Bounds = new Rectangle(10, 8, 682, 22), BorderStyle = BorderStyle.None, BackColor = Theme.Panel, ForeColor = Theme.Text, Font = Theme.F(10.5f) };
         txtDir.TextChanged += delegate { Refresh2(); };
         box.Controls.Add(txtDir);
         p.Controls.Add(box);
 
-        var browse = new FlatBtn("Chọn...", false) { Bounds = new Rectangle(538, 68, 114, 36) };
+        var browse = new FlatBtn("Chọn...", false) { Bounds = new Rectangle(738, 68, 134, 36) };
         browse.Click += delegate { Browse(); };
         p.Controls.Add(browse);
 
         // trạng thái
-        var st = new Panel { Bounds = new Rectangle(28, 122, 624, 78), BackColor = Theme.Panel };
+        var st = new Panel { Bounds = new Rectangle(28, 122, 844, 78), BackColor = Theme.Panel };
         st.Paint += (s, e) => { using (var pen = new Pen(Theme.Line)) e.Graphics.DrawRectangle(pen, 0, 0, st.Width - 1, st.Height - 1); };
         L(st, "Game:", 18, 14, Theme.F(10f), Theme.Muted);
         L(st, "Mod:", 18, 44, Theme.F(10f), Theme.Muted);
@@ -432,22 +456,46 @@ class MainForm : Form
         lblMod = L(st, "", 80, 44, Theme.F(10f, FontStyle.Bold), Theme.Text);
         p.Controls.Add(st);
 
-        btnInstall = new FlatBtn("CÀI MOD", true) { Bounds = new Rectangle(28, 222, 300, 52) };
+        btnInstall = new FlatBtn("CÀI MOD", true) { Bounds = new Rectangle(28, 222, 420, 56) };
         btnInstall.Font = Theme.F(12f, FontStyle.Bold);
         btnInstall.Click += delegate { Run(true); };
         p.Controls.Add(btnInstall);
-        btnUninstall = new FlatBtn("Gỡ mod", false) { Bounds = new Rectangle(342, 222, 310, 52) };
+        btnUninstall = new FlatBtn("Gỡ mod", false) { Bounds = new Rectangle(462, 222, 410, 56) };
         btnUninstall.Click += delegate { Run(false); };
         p.Controls.Add(btnUninstall);
 
-        lblMsg = new Label { Bounds = new Rectangle(28, 290, 624, 60), Font = Theme.F(10f), ForeColor = Theme.Muted, BackColor = Color.Transparent };
-        lblMsg.Text = "Có thể cài khi game đang mở; mod có hiệu lực từ lần mở game tiếp theo.\r\nXem tab HƯỚNG DẪN để biết phím tắt trong trận.";
+        lblMsg = new Label { Bounds = new Rectangle(28, 296, 844, 50), Font = Theme.F(10f), ForeColor = Theme.Muted, BackColor = Color.Transparent };
+        lblMsg.Text = "Có thể cài khi game đang mở; mod có hiệu lực từ lần mở game tiếp theo.\r\nSau khi cài, vào tab TÙY CHỈNH để chọn cấp độ hướng dẫn, font, cỡ chữ, màu...";
         p.Controls.Add(lblMsg);
+
+        L(p, "TIỆN ÍCH", 28, 362, Theme.F(9f, FontStyle.Bold), Theme.Muted);
+        btnOpenDir = new FlatBtn("Mở thư mục game", false) { Bounds = new Rectangle(28, 386, 200, 40) };
+        btnOpenDir.Font = Theme.F(10f);
+        btnOpenDir.Click += delegate { try { Process.Start("explorer.exe", "\"" + txtDir.Text.Trim() + "\""); } catch { } };
+        p.Controls.Add(btnOpenDir);
+        btnEditTips = new FlatBtn("Sửa nội dung tips", false) { Bounds = new Rectangle(240, 386, 200, 40) };
+        btnEditTips.Font = Theme.F(10f);
+        btnEditTips.Click += delegate {
+            var c = Cfg.Load(txtDir.Text.Trim());
+            string f = Path.Combine(txtDir.Text.Trim(), Cfg.LevelFile[c.Level]);
+            if (File.Exists(f)) try { Process.Start("notepad.exe", "\"" + f + "\""); } catch { }
+        };
+        p.Controls.Add(btnEditTips);
+        btnLog = new FlatBtn("Xem log của mod", false) { Bounds = new Rectangle(452, 386, 200, 40) };
+        btnLog.Font = Theme.F(10f);
+        btnLog.Click += delegate {
+            string f = Path.Combine(txtDir.Text.Trim(), "aoe_tips.log");
+            if (File.Exists(f)) try { Process.Start("notepad.exe", "\"" + f + "\""); } catch { }
+            else { lblMsg.ForeColor = Theme.Muted; lblMsg.Text = "Chưa có file log. Mod tạo log sau khi bạn mở game lần đầu."; }
+        };
+        p.Controls.Add(btnLog);
+        L(p, "\"Sửa nội dung tips\" mở file tips của cấp độ đang chọn bằng Notepad. Lưu file là mod tự cập nhật, kể cả khi game đang mở.",
+            28, 436, Theme.F(9f), Theme.Muted);
     }
 
     void BuildGuidePage()
     {
-        var rt = guide = new GuideView { Bounds = new Rectangle(16, 10, 648, 360) };
+        var rt = guide = new GuideView { Bounds = new Rectangle(16, 10, FW - 32, FH - 140 - 20) };
         Action<string> H = t => rt.Add(0, null, t);
         Action<string> T = t => rt.Add(1, null, t);
         Action<string, string> K = (k, t) => rt.Add(2, k, t);
@@ -457,30 +505,35 @@ class MainForm : Form
         T("   • Dân tộc bạn đang chơi (mod tự nhận ra) và đặc điểm của dân đó");
         T("   • Đời 3, đời 4 nên đánh quân gì");
         T("   • Nên nâng cấp gì, ở nhà nào (BM, BC, BS, BP...)");
+        T("Có 3 cấp độ hướng dẫn: Người mới (ngắn gọn, ghi rõ nhà ra quân), Cơ bản, và Nâng cao (thêm đời 2 và cách khắc chế).");
         T("Mod cũng tự bật F4 và F11 của game khi vào trận. Tips chỉ hiện trong trận, không hiện ở menu.");
         Gap();
         H("Cách cài");
-        T("   1. Ở tab CÀI ĐẶT, kiểm tra ô THƯ MỤC GAME. Bộ cài đã tự tìm thư mục game.");
+        T("   1. Ở tab CÀI MOD, kiểm tra ô THƯ MỤC GAME. Bộ cài đã tự tìm thư mục game.");
         T("       Nếu ô trống hoặc sai, bấm \"Chọn...\" và chọn thư mục AoE-HD (có file EMPIRESX.EXE).");
         T("       Mặc định thường là C:\\Program Files\\XArena\\Game\\AoE-HD");
         T("   2. Bấm CÀI MOD. Khi dòng Mod chuyển sang \"Đã cài\" là xong.");
         T("   3. Nếu game đang mở, hãy thoát rồi mở lại game.");
+        T("   4. (Tuỳ chọn) Sang tab TÙY CHỈNH để chọn cấp độ, font, cỡ chữ, màu rồi bấm LƯU CÀI ĐẶT.");
         T("Mẹo: chép file cài này vào thư mục game rồi chạy, bộ cài sẽ nhận đúng thư mục ngay.");
         T("Có bản mod mới thì chỉ cần chạy bản mới và bấm CÀI MOD, không cần gỡ bản cũ.");
         Gap();
         H("Phím tắt trong trận");
         K("F7", "Ẩn / hiện tips");
         K("F9", "Đổi góc hiển thị (4 góc màn hình)");
+        K("Shift+F9", "Đổi cấp độ hướng dẫn: Người mới → Cơ bản → Nâng cao");
         K("F8", "Xem tips của dân tộc khác (Shift+F8 để lùi lại)");
         K("F6", "Quay về tips dân tộc của bạn");
         T("Các phím này không trùng với phím chức năng của game.");
         Gap();
-        H("Tuỳ chỉnh (không bắt buộc)");
-        T("Mở file aoe_tips.ini trong thư mục game bằng Notepad:");
-        K("font=0", "Cỡ chữ; 0 = tự chọn theo màn hình, hoặc ghi số, ví dụ font=12");
-        K("auto_f4=1", "Tự bật F4 khi vào trận (đổi thành 0 để tắt)");
-        K("auto_f11=1", "Tự bật F11 khi vào trận (đổi thành 0 để tắt)");
-        T("Có thể sửa nội dung tips trong file aoe_tips.txt (thư mục game). Sửa xong, mở lại game là thấy nội dung mới.");
+        H("Tuỳ chỉnh (tab TÙY CHỈNH)");
+        K("Cấp độ", "Người mới · Cơ bản · Nâng cao");
+        K("Chữ", "Font, cỡ chữ (tự động hoặc 9–24 px), độ rộng khung, chữ đậm, viền đen");
+        K("Màu", "Chọn bảng màu dựng sẵn, hoặc bấm vào từng ô màu để tự chọn");
+        K("Hiển thị", "Góc màn hình; tự ẩn sau N phút (F7 để hiện lại); ẩn/hiện dòng đặc điểm, nâng cấp");
+        K("F4 / F11", "Tự bật bảng F4 và F11 của game khi vào trận");
+        T("Khung XEM TRƯỚC cho thấy ngay tips sẽ trông thế nào. Bấm LƯU CÀI ĐẶT để áp dụng; nếu game đang mở, mod tự áp dụng trong khoảng 1 giây.");
+        T("Muốn tự viết tips: ở tab CÀI MOD bấm \"Sửa nội dung tips\". Lưu file là mod tự cập nhật.");
         Gap();
         H("Gỡ mod");
         T("Thoát game, mở bộ cài này và bấm \"Gỡ mod\". Game sẽ trở về như trước khi cài mod.");
@@ -521,7 +574,8 @@ class MainForm : Form
         btnInstall.Enabled = ok;
         btnInstall.Text = inst ? "CÀI LẠI / CẬP NHẬT" : "CÀI MOD";
         btnUninstall.Enabled = inst;
-        btnInstall.Invalidate(); btnUninstall.Invalidate();
+        btnOpenDir.Enabled = ok; btnEditTips.Enabled = inst; btnLog.Enabled = ok;
+        foreach (var b in new[] { btnInstall, btnUninstall, btnOpenDir, btnEditTips, btnLog }) b.Invalidate();
     }
 
     void Run(bool install)

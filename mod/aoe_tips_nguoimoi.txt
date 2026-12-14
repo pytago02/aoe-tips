@@ -1,0 +1,149 @@
+// =====================================================================
+//  AoE-HD Tips — cấp độ NGƯỜI MỚI (UTF-8). Ngắn gọn, ghi rõ quân ra ở nhà nào.
+//  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
+//  Tên nhà: BN nhà chính, BM chợ, BC chính phủ, BP đền, BS kho, BB lính, BA cung, BL ngựa, BY học viện, BK công thành.
+// =====================================================================
+
+# CIV 1 Egyptian
+Mạnh: xe chiến (cung R, sọc đơn) trâu hơn · phù thủy bắn xa.
+## Đời 3:
+!Cung R (BA) + Sọc đơn (BL)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+## Đời 4:
+!Đạp đôi (BL) + Phù thủy (BP)
+Mẹo: thêm vài phù thủy để cải đạo voi của địch.
+
+# CIV 2 Greek
+Mạnh: Y chạy nhanh · tàu chạy nhanh.
+## Đời 3:
+!Y (BY) + Ngựa chém (BL)
+Nâng cấp trước: Công 2, Chiêng đồng (BS)
+## Đời 4:
+!Y thần (BY) + Bẹt thần (BK)
+Mẹo: Y sợ cung, nên dùng ngựa chém đuổi cung địch.
+
+# CIV 3 Babylonian
+Mạnh: tường & tháp rất trâu · phù thủy hồi phép nhanh.
+## Đời 3:
+!Cung R (BA) + Phù thủy (BP)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+## Đời 4:
+!BB thần (BB) + Cẩu đá thần (BK)
+Mẹo: xây tháp giữ mỏ vàng, đá rất chắc.
+
+# CIV 4 Assyrian
+Mạnh: cung bắn nhanh hơn · dân chạy nhanh.
+## Đời 3:
+!Cung R (BA) + Ngựa chém (BL)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Công 2 (BS)
+## Đời 4:
+!Horse (BA) + Ngựa thần (BL)
+Mẹo: cung Assyrian rất mạnh, cứ đánh cung là chắc.
+
+# CIV 5 Minoan
+Mạnh: cung A bắn xa hơn · tàu rẻ.
+## Đời 3:
+!Cung A (BA) + Y (BY)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+## Đời 4:
+!Cung A (BA) + Y thần (BY)
+Mẹo: để Y đứng trước chắn, cung A đứng sau bắn.
+
+# CIV 6 Hittite
+Mạnh: cung +1 công · cẩu đá rất trâu.
+## Đời 3:
+!Cung R (BA) + Cẩu đá (BK)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+## Đời 4:
+!Horse thần (BA) + Cẩu đá thần (BK)
+Mẹo: cẩu đá phá nhà và tháp địch rất nhanh.
+
+# CIV 7 Phoenician
+Mạnh: voi rẻ · đốn gỗ nhanh.
+## Đời 3:
+!Cung A (BA) + Cung R (BA)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+## Đời 4:
+!Voi húc thần (BL) + Voi tên (BA)
+Mẹo: voi rẻ, lên đời 4 là đánh voi.
+
+# CIV 8 Sumerian
+Mạnh: dân trâu hơn · cẩu đá bắn nhanh.
+## Đời 3:
+!Cẩu đá (BK) + Sọc đơn (BL)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+## Đời 4:
+!Cẩu đá thần (BK) + Đạp đôi (BL)
+Mẹo: dân trâu, có thể cho dân đánh lại khi bị quấy sớm.
+
+# CIV 9 Persian
+Mạnh: voi chạy nhanh · săn bắt nhanh.
+## Đời 3:
+!Cung A (BA) + Ngựa chém (BL)
+Nâng cấp trước: Áo cung 2, Công 2 (BS)
+## Đời 4:
+!Voi húc thần (BL) + Voi tên (BA)
+Mẹo: săn voi rừng/hươu để có nhiều thịt sớm.
+
+# CIV 10 Shang
+Mạnh: dân rẻ (35 thịt) · tường trâu.
+## Đời 3:
+!Cung R (BA) + Ngựa chém (BL)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+## Đời 4:
+!Horse thần (BA) + Ngựa thần (BL)
+Mẹo: dân rẻ, hãy tạo dân liên tục.
+
+# CIV 11 Yamato
+Mạnh: ngựa & horse rẻ · dân chạy nhanh.
+## Đời 3:
+!Ngựa chém (BL) + Cung A (BA)
+Nâng cấp trước: Đầu máu (BC) · Công 2 (BS)
+## Đời 4:
+!Horse thần (BA) + Ngựa thần (BL)
+Mẹo: ngựa rẻ, đánh nhanh rút nhanh, quấy dân địch.
+
+# CIV 12 Choson
+Mạnh: BB thần rất trâu · phù thủy rẻ.
+## Đời 3:
+!BB (BB) + Phù thủy (BP)
+Nâng cấp trước: Công 2 (BS) · Hậu cần (BC)
+## Đời 4:
+!BB thần (BB) + Bẹt thần (BK)
+Mẹo: BB thần Choson là quân mạnh nhất của dân này.
+
+# CIV 13 Roman
+Mạnh: BB chém nhanh · tháp và nhà rẻ.
+## Đời 3:
+!BB (BB) + Sọc đơn (BL)
+Nâng cấp trước: Công 2 (BS) · Hậu cần (BC)
+## Đời 4:
+!BB thần (BB) + Cẩu đá thần (BK)
+Mẹo: xây tháp rẻ để giữ đất.
+
+# CIV 14 Carthaginian
+Mạnh: voi & Y trâu hơn · thuyền mạnh.
+## Đời 3:
+!Y (BY) + Ngựa chém (BL)
+Nâng cấp trước: Công 2, Chiêng đồng (BS)
+## Đời 4:
+!Y thần (BY) + Voi húc thần (BL)
+Mẹo: Y và voi rất trâu, cứ đẩy thẳng vào.
+
+# CIV 15 Palmyran
+Mạnh: dân làm nhanh & trâu (nhưng đắt) · lạc đà nhanh.
+## Đời 3:
+!Lạc đà (BL) + Cung R (BA)
+Nâng cấp trước: Đầu máu (BC) · Chặt gỗ 2 (BM)
+## Đời 4:
+!Horse thần (BA) + Voi húc thần (BL)
+Mẹo: lạc đà rất tốt để đánh ngựa và xe của địch.
+
+# CIV 16 Macedonian
+Mạnh: Y chịu tên tốt · công thành rẻ. Không có phù thủy.
+## Đời 3:
+!Y (BY) + Cẩu đá (BK)
+Nâng cấp trước: Công 2, Chiêng đồng (BS)
+## Đời 4:
+!Y thần (BY) + Pháo bẹt (BK)
+Mẹo: phù thủy địch khó cải đạo quân Macedonian.

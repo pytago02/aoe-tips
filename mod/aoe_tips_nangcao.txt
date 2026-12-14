@@ -1,0 +1,230 @@
+// =====================================================================
+//  AoE-HD Tips — cấp độ NÂNG CAO: thêm đời 2 và khắc chế (UTF-8). Sửa thoải mái.
+//  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
+//  Tên nhà = B + phím xây: BN nhà chính, BM chợ, BC chính phủ, BP đền, BS kho, BB lính, BA cung, BL ngựa, BY học viện, BK công thành.
+//  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · F9 đổi góc
+// =====================================================================
+
+# CIV 1 Egyptian
+Đặc điểm: sọc đơn & cung R +33% máu · phù thủy +3 tầm · đào vàng nhanh.
+## Đời 2:
+!Cung T + Quẩy đá → lên đời 3 sớm
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung R + Sọc đơn + Phù thủy
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2 (BS) · Huyền bí (máu phù) (BP)
+Cẩn thận: lạc đà & Y khắc xe → giữ Cung R bắn từ xa, phù thủy cải đạo.
+## Đời 4:
+!Đạp đôi + Voi tên + Phù thủy
+Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Lên lửa (BC)
+Cẩn thận: phù thủy địch cải đạo voi; xe chiến khó bị cải đạo hơn.
+
+# CIV 2 Greek
+Đặc điểm: Y chạy nhanh +30% · tàu chiến nhanh +30%.
+## Đời 2:
+!Quẩy đá + Rìu → lên đời 3 nhanh để ra Y
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Y + Ngựa chém + Cẩu đá
+Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC)
+Cẩn thận: Y sợ cung & cẩu đá → dùng ngựa chém đuổi cung, cẩu đá.
+## Đời 4:
+!Y thần (Centurion) + Bẹt thần (Helepolis) + Ngựa chém
+Nâng cấp: Quý tộc (tốc Y), Kỹ thuật (tầm pháo) (BC) · Chiêng sắt, Áo ngựa 3 (BS)
+Cẩn thận: Y thần chậm → kèm Bẹt thần bắn quân xa.
+
+# CIV 3 Babylonian
+Đặc điểm: tường & tháp ×2 máu · đào đá nhanh · phù thủy hồi nhanh.
+## Đời 2:
+!Cung T + Quẩy đá; xây tháp giữ mỏ
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung A + Cung R + Phù thủy
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC) · Huyền bí (máu phù) (BP)
+Cẩn thận: ngựa chém đuổi phù thủy → giữ phù sau Cung A.
+## Đời 4:
+!BB thần (Legion) + Đạp đôi + Cẩu đá thần
+Nâng cấp: Cuồng tín (BP) · Kỹ thuật (tầm pháo) (BC)
+Cẩn thận: Horse thần thả diều BB thần → dùng Đạp đôi đuổi.
+
+# CIV 4 Assyrian
+Đặc điểm: cung bắn nhanh hơn · dân chạy nhanh.
+## Đời 2:
+!Rush Cung T (bắn nhanh) rất mạnh
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung R + Ngựa chém
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Công 2, Áo ngựa 2 (BS)
+Cẩn thận: Y & lạc đà khắc ngựa → dùng Cung R bắn Y.
+## Đời 4:
+!Horse + Ngựa thần (Cataphract) + BB thần (Legion)
+Nâng cấp: Chặt gỗ 3 (BM) · Công 3 (BS) · Cuồng tín (BP)
+Cẩn thận: voi & Y thần chặn ngựa → Horse bắn từ xa.
+
+# CIV 5 Minoan
+Đặc điểm: tàu rẻ 30% · cung A +2 tầm · ruộng nhiều thịt hơn.
+## Đời 2:
+!Cung T + Quẩy đá; tận dụng tàu rẻ nếu bản đồ nước
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung A + Y
+Nâng cấp: Chặt gỗ 2 (BM) · Áo cung 2, Công 2, Chiêng đồng (BS)
+Cẩn thận: ngựa chém & xe đuổi cung → Y đứng chắn trước.
+## Đời 4:
+!Y thần (Centurion) + Cung A + Cẩu đá thần
+Nâng cấp: Công 3, Chiêng sắt (BS) · Quý tộc (tốc Y), Lên lửa (BC) · Chặt gỗ 3 (BM)
+Cẩn thận: Horse thần & cẩu đá thần bắn cung A → dùng Y thần lao vào.
+
+# CIV 6 Hittite
+Đặc điểm: cung +1 công · cẩu đá ×2 máu · tàu +4 tầm.
+## Đời 2:
+!Rush Cung T (+1 công)
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung R + Cẩu đá + Ngựa chém
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo ngựa 2 (BS)
+Cẩn thận: ngựa chém phá cẩu đá → luôn có cung/ngựa đi kèm.
+## Đời 4:
+!Horse thần + Voi tên + Cẩu đá thần
+Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa, Kỹ thuật (tầm pháo) (BC) · Áo cung 3 (BS)
+Cẩn thận: Y thần & phù thủy khắc voi → Horse thần bắn từ xa.
+
+# CIV 7 Phoenician
+Đặc điểm: voi rẻ 25% · thuyền pháo bắn nhanh · đốn gỗ nhanh.
+## Đời 2:
+!Cung T + Rìu; đốn gỗ nhanh để lên đời sớm
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung A + Cung R
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC)
+Cẩn thận: ngựa chém & quẩy đá khắc cung → thêm BB/Y chắn.
+## Đời 4:
+!Voi húc thần + Voi tên + BB thần (Legion)
+Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa (BC) · Chiêng sắt (BS) · Cuồng tín (BP)
+Cẩn thận: phù thủy cải đạo voi → BB thần đi kèm giết phù.
+
+# CIV 8 Sumerian
+Đặc điểm: cẩu đá bắn nhanh · dân +15 máu · ruộng nhiều thịt.
+## Đời 2:
+!Quẩy đá + Rìu; dân trâu, giữ nhà tốt
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cẩu đá + Sọc đơn + Cung R
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2 (BS)
+Cẩn thận: ngựa chém phá cẩu đá → để sọc đơn đi kèm bảo vệ.
+## Đời 4:
+!Cẩu đá thần + Đạp đôi + Horse thần
+Nâng cấp: Kỹ thuật (tầm pháo), Lên lửa (BC) · Áo ngựa 3, Áo cung 3 (BS)
+Cẩn thận: Horse thần bắn cẩu đá → Đạp đôi đuổi Horse.
+
+# CIV 9 Persian
+Đặc điểm: voi chạy nhanh · săn nhanh · thuyền bắn nhanh.
+## Đời 2:
+!Săn nhanh → Quẩy đá + Rìu, lên đời 3 sớm
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung A + Ngựa chém + Lạc đà
+Nâng cấp: Áo cung 2, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
+Cẩn thận: phù thủy cải đạo voi → dùng ngựa chém giết phù.
+## Đời 4:
+!Voi húc thần + Voi tên + Horse thần
+Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Lên lửa (BC)
+Cẩn thận: phù thủy & Y thần khắc voi → Horse thần đi kèm.
+
+# CIV 10 Shang
+Đặc điểm: dân rẻ (35 thịt) · tường ×2 máu.
+## Đời 2:
+!Bùng dân (dân rẻ) → Quẩy đá + Rìu
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Cung R + Cung A + Ngựa chém
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2, Công 2 (BS)
+Cẩn thận: lạc đà & Y khắc ngựa → dùng cung bắn Y.
+## Đời 4:
+!Horse thần + Ngựa thần (Cataphract) + Đạp đôi
+Nâng cấp: Chặt gỗ 3 (BM) · Áo cung 3, Công 3, Áo ngựa 3 (BS)
+Cẩn thận: Y thần & lạc đà chặn ngựa → Horse thần bắn từ xa.
+
+# CIV 11 Yamato
+Đặc điểm: ngựa & horse rẻ 25% · tàu +30% máu · dân chạy nhanh.
+## Đời 2:
+!Trinh sát (rẻ) quấy dân + Quẩy đá
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Ngựa chém + Cung A
+Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2, Áo cung 2 (BS) · Chặt gỗ 2 (BM)
+Cẩn thận: Y & lạc đà khắc ngựa → dùng cung A bắn Y.
+## Đời 4:
+!Horse thần + Ngựa thần (Cataphract) + Y thần (Centurion)
+Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa (BC) · Áo cung 3, Công 3, Áo ngựa 3 (BS)
+Cẩn thận: Y thần & lạc đà chặn ngựa → Horse thần bắn từ xa.
+
+# CIV 12 Choson
+Đặc điểm: BB thần +80 máu · phù thủy rẻ 32% · tháp +2 tầm.
+## Đời 2:
+!Rìu + Quẩy đá
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!BB + Phù thủy + Cung A
+Nâng cấp: Công 2, Chiêng đồng (BS) · Hậu cần (BC) · Huyền bí (máu phù), Thiên văn (BP)
+Cẩn thận: cung đối phương bắn BB → BB đi cùng ngựa/phù.
+## Đời 4:
+!BB thần (Legion) + Ngựa thần (Cataphract) + Bẹt thần (Helepolis)
+Nâng cấp: Công 3 (BS) · Cuồng tín (BP)
+Cẩn thận: Horse thần thả diều BB thần → Bẹt thần bắn Horse.
+
+# CIV 13 Roman
+Đặc điểm: BB chém nhanh · tháp rẻ 50% · nhà rẻ 15%.
+## Đời 2:
+!Rìu + Quẩy đá; xây tháp rẻ ép đất
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!BB + Sọc đơn + Phù thủy
+Nâng cấp: Công 2, Chiêng đồng (BS) · Hậu cần, Đầu máu (BC) · Bánh xe (BM)
+Cẩn thận: cung bắn BB → dùng sọc đơn đuổi cung.
+## Đời 4:
+!BB thần (Legion) + Y thần (Centurion) + Cẩu đá thần
+Nâng cấp: Công 3, Chiêng sắt (BS) · Cuồng tín (BP) · Quý tộc (tốc Y), Kỹ thuật (tầm pháo) (BC)
+Cẩn thận: Horse thần & cẩu đá khắc BB thần → kèm Y thần, cẩu đá thần.
+
+# CIV 14 Carthaginian
+Đặc điểm: voi & Y +25% máu · vận tải nhanh · thuyền lửa mạnh.
+## Đời 2:
+!Quẩy đá + Rìu
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Y + Ngựa chém + Lạc đà
+Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC)
+Cẩn thận: cung & cẩu đá khắc Y → ngựa chém đuổi cung.
+## Đời 4:
+!Y thần (Centurion) + Voi húc thần + Voi tên
+Nâng cấp: Quý tộc (tốc Y), Lên lửa (BC) · Chiêng sắt (BS) · Chặt gỗ 3 (BM)
+Cẩn thận: Horse thần bắn Y → voi húc lao vào Horse.
+
+# CIV 15 Palmyran
+Đặc điểm: dân làm nhanh & +1 giáp (đắt hơn) · lạc đà nhanh · cống nạp miễn phí.
+## Đời 2:
+!Ưu tiên kinh tế (dân mạnh) + Cung T giữ nhà
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Lạc đà + Cung R + Cung A
+Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2 (BS) · Chặt gỗ 2, Bánh xe (BM)
+Cẩn thận: Y & cung khắc lạc đà → kèm Cung R bắn Y.
+## Đời 4:
+!Horse thần + Voi húc thần + Đạp đôi
+Nâng cấp: Lên lửa (BC) · Áo cung 3, Áo ngựa 3 (BS)
+Cẩn thận: Y thần & phù thủy khắc voi → Horse thần đi trước.
+
+# CIV 16 Macedonian
+Đặc điểm: Y +2 giáp xa · công thành rẻ 50% · không có phù thủy.
+## Đời 2:
+!Quẩy đá + Rìu
+Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+## Đời 3:
+!Y + Cẩu đá + Ngựa chém
+Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS)
+Cẩn thận: cẩu đá & BB thần khắc Y → ngựa chém đuổi cẩu đá.
+## Đời 4:
+!Y thần (Centurion) + Pháo bẹt + Ngựa thần (Cataphract)
+Nâng cấp: Công 3, Chiêng sắt, Áo ngựa 3 (BS) · Quý tộc (tốc Y) (BC)
+Cẩn thận: Horse thần & cẩu đá thần khắc Y → kèm Ngựa thần.

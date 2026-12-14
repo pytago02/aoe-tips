@@ -149,6 +149,21 @@ static int g_ncivs;
 static char g_loadErr[200];
 
 static int g_corner = 1, g_font, g_visible = 1, g_autoF11 = 1, g_autoF4 = 1;
+// --- tuỳ chỉnh (aoe_tips.ini; bộ cài có giao diện để sửa) ---
+static wchar_t g_fontName[64] = L"Arial";
+static int g_bold;                 // 1 = chữ đậm toàn bộ
+static int g_outline = 1;          // viền đen quanh chữ
+static int g_level = 1;            // 0 người mới · 1 cơ bản · 2 nâng cao
+static int g_widthCh = 36;         // độ rộng khung (tính theo cỡ chữ)
+static int g_marginX = 8, g_marginY = 0;
+static int g_autoHideMin;          // tự ẩn sau N phút trong trận (0 = không)
+static int g_showTraits = 1, g_showUpg = 1;
+static COLORREF g_cTitle = RGB(255, 220, 80), g_cTrait = RGB(120, 210, 255),
+                g_cHead = RGB(255, 220, 80), g_cUnit = RGB(120, 255, 120), g_cText = RGB(255, 255, 255);
+static volatile int g_hiddenThisMatch;  // đã tự ẩn trong trận này
+static volatile DWORD g_levelFlash;      // hiện tên cấp độ ở dòng tiêu đề tới thời điểm này
+static const wchar_t *LEVEL_NAME[3] = {L"Người mới", L"Cơ bản", L"Nâng cao"};
+static const wchar_t *LEVEL_FILE[3] = {L"aoe_tips_nguoimoi.txt", L"aoe_tips.txt", L"aoe_tips_nangcao.txt"};
 static int g_manual;        // 0 = tự nhận dân tộc; >0 = id dân tộc đang xem thủ công
 static int g_shownCiv;      // dân tộc đang vẽ
 static volatile LONG g_dirty = 1;
@@ -181,8 +196,13 @@ static void load_tips(void)
     free_pages();
     g_loadErr[0] = 0;
     wchar_t path[MAX_PATH];
-    swprintf(path, MAX_PATH, L"%ls\\aoe_tips.txt", g_gameDir);
+    int lv = g_level < 0 || g_level > 2 ? 1 : g_level;
+    swprintf(path, MAX_PATH, L"%ls\\%ls", g_gameDir, LEVEL_FILE[lv]);
     FILE *f = _wfopen(path, L"rb");
+    if (!f) { // thiếu file của cấp độ này -> dùng bản cơ bản
+        swprintf(path, MAX_PATH, L"%ls\\aoe_tips.txt", g_gameDir);
+        f = _wfopen(path, L"rb");
+    }
     if (!f) { strcpy(g_loadErr, "Khong tim thay aoe_tips.txt trong thu muc game"); return; }
     char line[2048]; wchar_t w[2048];
     Page *cur = NULL; Block *target = NULL;
@@ -213,30 +233,91 @@ static void load_tips(void)
     for (int i = 0; i < g_ncivs; i++) { blk_trim(&g_civs[i].general); for (int j = 0; j < g_civs[i].nsub; j++) blk_trim(&g_civs[i].sub[j]); }
 }
 
+static COLORREF parse_color(const char *v, COLORREF def)
+{
+    while (*v == ' ' || *v == '#') v++;
+    char *end; unsigned long x = strtoul(v, &end, 16);
+    if (end == v) return def;
+    return RGB((x >> 16) & 0xFF, (x >> 8) & 0xFF, x & 0xFF);
+}
+static void put_color(FILE *f, const char *k, COLORREF c)
+{
+    fprintf(f, "%s=%02X%02X%02X\n", k, GetRValue(c), GetGValue(c), GetBValue(c));
+}
+static int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+static void cfg_path(wchar_t *p) { swprintf(p, MAX_PATH, L"%ls\\aoe_tips.ini", g_gameDir); }
+
 static void load_cfg(void)
 {
     wchar_t p[MAX_PATH];
-    swprintf(p, MAX_PATH, L"%ls\\aoe_tips.ini", g_gameDir);
-    FILE *f = _wfopen(p, L"r");
+    cfg_path(p);
+    FILE *f = _wfopen(p, L"rb");
     if (!f) return;
-    char k[64]; int v;
-    while (fscanf(f, " %63[^=]=%d", k, &v) == 2) {
-        if (!strcmp(k, "corner")) g_corner = v & 3;
-        else if (!strcmp(k, "font")) g_font = v;
-        else if (!strcmp(k, "visible")) g_visible = v;
-        else if (!strcmp(k, "auto_f11")) g_autoF11 = v;
-        else if (!strcmp(k, "auto_f4")) g_autoF4 = v;
+    char line[256];
+    while (fgets(line, sizeof line, f)) {
+        char *s = line;
+        if ((unsigned char)s[0] == 0xEF && (unsigned char)s[1] == 0xBB && (unsigned char)s[2] == 0xBF) s += 3;
+        char *eq = strchr(s, '=');
+        if (!eq || s[0] == ';' || s[0] == '#') continue;
+        *eq = 0;
+        char *k = s, *v = eq + 1;
+        size_t L = strlen(v);
+        while (L && (v[L - 1] == '\n' || v[L - 1] == '\r' || v[L - 1] == ' ')) v[--L] = 0;
+        while (*k == ' ') k++;
+        L = strlen(k); while (L && k[L - 1] == ' ') k[--L] = 0;
+        int n = atoi(v);
+        if (!strcmp(k, "corner")) g_corner = n & 3;
+        else if (!strcmp(k, "font")) g_font = clampi(n, 0, 40);
+        else if (!strcmp(k, "visible")) g_visible = n != 0;
+        else if (!strcmp(k, "auto_f11")) g_autoF11 = n != 0;
+        else if (!strcmp(k, "auto_f4")) g_autoF4 = n != 0;
+        else if (!strcmp(k, "font_name")) { if (*v) MultiByteToWideChar(CP_UTF8, 0, v, -1, g_fontName, 63); }
+        else if (!strcmp(k, "bold")) g_bold = n != 0;
+        else if (!strcmp(k, "outline")) g_outline = n != 0;
+        else if (!strcmp(k, "level")) g_level = clampi(n, 0, 2);
+        else if (!strcmp(k, "width")) g_widthCh = clampi(n, 20, 60);
+        else if (!strcmp(k, "margin_x")) g_marginX = clampi(n, 0, 400);
+        else if (!strcmp(k, "margin_y")) g_marginY = clampi(n, 0, 400);
+        else if (!strcmp(k, "auto_hide_min")) g_autoHideMin = clampi(n, 0, 120);
+        else if (!strcmp(k, "show_traits")) g_showTraits = n != 0;
+        else if (!strcmp(k, "show_upgrades")) g_showUpg = n != 0;
+        else if (!strcmp(k, "color_title")) g_cTitle = parse_color(v, g_cTitle);
+        else if (!strcmp(k, "color_trait")) g_cTrait = parse_color(v, g_cTrait);
+        else if (!strcmp(k, "color_head")) g_cHead = parse_color(v, g_cHead);
+        else if (!strcmp(k, "color_unit")) g_cUnit = parse_color(v, g_cUnit);
+        else if (!strcmp(k, "color_text")) g_cText = parse_color(v, g_cText);
     }
     fclose(f);
 }
 static void save_cfg(void)
 {
     wchar_t p[MAX_PATH];
-    swprintf(p, MAX_PATH, L"%ls\\aoe_tips.ini", g_gameDir);
-    FILE *f = _wfopen(p, L"w");
+    cfg_path(p);
+    FILE *f = _wfopen(p, L"wb");
     if (!f) return;
-    fprintf(f, "corner=%d\nfont=%d\nvisible=%d\nauto_f4=%d\nauto_f11=%d\n", g_corner, g_font, g_visible, g_autoF4, g_autoF11);
+    char fn[200]; WideCharToMultiByte(CP_UTF8, 0, g_fontName, -1, fn, sizeof fn, NULL, NULL);
+    fprintf(f, "corner=%d\r\nfont=%d\r\nfont_name=%s\r\nbold=%d\r\noutline=%d\r\nlevel=%d\r\nvisible=%d\r\n"
+               "width=%d\r\nmargin_x=%d\r\nmargin_y=%d\r\nauto_hide_min=%d\r\nshow_traits=%d\r\nshow_upgrades=%d\r\n"
+               "auto_f4=%d\r\nauto_f11=%d\r\n",
+            g_corner, g_font, fn, g_bold, g_outline, g_level, g_visible, g_widthCh, g_marginX, g_marginY,
+            g_autoHideMin, g_showTraits, g_showUpg, g_autoF4, g_autoF11);
     fclose(f);
+    // màu ghi theo dạng RRGGBB
+    f = _wfopen(p, L"ab");
+    if (!f) return;
+    put_color(f, "color_title", g_cTitle); put_color(f, "color_trait", g_cTrait); put_color(f, "color_head", g_cHead);
+    put_color(f, "color_unit", g_cUnit); put_color(f, "color_text", g_cText);
+    fclose(f);
+}
+
+// Thời điểm sửa file, để tự nạp lại khi bộ cài / Notepad thay đổi
+static ULONGLONG file_stamp(const wchar_t *name)
+{
+    wchar_t p[MAX_PATH]; WIN32_FILE_ATTRIBUTE_DATA a;
+    swprintf(p, MAX_PATH, L"%ls\\%ls", g_gameDir, name);
+    if (!GetFileAttributesExW(p, GetFileExInfoStandard, &a)) return 0;
+    return ((ULONGLONG)a.ftLastWriteTime.dwHighDateTime << 32) | (a.ftLastWriteTime.dwLowDateTime ^ a.nFileSizeLow);
 }
 
 /* ====================================================================== */
@@ -267,15 +348,19 @@ static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
         ADD(buf, C_GREY, 0);
         return n;
     }
-    if (g_manual) { swprintf(buf, bufn, L"%ls   [xem thủ công · F6: về dân của bạn]", c->title); ADD(buf, C_GOLD, 1); }
-    else ADD(c->title, C_GOLD, 1);
-    for (int i = 0; i < c->general.n; i++) ADD(c->general.text[i], C_CYAN, 0);
+    if (g_manual) { swprintf(buf, bufn, L"%ls   [xem thủ công · F6: về dân của bạn]", c->title); ADD(buf, g_cTitle, 1); }
+    else if (g_levelFlash && GetTickCount() < g_levelFlash) {
+        swprintf(buf, bufn, L"%ls   [Hướng dẫn: %ls · Shift+F9 đổi]", c->title, LEVEL_NAME[g_level % 3]); ADD(buf, g_cTitle, 1);
+    }
+    else ADD(c->title, g_cTitle, 1);
+    if (g_showTraits) for (int i = 0; i < c->general.n; i++) ADD(c->general.text[i], g_cTrait, g_bold);
     for (int j = 0; j < c->nsub; j++) {
-        ADD(c->subName[j], C_GOLD, 1);
+        ADD(c->subName[j], g_cHead, 1);
         Block *b = &c->sub[j];
         for (int i = 0; i < b->n; i++) {
             const wchar_t *t = b->text[i];
-            if (t[0] == L'!') ADD(t + 1, C_GREEN, 1); else ADD(t, C_WHITE, 0);
+            if (!g_showUpg && !wcsncmp(t, L"Nâng cấp", 8)) continue;
+            if (t[0] == L'!') ADD(t + 1, g_cUnit, 1); else ADD(t, g_cText, g_bold);
         }
     }
     return n;
@@ -289,15 +374,15 @@ static void build_image(int sw, int sh)
     if (!g_visible || sw < 200 || sh < 150) return;
 
     int fs = g_font > 0 ? g_font : (sh / 74 < 10 ? 10 : sh / 74);
-    int width = fs * 36; if (width > sw * 42 / 100) width = sw * 42 / 100;
+    int width = fs * g_widthCh; if (width > sw * 60 / 100) width = sw * 60 / 100;
     int pad = fs / 2 + 1;
 
     OLine lines[MAXLINES * 8]; wchar_t tmp[512];
     int n = build_lines(lines, MAXLINES * 8, tmp, 512);
 
     HDC dc = CreateCompatibleDC(NULL);
-    HFONT fN = CreateFontW(-fs, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, L"Arial");
-    HFONT fB = CreateFontW(-fs, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, L"Arial");
+    HFONT fN = CreateFontW(-fs, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, g_fontName);
+    HFONT fB = CreateFontW(-fs, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, g_fontName);
     int textW = width - 2 * pad, heights[MAXLINES * 8], total = pad;
     for (int i = 0; i < n; i++) {
         SelectObject(dc, lines[i].bold ? fB : fN);
@@ -329,7 +414,7 @@ static void build_image(int sw, int sh)
         SelectObject(dc, lines[i].bold ? fB : fN);
         const wchar_t *t = lines[i].t;
         SetTextColor(dc, C_BLACK);
-        for (int k = 0; k < 8; k++) {
+        for (int k = 0; k < (g_outline ? 8 : 0); k++) {
             RECT r = {pad + off[k][0], y + off[k][1], pad + textW + off[k][0], y + heights[i] + off[k][1]};
             DrawTextW(dc, t, -1, &r, DT_WORDBREAK | DT_NOPREFIX | align);
         }
@@ -348,8 +433,8 @@ static void build_image(int sw, int sh)
             else g_img[yy * width + xx] = 0;
         }
     g_iw = width; g_ih = height;
-    g_ix = (g_corner & 1) ? sw - width - 8 : 8;
-    g_iy = (g_corner & 2) ? sh - bottomPanel - height : topBar;
+    g_ix = (g_corner & 1) ? sw - width - g_marginX : g_marginX;
+    g_iy = (g_corner & 2) ? sh - bottomPanel - height - g_marginY : topBar + g_marginY;
     if (g_iy < 0) g_iy = 0;
     if (g_ix < 0) g_ix = 0;
 
@@ -475,7 +560,7 @@ static inline void put_px(uint8_t *row, int x, uint32_t p, int bpp)
 
 static int should_show(void)
 {
-    if (!g_visible || !in_match()) return 0;
+    if (!g_visible || g_hiddenThisMatch || !in_match()) return 0;
     int civ = g_manual ? g_manual : my_civ();
     if (civ != g_shownCiv) { g_shownCiv = civ; InterlockedExchange(&g_dirty, 1); }
     return g_shownCiv != 0;
@@ -869,15 +954,35 @@ static DWORD WINAPI key_thread(void *arg)
 {
     (void)arg;
     uint32_t f11Panel = 0; DWORD f11Since = 0; int f11Tries = 0, f4Tries = 0;
+    DWORD lastCheck = 0, matchStart = GetTickCount(), leftAt = 0;
+    ULONGLONG stIni = 0, stTips = 0;
     static const int keys[] = {VK_F6, VK_F7, VK_F8, VK_F9};
     int prev[4] = {0};
     int lastInMatch = -1;
     for (;;) {
         Sleep(30);
         int im = in_match();
+        // tự nạp lại khi aoe_tips.ini hoặc file tips bị sửa (bộ cài / Notepad), không cần mở lại game
+        if (GetTickCount() - lastCheck > 1000u) {
+            lastCheck = GetTickCount();
+            ULONGLONG si = file_stamp(L"aoe_tips.ini"), st = 0;
+            for (int i = 0; i < 3; i++) st = st * 31 + file_stamp(LEVEL_FILE[i]);
+            if (si != stIni || st != stTips) {
+                if (stIni || stTips) {
+                    EnterCriticalSection(&g_cs);
+                    load_cfg(); load_tips();
+                    LeaveCriticalSection(&g_cs);
+                    logf_("nap lai cau hinh: level=%d font=%d '%ls'", g_level, g_font, g_fontName);
+                    request_redraw();
+                }
+                stIni = si; stTips = st;
+            }
+        }
         if (im != lastInMatch) { // vào/ra trận: vẽ lại hoặc gỡ overlay
             lastInMatch = im;
             if (im) g_manual = 0;
+            if (im && GetTickCount() - leftAt > 5000u) { matchStart = GetTickCount(); g_hiddenThisMatch = 0; } // trận mới
+            if (!im) leftAt = GetTickCount();
             {
                 int ok = 1; uint32_t panel = rd32(ADDR_CUR_PANEL, &ok), vt = ok && panel ? rd32(panel, &ok) : 0;
                 uint32_t nm = panel ? rd32(panel + 0x1c, &ok) : 0; char name[32] = {0};
@@ -886,6 +991,10 @@ static DWORD WINAPI key_thread(void *arg)
             }
             request_redraw();
         }
+        if (im && g_autoHideMin && !g_hiddenThisMatch && GetTickCount() - matchStart > (DWORD)g_autoHideMin * 60000u) {
+            g_hiddenThisMatch = 1; logf_("tu an sau %d phut", g_autoHideMin); request_redraw();
+        }
+        if (g_levelFlash && GetTickCount() >= g_levelFlash) { g_levelFlash = 0; request_redraw(); }
         if (im) {
             int ok = 1; uint32_t panel = rd32(ADDR_CUR_PANEL, &ok);
             if (ok && panel && panel != f11Panel) { f11Panel = panel; f11Since = GetTickCount(); f11Tries = 0; f4Tries = 0; }
@@ -912,12 +1021,19 @@ static DWORD WINAPI key_thread(void *arg)
             if (down && !prev[i]) {
                 EnterCriticalSection(&g_cs);
                 switch (keys[i]) {
-                case VK_F7: g_visible = !g_visible; break;
+                case VK_F7:
+                    if (g_hiddenThisMatch) { g_hiddenThisMatch = 0; g_visible = 1; } // hiện lại sau khi tự ẩn
+                    else g_visible = !g_visible;
+                    break;
                 case VK_F8: g_visible = 1; g_manual = next_civ_id(g_manual ? g_manual : g_shownCiv, shift ? -1 : 1); break;
                 case VK_F6: g_visible = 1; g_manual = 0; break;
-                case VK_F9: g_corner = (g_corner + 1) & 3; break;
+                case VK_F9:
+                    if (shift) { g_level = (g_level + 1) % 3; g_visible = 1; load_tips(); g_levelFlash = GetTickCount() + 3000; } // Shift+F9: đổi cấp độ
+                    else g_corner = (g_corner + 1) & 3;
+                    break;
                 }
                 save_cfg();
+                stIni = file_stamp(L"aoe_tips.ini"); // tự ghi thì không cần nạp lại
                 LeaveCriticalSection(&g_cs);
                 request_redraw();
             }
@@ -942,7 +1058,7 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)
         load_cfg();
         load_tips();
         int ok = hook_iat();
-        logf_("AoE Tips mod v2 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
+        logf_("AoE Tips mod v3 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
         CloseHandle(CreateThread(NULL, 0, key_thread, NULL, 0, NULL));
     }
     return TRUE;
