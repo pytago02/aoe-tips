@@ -1,0 +1,949 @@
+// AoE-HD Tips mod — proxy cho data\dsound.dll
+// - Chuyển tiếp mọi hàm DirectSound sang data\dsound_o.dll (file gốc đã đổi tên).
+// - Bắt DirectDrawCreate của game, hook primary surface, vẽ chữ tips trực tiếp
+//   vào khung hình của game (giống thông tin F11).
+// - Nội dung: <thư mục game>\aoe_tips.txt ; cấu hình: aoe_tips.ini
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <wchar.h>
+
+/* ====================================================================== */
+/*  1. Chuyển tiếp DirectSound                                             */
+/* ====================================================================== */
+static wchar_t g_dataDir[MAX_PATH], g_gameDir[MAX_PATH];
+static HMODULE g_self, g_real;
+void *g_fn[12];
+static const char *g_names[12] = {
+    "DirectSoundCreate", "DirectSoundEnumerateA", "DirectSoundEnumerateW", "DllCanUnloadNow",
+    "DllGetClassObject", "DirectSoundCaptureCreate", "DirectSoundCaptureEnumerateA",
+    "DirectSoundCaptureEnumerateW", "GetDeviceID", "DirectSoundFullDuplexCreate",
+    "DirectSoundCreate8", "DirectSoundCaptureCreate8"};
+
+void resolve_all(void)
+{
+    if (!g_real) {
+        wchar_t p[MAX_PATH];
+        swprintf(p, MAX_PATH, L"%ls\\dsound_o.dll", g_dataDir);
+        g_real = LoadLibraryW(p);
+        if (!g_real) { // dự phòng: dsound hệ thống
+            GetSystemDirectoryW(p, MAX_PATH);
+            wcscat(p, L"\\dsound.dll");
+            g_real = LoadLibraryW(p);
+        }
+    }
+    for (int i = 0; i < 12; i++)
+        if (!g_fn[i] && g_real) g_fn[i] = (void *)GetProcAddress(g_real, g_names[i]);
+}
+
+#define STUB(name, i)                                                        \
+    __attribute__((naked)) void name(void)                                   \
+    {                                                                        \
+        __asm__ volatile("cmpl $0, %0\n\t"                                   \
+                         "jne 1f\n\t"                                        \
+                         "pushal\n\t"                                        \
+                         "movl %1, %%eax\n\t"                                \
+                         "call *%%eax\n\t"                                   \
+                         "popal\n"                                           \
+                         "1:\n\t"                                            \
+                         "jmp *%0\n" ::"m"(g_fn[i]), "i"(resolve_all));      \
+    }
+STUB(DirectSoundCreate, 0)
+STUB(DirectSoundEnumerateA, 1)
+STUB(DirectSoundEnumerateW, 2)
+STUB(DllCanUnloadNow, 3)
+STUB(DllGetClassObject, 4)
+STUB(DirectSoundCaptureCreate, 5)
+STUB(DirectSoundCaptureEnumerateA, 6)
+STUB(DirectSoundCaptureEnumerateW, 7)
+STUB(GetDeviceID, 8)
+STUB(DirectSoundFullDuplexCreate, 9)
+STUB(DirectSoundCreate8, 10)
+STUB(DirectSoundCaptureCreate8, 11)
+
+/* ====================================================================== */
+/*  2. Log                                                                 */
+/* ====================================================================== */
+static void logf_(const char *fmt, ...)
+{
+    wchar_t p[MAX_PATH];
+    swprintf(p, MAX_PATH, L"%ls\\aoe_tips.log", g_gameDir);
+    FILE *f = _wfopen(p, L"a");
+    if (!f) return;
+    SYSTEMTIME t; GetLocalTime(&t);
+    fprintf(f, "%02d:%02d:%02d ", t.wHour, t.wMinute, t.wSecond);
+    va_list a; va_start(a, fmt); vfprintf(f, fmt, a); va_end(a);
+    fputc('\n', f);
+    fclose(f);
+}
+
+/* ====================================================================== */
+/*  3. Đọc trạng thái game (địa chỉ lấy từ EMPIRESX.EXE bản HD)            */
+/* ====================================================================== */
+//  [0x588138+0xc]        = panel (màn hình) hiện tại; panel+0x1c = tên
+//  vtable 0x54b7f0       = "Game Screen" (đang trong trận)
+//  [0x585e88]            = đối tượng game; game+0x3f4 = world
+//  world+0x3c (short)    = số người chơi; world+0x40 = mảng người chơi; world+0x7c (short) = người chơi hiện tại
+//  player+0x109 (byte)   = dân tộc (1 Ai Cập ... 16 Macedonia)
+#define ADDR_CUR_PANEL   (0x588138 + 0xc)
+#define VT_GAME_SCREEN   0x54b7f0
+#define ADDR_GAME        0x585e88
+
+static int rd(uintptr_t addr, void *out, size_t n)
+{
+    SIZE_T got = 0;
+    if (addr < 0x10000) return 0;
+    return ReadProcessMemory(GetCurrentProcess(), (void *)addr, out, n, &got) && got == n;
+}
+static uint32_t rd32(uintptr_t a, int *ok) { uint32_t v = 0; if (!rd(a, &v, 4)) *ok = 0; return v; }
+
+static int in_match(void)
+{
+#ifdef TIPS_TEST
+    return 1;
+#endif
+    int ok = 1;
+    uint32_t panel = rd32(ADDR_CUR_PANEL, &ok);
+    if (!ok || !panel) return 0;
+    uint32_t vt = rd32(panel, &ok);
+    if (ok && vt == VT_GAME_SCREEN) return 1;
+    uint32_t name = rd32(panel + 0x1c, &ok);
+    char buf[16] = {0};
+    if (ok && name && rd(name, buf, 12)) return !memcmp(buf, "Game Screen", 12);
+    return 0;
+}
+
+static int my_civ(void) // 0 nếu không đọc được
+{
+#ifdef TIPS_TEST
+    return 4;
+#endif
+    int ok = 1;
+    uint32_t game = rd32(ADDR_GAME, &ok);
+    uint32_t world = ok && game ? rd32(game + 0x3f4, &ok) : 0;
+    if (!ok || !world) return 0;
+    int16_t cnt = 0, cur = 0;
+    if (!rd(world + 0x3c, &cnt, 2) || !rd(world + 0x7c, &cur, 2)) return 0;
+    if (cur < 0 || cur >= cnt || cnt > 9) return 0;
+    uint32_t players = rd32(world + 0x40, &ok);
+    uint32_t pl = ok && players ? rd32(players + cur * 4, &ok) : 0;
+    uint8_t civ = 0;
+    if (!ok || !pl || !rd(pl + 0x109, &civ, 1)) return 0;
+    return (civ >= 1 && civ <= 16) ? civ : 0;
+}
+
+/* ====================================================================== */
+/*  4. Nội dung tips (aoe_tips.txt)                                        */
+/* ====================================================================== */
+//  "# CIV <id> Tên"  -> một dân tộc (id = mã dân tộc trong game, 1..16)
+//  dòng thường ngay sau tiêu đề -> bonus / ghi chú chung
+//  "## Tên mục"      -> mục con (vd: Đời Đồng, Đời Sắt); dòng "!" = tô xanh
+#define MAXLINES 24
+typedef struct { wchar_t *text[MAXLINES]; int n; } Block;
+typedef struct { int id; wchar_t *title; Block general; wchar_t *subName[6]; Block sub[6]; int nsub; } Page;
+
+static Page g_civs[40];
+static int g_ncivs;
+static char g_loadErr[200];
+
+static int g_corner = 1, g_font, g_visible = 1, g_autoF11 = 1, g_autoF4 = 1;
+static int g_manual;        // 0 = tự nhận dân tộc; >0 = id dân tộc đang xem thủ công
+static int g_shownCiv;      // dân tộc đang vẽ
+static volatile LONG g_dirty = 1;
+
+static void blk_add(Block *b, const wchar_t *s) { if (b->n < MAXLINES) b->text[b->n++] = _wcsdup(s); }
+static void blk_trim(Block *b)
+{
+    while (b->n && !b->text[b->n - 1][0]) free(b->text[--b->n]);
+    while (b->n && !b->text[0][0]) { free(b->text[0]); memmove(b->text, b->text + 1, (--b->n) * sizeof(wchar_t *)); }
+}
+static void free_pages(void)
+{
+    for (int i = 0; i < g_ncivs; i++) {
+        Page *p = &g_civs[i];
+        free(p->title);
+        for (int k = 0; k < p->general.n; k++) free(p->general.text[k]);
+        for (int j = 0; j < p->nsub; j++) { free(p->subName[j]); for (int k = 0; k < p->sub[j].n; k++) free(p->sub[j].text[k]); }
+    }
+    memset(g_civs, 0, sizeof g_civs);
+    g_ncivs = 0;
+}
+static Page *find_civ(int id)
+{
+    for (int i = 0; i < g_ncivs; i++) if (g_civs[i].id == id) return &g_civs[i];
+    return NULL;
+}
+
+static void load_tips(void)
+{
+    free_pages();
+    g_loadErr[0] = 0;
+    wchar_t path[MAX_PATH];
+    swprintf(path, MAX_PATH, L"%ls\\aoe_tips.txt", g_gameDir);
+    FILE *f = _wfopen(path, L"rb");
+    if (!f) { strcpy(g_loadErr, "Khong tim thay aoe_tips.txt trong thu muc game"); return; }
+    char line[2048]; wchar_t w[2048];
+    Page *cur = NULL; Block *target = NULL;
+    while (fgets(line, sizeof line, f)) {
+        char *s = line;
+        if ((unsigned char)s[0] == 0xEF && (unsigned char)s[1] == 0xBB && (unsigned char)s[2] == 0xBF) s += 3;
+        size_t L = strlen(s);
+        while (L && (s[L - 1] == '\n' || s[L - 1] == '\r' || s[L - 1] == ' ' || s[L - 1] == '\t')) s[--L] = 0;
+        if (s[0] == '/' && s[1] == '/') continue;
+        MultiByteToWideChar(CP_UTF8, 0, s, -1, w, 2048);
+        if (!wcsncmp(w, L"# CIV ", 6)) {
+            if (g_ncivs >= 40) { cur = NULL; target = NULL; continue; }
+            cur = &g_civs[g_ncivs++];
+            wchar_t *t = w + 6, *end;
+            long id = wcstol(t, &end, 10);
+            if (end != t) { cur->id = (int)id; t = end; while (*t == L' ') t++; }
+            else cur->id = g_ncivs;
+            cur->title = _wcsdup(t);
+            target = &cur->general;
+        } else if (!wcsncmp(w, L"# ", 2)) {
+            cur = NULL; target = NULL; // khối khác (bỏ qua)
+        } else if (!wcsncmp(w, L"## ", 3) && cur) {
+            if (cur->nsub < 6) { cur->subName[cur->nsub] = _wcsdup(w + 3); target = &cur->sub[cur->nsub++]; }
+            else target = NULL;
+        } else if (target) blk_add(target, w);
+    }
+    fclose(f);
+    for (int i = 0; i < g_ncivs; i++) { blk_trim(&g_civs[i].general); for (int j = 0; j < g_civs[i].nsub; j++) blk_trim(&g_civs[i].sub[j]); }
+}
+
+static void load_cfg(void)
+{
+    wchar_t p[MAX_PATH];
+    swprintf(p, MAX_PATH, L"%ls\\aoe_tips.ini", g_gameDir);
+    FILE *f = _wfopen(p, L"r");
+    if (!f) return;
+    char k[64]; int v;
+    while (fscanf(f, " %63[^=]=%d", k, &v) == 2) {
+        if (!strcmp(k, "corner")) g_corner = v & 3;
+        else if (!strcmp(k, "font")) g_font = v;
+        else if (!strcmp(k, "visible")) g_visible = v;
+        else if (!strcmp(k, "auto_f11")) g_autoF11 = v;
+        else if (!strcmp(k, "auto_f4")) g_autoF4 = v;
+    }
+    fclose(f);
+}
+static void save_cfg(void)
+{
+    wchar_t p[MAX_PATH];
+    swprintf(p, MAX_PATH, L"%ls\\aoe_tips.ini", g_gameDir);
+    FILE *f = _wfopen(p, L"w");
+    if (!f) return;
+    fprintf(f, "corner=%d\nfont=%d\nvisible=%d\nauto_f4=%d\nauto_f11=%d\n", g_corner, g_font, g_visible, g_autoF4, g_autoF11);
+    fclose(f);
+}
+
+/* ====================================================================== */
+/*  5. Dựng ảnh overlay (RGB + mask) bằng GDI vào DIB 32-bit               */
+/* ====================================================================== */
+#define C_GOLD  RGB(255, 220, 80)
+#define C_WHITE RGB(255, 255, 255)
+#define C_CYAN  RGB(120, 210, 255)
+#define C_GREEN RGB(120, 255, 120)
+#define C_GREY  RGB(190, 190, 190)
+#define C_RED   RGB(255, 90, 60)
+#define C_BLACK RGB(0, 0, 0)
+
+typedef struct { const wchar_t *t; COLORREF c; int bold; } OLine;
+
+static uint32_t *g_img;            // 0 = trong suốt, 0x01RRGGBB = chữ, 0x02000000 = nền tối
+static int g_iw, g_ih, g_ix, g_iy;
+static int g_builtFor_w, g_builtFor_h;
+
+static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
+{
+    int n = 0;
+#define ADD(T, C, B) do { if (n < max) { L[n].t = (T); L[n].c = (C); L[n].bold = (B); n++; } } while (0)
+    if (g_loadErr[0]) { MultiByteToWideChar(CP_UTF8, 0, g_loadErr, -1, buf, bufn); ADD(buf, C_RED, 1); return n; }
+    Page *c = find_civ(g_shownCiv);
+    if (!c) {
+        swprintf(buf, bufn, L"Chưa có tips cho dân tộc #%d (F8: xem dân tộc khác)", g_shownCiv);
+        ADD(buf, C_GREY, 0);
+        return n;
+    }
+    if (g_manual) { swprintf(buf, bufn, L"%ls   [xem thủ công · F6: về dân của bạn]", c->title); ADD(buf, C_GOLD, 1); }
+    else ADD(c->title, C_GOLD, 1);
+    for (int i = 0; i < c->general.n; i++) ADD(c->general.text[i], C_CYAN, 0);
+    for (int j = 0; j < c->nsub; j++) {
+        ADD(c->subName[j], C_GOLD, 1);
+        Block *b = &c->sub[j];
+        for (int i = 0; i < b->n; i++) {
+            const wchar_t *t = b->text[i];
+            if (t[0] == L'!') ADD(t + 1, C_GREEN, 1); else ADD(t, C_WHITE, 0);
+        }
+    }
+    return n;
+#undef ADD
+}
+
+static void build_image(int sw, int sh)
+{
+    free(g_img); g_img = NULL; g_iw = g_ih = 0;
+    g_builtFor_w = sw; g_builtFor_h = sh;
+    if (!g_visible || sw < 200 || sh < 150) return;
+
+    int fs = g_font > 0 ? g_font : (sh / 74 < 10 ? 10 : sh / 74);
+    int width = fs * 36; if (width > sw * 42 / 100) width = sw * 42 / 100;
+    int pad = fs / 2 + 1;
+
+    OLine lines[MAXLINES * 8]; wchar_t tmp[512];
+    int n = build_lines(lines, MAXLINES * 8, tmp, 512);
+
+    HDC dc = CreateCompatibleDC(NULL);
+    HFONT fN = CreateFontW(-fs, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, L"Arial");
+    HFONT fB = CreateFontW(-fs, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, NONANTIALIASED_QUALITY, 0, L"Arial");
+    int textW = width - 2 * pad, heights[MAXLINES * 8], total = pad;
+    for (int i = 0; i < n; i++) {
+        SelectObject(dc, lines[i].bold ? fB : fN);
+        RECT r = {0, 0, textW, 0};
+        DrawTextW(dc, lines[i].t[0] ? lines[i].t : L" ", -1, &r, DT_CALCRECT | DT_WORDBREAK | DT_NOPREFIX);
+        heights[i] = lines[i].t[0] ? (r.bottom - r.top) : fs / 2;
+        total += heights[i];
+    }
+    total += pad;
+    int height = total;
+    int topBar = sh / 26 + 4, bottomPanel = sh * 22 / 100;
+    if (height > sh - topBar - bottomPanel - 8) height = sh - topBar - bottomPanel - 8;
+    if (height < 30) { DeleteObject(fN); DeleteObject(fB); DeleteDC(dc); return; }
+
+    BITMAPINFO bi = {0};
+    bi.bmiHeader.biSize = sizeof bi.bmiHeader; bi.bmiHeader.biWidth = width; bi.bmiHeader.biHeight = -height;
+    bi.bmiHeader.biPlanes = 1; bi.bmiHeader.biBitCount = 32; bi.bmiHeader.biCompression = BI_RGB;
+    uint32_t *px = NULL;
+    HBITMAP bmp = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, (void **)&px, NULL, 0);
+    if (!bmp) { DeleteObject(fN); DeleteObject(fB); DeleteDC(dc); return; }
+    HGDIOBJ oldBmp = SelectObject(dc, bmp);
+    const uint32_t KEY = 0x00030201;
+    for (int i = 0; i < width * height; i++) px[i] = KEY;
+    SetBkMode(dc, TRANSPARENT);
+    UINT align = (g_corner & 1) ? DT_RIGHT : DT_LEFT;
+    int y = pad;
+    static const int off[8][2] = {{-1,0},{1,0},{0,-1},{0,1},{-1,-1},{1,1},{-1,1},{1,-1}};
+    for (int i = 0; i < n && y < height - pad; i++) {
+        SelectObject(dc, lines[i].bold ? fB : fN);
+        const wchar_t *t = lines[i].t;
+        SetTextColor(dc, C_BLACK);
+        for (int k = 0; k < 8; k++) {
+            RECT r = {pad + off[k][0], y + off[k][1], pad + textW + off[k][0], y + heights[i] + off[k][1]};
+            DrawTextW(dc, t, -1, &r, DT_WORDBREAK | DT_NOPREFIX | align);
+        }
+        SetTextColor(dc, lines[i].c);
+        RECT r = {pad, y, pad + textW, y + heights[i]};
+        DrawTextW(dc, t, -1, &r, DT_WORDBREAK | DT_NOPREFIX | align);
+        y += heights[i];
+    }
+    GdiFlush();
+
+    g_img = (uint32_t *)malloc((size_t)width * height * 4);
+    for (int yy = 0; yy < height; yy++)
+        for (int xx = 0; xx < width; xx++) {
+            uint32_t p = px[yy * width + xx] & 0xFFFFFF;
+            if (p != KEY) g_img[yy * width + xx] = 0x01000000 | p;
+            else g_img[yy * width + xx] = 0;
+        }
+    g_iw = width; g_ih = height;
+    g_ix = (g_corner & 1) ? sw - width - 8 : 8;
+    g_iy = (g_corner & 2) ? sh - bottomPanel - height : topBar;
+    if (g_iy < 0) g_iy = 0;
+    if (g_ix < 0) g_ix = 0;
+
+    SelectObject(dc, oldBmp); DeleteObject(bmp);
+    DeleteObject(fN); DeleteObject(fB); DeleteDC(dc);
+}
+
+
+/* ====================================================================== */
+/*  6. Hook DirectDraw                                                     */
+/* ====================================================================== */
+typedef HRESULT(WINAPI *DDCreate_t)(GUID *, void **, void *);
+typedef HRESULT(WINAPI *QI_t)(void *, const GUID *, void **);
+typedef HRESULT(WINAPI *CreateSurface_t)(void *, void *, void **, void *);
+typedef ULONG(WINAPI *Release_t)(void *);
+typedef HRESULT(WINAPI *Blt_t)(void *, RECT *, void *, RECT *, DWORD, void *);
+typedef HRESULT(WINAPI *BltFast_t)(void *, DWORD, DWORD, void *, RECT *, DWORD);
+typedef HRESULT(WINAPI *Flip_t)(void *, void *, DWORD);
+typedef HRESULT(WINAPI *Lock_t)(void *, RECT *, void *, DWORD, HANDLE);
+typedef HRESULT(WINAPI *Unlock_t)(void *, void *);
+typedef HRESULT(WINAPI *GetDC_t)(void *, HDC *);
+typedef HRESULT(WINAPI *ReleaseDC_t)(void *, HDC);
+typedef HRESULT(WINAPI *GetPalette_t)(void *, void **);
+typedef HRESULT(WINAPI *PalGetEntries_t)(void *, DWORD, DWORD, DWORD, PALETTEENTRY *);
+
+static DDCreate_t o_DDCreate;
+typedef struct { void **vt; QI_t qi; CreateSurface_t cs; } DDVt;
+static DDVt g_ddvt[8]; static int g_nddvt;
+
+static void **g_svt; // vtable surface đã hook
+static Release_t o_Release; static Blt_t o_Blt; static BltFast_t o_BltFast; static Flip_t o_Flip;
+static Lock_t o_Lock; static Unlock_t o_Unlock; static GetDC_t o_GetDC; static ReleaseDC_t o_ReleaseDC;
+
+static void *g_primary;
+static CRITICAL_SECTION g_cs;
+static int g_busy;            // game đang Lock/GetDC primary
+static int g_shown;           // overlay đang nằm trên primary
+static uint8_t *g_save; static int g_sx, g_sy, g_sw, g_sh, g_sbpp; // vùng đã lưu
+
+static void patch(void **slot, void *fn)
+{
+    DWORD old;
+    VirtualProtect(slot, sizeof(void *), PAGE_EXECUTE_READWRITE, &old);
+    *slot = fn;
+    VirtualProtect(slot, sizeof(void *), old, &old);
+}
+
+typedef struct { uint8_t *mem; int pitch, bpp, w, h; } LockInfo;
+static int lock_primary(LockInfo *li)
+{
+    uint8_t desc[124] = {0};
+    *(DWORD *)desc = 108;
+    if (o_Lock(g_primary, NULL, desc, 1 /*DDLOCK_WAIT*/, NULL) != 0) return 0;
+    li->h = *(DWORD *)(desc + 8); li->w = *(DWORD *)(desc + 12);
+    li->pitch = *(LONG *)(desc + 16); li->mem = *(uint8_t **)(desc + 36);
+    li->bpp = *(DWORD *)(desc + 84);
+    if (!li->bpp) li->bpp = 8;
+    if (!li->mem) { o_Unlock(g_primary, NULL); return 0; }
+    return 1;
+}
+
+// Gỡ overlay: trả lại các pixel game đã lưu
+static void remove_overlay(void)
+{
+    if (!g_shown || !g_primary) return;
+    LockInfo li;
+    if (!lock_primary(&li)) { g_shown = 0; return; }
+    if (li.bpp == g_sbpp && g_sx + g_sw <= li.w && g_sy + g_sh <= li.h) {
+        int bpx = g_sbpp / 8;
+        for (int y = 0; y < g_sh; y++)
+            memcpy(li.mem + (size_t)(g_sy + y) * li.pitch + g_sx * bpx, g_save + (size_t)y * g_sw * bpx, g_sw * bpx);
+    }
+    o_Unlock(g_primary, NULL);
+    g_shown = 0;
+}
+
+static uint8_t g_palIdx[8]; static uint8_t g_dark[256]; static PALETTEENTRY g_lastPal[256]; static int g_palOk;
+static uint8_t nearest(PALETTEENTRY *pal, int r, int g, int b)
+{
+    int best = 0, bd = 1 << 30;
+    for (int i = 0; i < 256; i++) {
+        int dr = pal[i].peRed - r, dg = pal[i].peGreen - g, db = pal[i].peBlue - b;
+        int d = dr * dr * 3 + dg * dg * 4 + db * db * 2;
+        if (d < bd) { bd = d; best = i; }
+    }
+    return (uint8_t)best;
+}
+static int g_ncols; static uint32_t g_cols[16];
+static void refresh_palette(void)
+{
+    void *pal = NULL; PALETTEENTRY pe[256];
+    void **vt = *(void ***)g_primary;
+    if (((GetPalette_t)vt[20])(g_primary, &pal) != 0 || !pal) { g_palOk = 0; return; }
+    void **pvt = *(void ***)pal;
+    int ok = ((PalGetEntries_t)pvt[4])(pal, 0, 0, 256, pe) == 0;
+    ((Release_t)pvt[2])(pal);
+    if (!ok) { g_palOk = 0; return; }
+    if (g_palOk && !memcmp(pe, g_lastPal, sizeof pe)) return;
+    memcpy(g_lastPal, pe, sizeof pe);
+    for (int i = 0; i < 256; i++) // bảng làm tối ~45%
+        g_dark[i] = nearest(pe, pe[i].peRed * 45 / 100, pe[i].peGreen * 45 / 100, pe[i].peBlue * 45 / 100);
+    g_ncols = 0; // cache màu chữ -> index sẽ dựng lại
+    g_palOk = 1;
+}
+static uint8_t col_index(uint32_t bgr)
+{
+    for (int i = 0; i < g_ncols; i++) if (g_cols[i] == bgr) return g_palIdx[i];
+    uint8_t idx = nearest(g_lastPal, (bgr >> 16) & 0xFF, (bgr >> 8) & 0xFF, bgr & 0xFF); // pixel DIB = 0x00RRGGBB
+    if (g_ncols < 8) { g_cols[g_ncols] = bgr; g_palIdx[g_ncols++] = idx; }
+    return idx;
+}
+
+// Vẽ overlay: lưu vùng nền rồi ghi pixel overlay
+static inline void put_px(uint8_t *row, int x, uint32_t p, int bpp)
+{
+    if ((p >> 24) != 1) return; // chỉ vẽ pixel chữ (không nền)
+    uint32_t c = p & 0xFFFFFF;
+    if (bpp == 8) row[x] = col_index(c);
+    else if (bpp == 32) ((uint32_t *)row)[x] = c;
+    else { int r = (c >> 16) & 0xFF, g = (c >> 8) & 0xFF, b = c & 0xFF;
+           ((uint16_t *)row)[x] = (uint16_t)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)); }
+}
+
+static int should_show(void)
+{
+    if (!g_visible || !in_match()) return 0;
+    int civ = g_manual ? g_manual : my_civ();
+    if (civ != g_shownCiv) { g_shownCiv = civ; InterlockedExchange(&g_dirty, 1); }
+    return g_shownCiv != 0;
+}
+
+// Vẽ overlay đầy đủ: lưu vùng nền rồi ghi pixel chữ
+static void draw_overlay(void)
+{
+    if (!g_primary || g_busy || g_shown) return;
+    if (!should_show()) return;
+    LockInfo li;
+    if (!lock_primary(&li)) return;
+    if (g_dirty || li.w != g_builtFor_w || li.h != g_builtFor_h) {
+        InterlockedExchange(&g_dirty, 0);
+        o_Unlock(g_primary, NULL);
+        build_image(li.w, li.h);
+        if (!lock_primary(&li)) return;
+    }
+    if (!g_img || (li.bpp != 8 && li.bpp != 16 && li.bpp != 32)) { o_Unlock(g_primary, NULL); return; }
+    if (li.bpp == 8) { o_Unlock(g_primary, NULL); refresh_palette(); if (!g_palOk) return; if (!lock_primary(&li)) return; }
+
+    int w = g_iw, h = g_ih;
+    if (g_ix + w > li.w) w = li.w - g_ix;
+    if (g_iy + h > li.h) h = li.h - g_iy;
+    if (w <= 0 || h <= 0) { o_Unlock(g_primary, NULL); return; }
+    int bpx = li.bpp / 8;
+    free(g_save);
+    g_save = (uint8_t *)malloc((size_t)w * h * bpx);
+    g_sx = g_ix; g_sy = g_iy; g_sw = w; g_sh = h; g_sbpp = li.bpp;
+    for (int y = 0; y < h; y++) {
+        uint8_t *row = li.mem + (size_t)(g_iy + y) * li.pitch;
+        memcpy(g_save + (size_t)y * w * bpx, row + g_ix * bpx, w * bpx);
+        const uint32_t *src = g_img + (size_t)y * g_iw;
+        for (int x = 0; x < w; x++) if (src[x]) put_px(row, g_ix + x, src[x], li.bpp);
+    }
+    o_Unlock(g_primary, NULL);
+    g_shown = 1;
+}
+
+// Game vừa vẽ vào vùng (x,y,w,h) của primary: cập nhật nền đã lưu cho phần giao
+// với overlay và vẽ lại chữ ngay tại đó — không gỡ overlay nên không chớp.
+static void refresh_area(int x, int y, int w, int h)
+{
+    int x0 = x > g_sx ? x : g_sx, y0 = y > g_sy ? y : g_sy;
+    int x1 = x + w < g_sx + g_sw ? x + w : g_sx + g_sw, y1 = y + h < g_sy + g_sh ? y + h : g_sy + g_sh;
+    if (x0 >= x1 || y0 >= y1) return;
+    LockInfo li;
+    if (!lock_primary(&li)) return;
+    if (li.bpp != g_sbpp || g_sx + g_sw > li.w || g_sy + g_sh > li.h) { o_Unlock(g_primary, NULL); g_shown = 0; return; }
+    int bpx = li.bpp / 8;
+    for (int yy = y0; yy < y1; yy++) {
+        uint8_t *row = li.mem + (size_t)yy * li.pitch;
+        uint8_t *sv = g_save + (size_t)(yy - g_sy) * g_sw * bpx;
+        memcpy(sv + (x0 - g_sx) * bpx, row + x0 * bpx, (x1 - x0) * bpx);
+        const uint32_t *src = g_img + (size_t)(yy - g_iy) * g_iw - g_ix;
+        for (int xx = x0; xx < x1; xx++) if (src[xx]) put_px(row, xx, src[xx], li.bpp);
+    }
+    o_Unlock(g_primary, NULL);
+}
+
+static int hits(int x, int y, int w, int h)
+{
+    if (!g_shown) return 0;
+    return !(x >= g_sx + g_sw || y >= g_sy + g_sh || x + w <= g_sx || y + h <= g_sy);
+}
+
+/* ---- thống kê gọi hàm (ghi log định kỳ) ---- */
+static LONG c_blt, c_bltf, c_flip, c_lock, c_dc, c_stamp;
+static DWORD c_t0;
+static void stats_tick(void)
+{
+    DWORD now = GetTickCount();
+    if (!c_t0) c_t0 = now;
+    if (now - c_t0 >= 20000) {
+        static int n;
+        if (n++ < 6) logf_("20s: Blt=%ld (stamp=%ld) BltFast=%ld Flip=%ld Lock=%ld GetDC=%ld shown=%d", c_blt, c_stamp, c_bltf, c_flip, c_lock, c_dc, g_shown);
+        c_blt = c_bltf = c_flip = c_lock = c_dc = c_stamp = 0; c_t0 = now;
+    }
+}
+
+// sau khi game vẽ xong vào primary
+static void after_paint(int full, int x, int y, int w, int h)
+{
+    if (!g_shown) { draw_overlay(); return; }
+    if (g_dirty || !should_show()) { remove_overlay(); draw_overlay(); return; }
+    if (full) refresh_area(g_sx, g_sy, g_sw, g_sh);
+    else refresh_area(x, y, w, h);
+}
+
+
+/* ---- chèn chữ vào ảnh nguồn trước khi game blt lên màn hình (chống chớp) ---- */
+static int lock_surf(void *surf, LockInfo *li)
+{
+    uint8_t desc[124] = {0};
+    *(DWORD *)desc = 108;
+    if (o_Lock(surf, NULL, desc, 1, NULL) != 0) return 0;
+    li->h = *(DWORD *)(desc + 8); li->w = *(DWORD *)(desc + 12);
+    li->pitch = *(LONG *)(desc + 16); li->mem = *(uint8_t **)(desc + 36);
+    li->bpp = *(DWORD *)(desc + 84);
+    if (!li->bpp) li->bpp = 8;
+    if (!li->mem) { o_Unlock(surf, NULL); return 0; }
+    return 1;
+}
+static uint8_t *g_stBuf; static size_t g_stCap;
+static void *g_stSurf; static int g_stX, g_stY, g_stW, g_stH, g_stBpx;
+
+static int stamp_src(RECT *dr, void *src, RECT *sr)
+{
+    if (!g_img || !g_save) return 0;
+    LockInfo li;
+    if (!lock_surf(src, &li)) return 0;
+    RECT S = sr ? *sr : (RECT){0, 0, li.w, li.h};
+    RECT D = dr ? *dr : (RECT){0, 0, g_builtFor_w, g_builtFor_h};
+    int ok = li.bpp == g_sbpp && (S.right - S.left) == (D.right - D.left) && (S.bottom - S.top) == (D.bottom - D.top)
+             && S.left >= 0 && S.top >= 0 && S.right <= li.w && S.bottom <= li.h;
+    int x0 = D.left > g_sx ? D.left : g_sx, y0 = D.top > g_sy ? D.top : g_sy;
+    int x1 = D.right < g_sx + g_sw ? D.right : g_sx + g_sw, y1 = D.bottom < g_sy + g_sh ? D.bottom : g_sy + g_sh;
+    if (!ok || x0 >= x1 || y0 >= y1) { o_Unlock(src, NULL); return 0; }
+    int bpx = li.bpp / 8, w = x1 - x0, h = y1 - y0;
+    size_t need = (size_t)w * h * bpx;
+    if (need > g_stCap) { free(g_stBuf); g_stBuf = (uint8_t *)malloc(need); g_stCap = g_stBuf ? need : 0; }
+    if (!g_stBuf) { o_Unlock(src, NULL); return 0; }
+    int sx0 = S.left + (x0 - D.left), sy0 = S.top + (y0 - D.top);
+    for (int yy = 0; yy < h; yy++) {
+        uint8_t *row = li.mem + (size_t)(sy0 + yy) * li.pitch;           // dòng trong ảnh nguồn
+        uint8_t *px = row + (size_t)sx0 * bpx;
+        memcpy(g_stBuf + (size_t)yy * w * bpx, px, w * bpx);            // sao lưu ảnh nguồn
+        memcpy(g_save + ((size_t)(y0 + yy - g_sy) * g_sw + (x0 - g_sx)) * bpx, px, w * bpx); // nền thật dưới chữ
+        const uint32_t *img = g_img + (size_t)(y0 + yy - g_iy) * g_iw;
+        for (int xx = 0; xx < w; xx++) { uint32_t p = img[x0 + xx - g_ix]; if (p) put_px(row, sx0 + xx, p, li.bpp); }
+    }
+    o_Unlock(src, NULL);
+    g_stSurf = src; g_stX = sx0; g_stY = sy0; g_stW = w; g_stH = h; g_stBpx = bpx;
+    return 1;
+}
+static void unstamp_src(void)
+{
+    LockInfo li;
+    if (!g_stSurf || !lock_surf(g_stSurf, &li)) { g_stSurf = NULL; return; }
+    for (int yy = 0; yy < g_stH; yy++)
+        memcpy(li.mem + (size_t)(g_stY + yy) * li.pitch + (size_t)g_stX * g_stBpx, g_stBuf + (size_t)yy * g_stW * g_stBpx, g_stW * g_stBpx);
+    o_Unlock(g_stSurf, NULL);
+    g_stSurf = NULL;
+}
+
+/* ---- hook surface ---- */
+static ULONG WINAPI h_Release(void *s)
+{
+    if (s != g_primary) return o_Release(s);
+    EnterCriticalSection(&g_cs);
+    ULONG r = o_Release(s);
+    if (r == 0) { g_primary = NULL; g_shown = 0; g_busy = 0; logf_("primary released"); }
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+static HRESULT WINAPI h_Blt(void *s, RECT *dr, void *src, RECT *sr, DWORD fl, void *fx)
+{
+    if (s != g_primary) return o_Blt(s, dr, src, sr, fl, fx);
+    EnterCriticalSection(&g_cs);
+    c_blt++; stats_tick();
+    HRESULT r;
+    // đường chính: chữ đi cùng khung hình trong 1 lần blt -> không có khung hình thiếu chữ
+    if (g_shown && !g_dirty && src && *(void ***)src == g_svt && should_show() && !g_dirty && stamp_src(dr, src, sr)) {
+        r = o_Blt(s, dr, src, sr, fl, fx);
+        unstamp_src();
+        c_stamp++;
+    } else {
+        r = o_Blt(s, dr, src, sr, fl, fx);
+        if (dr) after_paint(0, dr->left, dr->top, dr->right - dr->left, dr->bottom - dr->top);
+        else after_paint(1, 0, 0, 0, 0);
+    }
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+static HRESULT WINAPI h_BltFast(void *s, DWORD x, DWORD y, void *src, RECT *sr, DWORD tr)
+{
+    if (s != g_primary) return o_BltFast(s, x, y, src, sr, tr);
+    EnterCriticalSection(&g_cs);
+    c_bltf++; stats_tick();
+    HRESULT r = o_BltFast(s, x, y, src, sr, tr);
+    if (sr) after_paint(0, x, y, sr->right - sr->left, sr->bottom - sr->top);
+    else after_paint(1, 0, 0, 0, 0);
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+static HRESULT WINAPI h_Flip(void *s, void *t, DWORD fl)
+{
+    if (s != g_primary) return o_Flip(s, t, fl);
+    EnterCriticalSection(&g_cs);
+    c_flip++; stats_tick();
+    remove_overlay();
+    HRESULT r = o_Flip(s, t, fl);
+    draw_overlay();
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+static int g_lockHit; static RECT g_lockRc;
+static HRESULT WINAPI h_Lock(void *s, RECT *rc, void *d, DWORD fl, HANDLE e)
+{
+    if (s != g_primary) return o_Lock(s, rc, d, fl, e);
+    EnterCriticalSection(&g_cs);
+    c_lock++; stats_tick();
+    // game có thể đọc pixel đang hiển thị -> gỡ chữ nếu vùng lock chạm overlay
+    g_lockHit = !rc || hits(rc->left, rc->top, rc->right - rc->left, rc->bottom - rc->top);
+    if (g_lockHit) remove_overlay();
+    HRESULT r = o_Lock(s, rc, d, fl, e);
+    if (r == 0) g_busy = 1;
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+static HRESULT WINAPI h_Unlock(void *s, void *rc)
+{
+    if (s != g_primary) return o_Unlock(s, rc);
+    EnterCriticalSection(&g_cs);
+    HRESULT r = o_Unlock(s, rc);
+    g_busy = 0;
+    if (g_lockHit || !g_shown) draw_overlay();
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+static HRESULT WINAPI h_GetDC(void *s, HDC *dc)
+{
+    if (s != g_primary) return o_GetDC(s, dc);
+    EnterCriticalSection(&g_cs);
+    c_dc++; stats_tick();
+    remove_overlay();
+    HRESULT r = o_GetDC(s, dc);
+    if (r == 0) g_busy = 1;
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+static HRESULT WINAPI h_ReleaseDC(void *s, HDC dc)
+{
+    if (s != g_primary) return o_ReleaseDC(s, dc);
+    EnterCriticalSection(&g_cs);
+    HRESULT r = o_ReleaseDC(s, dc);
+    g_busy = 0;
+    draw_overlay();
+    LeaveCriticalSection(&g_cs);
+    return r;
+}
+
+static void hook_surface(void *surf)
+{
+    void **vt = *(void ***)surf;
+    if (vt == g_svt) return;
+    if (g_svt) { logf_("WARN: primary vtable khac (%p vs %p), bo qua", vt, g_svt); return; }
+    g_svt = vt;
+    o_Release = (Release_t)vt[2];   patch(&vt[2], h_Release);
+    o_Blt = (Blt_t)vt[5];           patch(&vt[5], h_Blt);
+    o_BltFast = (BltFast_t)vt[7];   patch(&vt[7], h_BltFast);
+    o_Flip = (Flip_t)vt[11];        patch(&vt[11], h_Flip);
+    o_GetDC = (GetDC_t)vt[17];      patch(&vt[17], h_GetDC);
+    o_Lock = (Lock_t)vt[25];        patch(&vt[25], h_Lock);
+    o_ReleaseDC = (ReleaseDC_t)vt[26]; patch(&vt[26], h_ReleaseDC);
+    o_Unlock = (Unlock_t)vt[32];    patch(&vt[32], h_Unlock);
+    logf_("hooked surface vtable %p", vt);
+}
+
+/* ---- hook IDirectDraw ---- */
+static DDVt *find_ddvt(void *dd)
+{
+    void **vt = *(void ***)dd;
+    for (int i = 0; i < g_nddvt; i++) if (g_ddvt[i].vt == vt) return &g_ddvt[i];
+    return NULL;
+}
+static void hook_dd(void *dd);
+
+static HRESULT WINAPI h_CreateSurface(void *dd, void *desc, void **out, void *u)
+{
+    DDVt *v = find_ddvt(dd);
+    HRESULT r = v->cs(dd, desc, out, u);
+    if (r == 0 && desc && out && *out) {
+        DWORD caps = *(DWORD *)((uint8_t *)desc + 104);
+        if (caps & 0x200 /*DDSCAPS_PRIMARYSURFACE*/) {
+            EnterCriticalSection(&g_cs);
+            hook_surface(*out);
+            g_primary = *out; g_shown = 0; g_busy = 0;
+            InterlockedExchange(&g_dirty, 1);
+            LeaveCriticalSection(&g_cs);
+            logf_("primary surface created %p", *out);
+        }
+    }
+    return r;
+}
+static HRESULT WINAPI h_DDQI(void *dd, const GUID *riid, void **out)
+{
+    DDVt *v = find_ddvt(dd);
+    HRESULT r = v->qi(dd, riid, out);
+    if (r == 0 && out && *out) {
+        static const GUID IID_DD2 = {0xB3A6F3E0, 0x2B43, 0x11CF, {0xA2, 0xDE, 0x00, 0xAA, 0x00, 0xB9, 0x33, 0x56}};
+        static const GUID IID_DD4 = {0x9C59509A, 0x39BD, 0x11D1, {0x8C, 0x4A, 0x00, 0xC0, 0x4F, 0xD9, 0x30, 0xC5}};
+        static const GUID IID_DD7 = {0x15E65EC0, 0x3B9C, 0x11D2, {0xB9, 0x2F, 0x00, 0x60, 0x97, 0x97, 0xEA, 0x5B}};
+        if (!memcmp(riid, &IID_DD2, sizeof(GUID)) || !memcmp(riid, &IID_DD4, sizeof(GUID)) || !memcmp(riid, &IID_DD7, sizeof(GUID))) hook_dd(*out);
+    }
+    return r;
+}
+static void hook_dd(void *dd)
+{
+    if (find_ddvt(dd) || g_nddvt >= 8) return;
+    void **vt = *(void ***)dd;
+    DDVt *v = &g_ddvt[g_nddvt];
+    v->vt = vt; v->qi = (QI_t)vt[0]; v->cs = (CreateSurface_t)vt[6];
+    g_nddvt++;
+    patch(&vt[0], h_DDQI);
+    patch(&vt[6], h_CreateSurface);
+    logf_("hooked IDirectDraw vtable %p", vt);
+}
+static HRESULT WINAPI h_DDCreate(GUID *g, void **out, void *u)
+{
+    HRESULT r = o_DDCreate(g, out, u);
+    logf_("DirectDrawCreate -> %08lx", (unsigned long)r);
+    if (r == 0 && out && *out) hook_dd(*out);
+    return r;
+}
+
+static int hook_iat(void)
+{
+    uint8_t *base = (uint8_t *)GetModuleHandleW(NULL);
+    IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (!dir.VirtualAddress) return 0;
+    for (IMAGE_IMPORT_DESCRIPTOR *d = (IMAGE_IMPORT_DESCRIPTOR *)(base + dir.VirtualAddress); d->Name; d++) {
+        if (_stricmp((char *)base + d->Name, "ddraw.dll")) continue;
+        IMAGE_THUNK_DATA *names = (IMAGE_THUNK_DATA *)(base + (d->OriginalFirstThunk ? d->OriginalFirstThunk : d->FirstThunk));
+        IMAGE_THUNK_DATA *iat = (IMAGE_THUNK_DATA *)(base + d->FirstThunk);
+        for (; names->u1.AddressOfData; names++, iat++) {
+            if (IMAGE_SNAP_BY_ORDINAL(names->u1.Ordinal)) continue;
+            IMAGE_IMPORT_BY_NAME *ibn = (IMAGE_IMPORT_BY_NAME *)(base + names->u1.AddressOfData);
+            if (strcmp((char *)ibn->Name, "DirectDrawCreate")) continue;
+            o_DDCreate = (DDCreate_t)iat->u1.Function;
+            patch((void **)&iat->u1.Function, h_DDCreate);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* ====================================================================== */
+/*  7. Phím tắt F6–F9 (game không dùng các phím này khi bấm đơn)           */
+/* ====================================================================== */
+//  F7 ẩn/hiện · F8 xem dân tộc kế · Shift+F8 dân tộc trước · F6 về dân của bạn · F9 đổi góc
+static void request_redraw(void)
+{
+    InterlockedExchange(&g_dirty, 1);
+    EnterCriticalSection(&g_cs);
+    if (g_primary && !g_busy) { remove_overlay(); draw_overlay(); }
+    LeaveCriticalSection(&g_cs);
+}
+
+static int next_civ_id(int from, int dir)
+{
+    if (!g_ncivs) return 0;
+    int idx = -1;
+    for (int i = 0; i < g_ncivs; i++) if (g_civs[i].id == from) idx = i;
+    if (idx < 0) idx = dir > 0 ? -1 : 0;
+    idx = (idx + dir + g_ncivs) % g_ncivs;
+    return g_civs[idx].id;
+}
+
+/* Tự bật F4 và F11 của game khi vào trận (theo mã xử lý phím của Game Screen):
+   F4 : byte [[panel+0x5b4]+0x11c], khác 0 = đang bật
+   F11: dword [[panel+0x514]+0x100], khác 0 = đang bật */
+static int key_state(uint32_t panel, UINT vk) // -1 nếu không đọc được
+{
+    int ok = 1;
+    uint32_t o = rd32(panel + (vk == VK_F4 ? 0x5b4 : 0x514), &ok);
+    if (!ok || !o) return -1;
+    if (vk == VK_F4) { uint8_t b; return rd(o + 0x11c, &b, 1) ? b : -1; }
+    uint32_t v = rd32(o + 0x100, &ok);
+    return ok ? (int)v : -1;
+}
+static BOOL CALLBACK find_game_wnd(HWND h, LPARAM lp)
+{
+    DWORD pid = 0;
+    GetWindowThreadProcessId(h, &pid);
+    if (pid == GetCurrentProcessId() && IsWindowVisible(h) && !GetWindow(h, GW_OWNER)) { *(HWND *)lp = h; return FALSE; }
+    return TRUE;
+}
+static void press_key(UINT vk)
+{
+    HWND h = NULL;
+    EnumWindows(find_game_wnd, (LPARAM)&h);
+    if (!h) return;
+    UINT sc = MapVirtualKeyW(vk, 0);
+    PostMessageW(h, WM_KEYDOWN, vk, 1 | (sc << 16));
+    PostMessageW(h, WM_KEYUP, vk, 1 | (sc << 16) | 0xC0000000u);
+}
+
+static DWORD WINAPI key_thread(void *arg)
+{
+    (void)arg;
+    uint32_t f11Panel = 0; DWORD f11Since = 0; int f11Tries = 0, f4Tries = 0;
+    static const int keys[] = {VK_F6, VK_F7, VK_F8, VK_F9};
+    int prev[4] = {0};
+    int lastInMatch = -1;
+    for (;;) {
+        Sleep(30);
+        int im = in_match();
+        if (im != lastInMatch) { // vào/ra trận: vẽ lại hoặc gỡ overlay
+            lastInMatch = im;
+            if (im) g_manual = 0;
+            {
+                int ok = 1; uint32_t panel = rd32(ADDR_CUR_PANEL, &ok), vt = ok && panel ? rd32(panel, &ok) : 0;
+                uint32_t nm = panel ? rd32(panel + 0x1c, &ok) : 0; char name[32] = {0};
+                if (nm) rd(nm, name, 31);
+                logf_("in_match=%d panel=%08x vt=%08x name='%s' civ=%d", im, panel, vt, name, my_civ());
+            }
+            request_redraw();
+        }
+        if (im) {
+            int ok = 1; uint32_t panel = rd32(ADDR_CUR_PANEL, &ok);
+            if (ok && panel && panel != f11Panel) { f11Panel = panel; f11Since = GetTickCount(); f11Tries = 0; f4Tries = 0; }
+            // đợi trận ổn định 1.5s rồi bật; thử tối đa 3 lần, mỗi lần cách 1s.
+            // Chỉ làm ngay đầu trận, nên nếu bạn tự tắt thì mod không bật lại.
+            const UINT vks[2] = {VK_F4, VK_F11};
+            int *tries[2] = {&f4Tries, &f11Tries};
+            int en[2] = {g_autoF4, g_autoF11};
+            for (int k = 0; k < 2; k++) {
+                int *t = tries[k];
+                if (!en[k] || *t >= 3 || GetTickCount() - f11Since <= 1500u + 1000u * *t) continue;
+                int st = key_state(panel, vks[k]);
+                if (st == 0) { press_key(vks[k]); (*t)++; logf_("auto F%d (lan %d)", k ? 11 : 4, *t); }
+                else { if (*t) logf_("F%d dang bat (state=%d)", k ? 11 : 4, st); *t = 3; }
+            }
+        }
+        DWORD pid = 0;
+        GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+        int active = im && pid == GetCurrentProcessId();
+        int ctrl = GetAsyncKeyState(VK_CONTROL) & 0x8000, alt = GetAsyncKeyState(VK_MENU) & 0x8000;
+        int shift = GetAsyncKeyState(VK_SHIFT) & 0x8000;
+        for (int i = 0; i < 4; i++) {
+            int down = active && !ctrl && !alt && (GetAsyncKeyState(keys[i]) & 0x8000);
+            if (down && !prev[i]) {
+                EnterCriticalSection(&g_cs);
+                switch (keys[i]) {
+                case VK_F7: g_visible = !g_visible; break;
+                case VK_F8: g_visible = 1; g_manual = next_civ_id(g_manual ? g_manual : g_shownCiv, shift ? -1 : 1); break;
+                case VK_F6: g_visible = 1; g_manual = 0; break;
+                case VK_F9: g_corner = (g_corner + 1) & 3; break;
+                }
+                save_cfg();
+                LeaveCriticalSection(&g_cs);
+                request_redraw();
+            }
+            prev[i] = down;
+        }
+    }
+    return 0;
+}
+
+/* ====================================================================== */
+BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)
+{
+    (void)r;
+    if (reason == DLL_PROCESS_ATTACH) {
+        g_self = h;
+        DisableThreadLibraryCalls(h);
+        GetModuleFileNameW(h, g_dataDir, MAX_PATH);
+        wchar_t *s = wcsrchr(g_dataDir, L'\\'); if (s) *s = 0;
+        GetModuleFileNameW(NULL, g_gameDir, MAX_PATH);
+        s = wcsrchr(g_gameDir, L'\\'); if (s) *s = 0;
+        InitializeCriticalSection(&g_cs);
+        load_cfg();
+        load_tips();
+        int ok = hook_iat();
+        logf_("AoE Tips mod v2 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
+        CloseHandle(CreateThread(NULL, 0, key_thread, NULL, 0, NULL));
+    }
+    return TRUE;
+}
