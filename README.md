@@ -2,13 +2,14 @@
 
 Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý ngay trong trận, ở một góc màn hình:
 
-- Dân tộc bạn đang chơi (mod tự nhận ra) và đặc điểm của dân đó
+- Dân tộc bạn đang chơi (mod tự nhận ra), đặc điểm và điểm yếu của dân đó
 - Quân nên đánh ở **đời hiện tại** (tên quân theo cách gọi của cộng đồng: cung R, sọc đơn, Y, phù thủy...)
 - Nên nâng cấp gì, ở nhà nào (BM, BC, BS, BP...). Nâng cấp đã nghiên cứu tự biến mất
 - **Đối thủ** là dân gì và cách đánh với họ
 - Mẹo riêng khi chơi **bản đồ nước** (đảo, ven biển, Địa Trung Hải...)
 - 3 cấp độ hướng dẫn: **Người mới** (ngắn gọn, ghi rõ nhà ra quân), **Cơ bản**, **Nâng cao** (thêm đời 2 và cách khắc chế)
 - Nội dung tips bằng **tiếng Việt hoặc tiếng Anh**; bộ cài cũng có giao diện tiếng Anh
+- Nội dung lấy chủ yếu từ [ego-play.com](https://ego-play.com) và cây công nghệ của bản HD
 - Tự bật F4 và F11 của game khi vào trận
 - Tùy chỉnh font, cỡ chữ, màu, vị trí, phím tắt, tự ẩn sau N phút, có khung xem trước. Mỗi tính năng đều bật/tắt được. Lưu khi game đang mở thì mod áp dụng ngay.
 
@@ -24,7 +25,7 @@ Tips chỉ hiện trong trận.
 
 1. Chạy `AoE-Tips-Mod-Setup.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
    Nếu SmartScreen chặn, bấm **More info**, rồi **Run anyway** (file chưa có chữ ký số).
-2. Kiểm tra ô *Thư mục game*. Bộ cài đã tự tìm thư mục; nếu sai, bấm **Chọn...** và chọn thư mục AoE-HD (thư mục có `EMPIRESX.EXE`).
+2. Kiểm tra ô *Thư mục game*. Bộ cài tự tìm thư mục (qua registry, game đang chạy và các đường dẫn XArena thường gặp); nếu sai, bấm **Chọn...** và chọn thư mục AoE-HD (thư mục có `EMPIRESX.EXE`). Chọn nhầm thư mục `data`, `XArena` hay file `EMPIRESX.EXE` cũng được, bộ cài tự chuyển về đúng thư mục game.
 3. Bấm **CÀI MOD**, rồi mở game và vào trận.
 
 Muốn gỡ mod: thoát game, chạy lại bộ cài và bấm **Gỡ mod**.
@@ -74,7 +75,7 @@ Phím Shift dùng chung với phím Đổi góc và phím Dân khác, kể cả 
 
 ## Cách hoạt động
 
-`mod/aoetips.c` được biên dịch thành `dsound.dll` (proxy DLL) và thay file `data\dsound.dll` của game. File gốc được đổi tên thành `dsound_o.dll`, và mọi hàm DirectSound đều được chuyển tiếp sang nó. Mod hook `DirectDrawCreate` để vẽ chữ thẳng lên primary surface, nhờ đó chữ là một phần khung hình của game. Mod đọc từ bộ nhớ của `EMPIRESX.EXE`: màn hình hiện tại, dân tộc, đời, thời gian trận, loại bản đồ, ngoại giao (để biết đối thủ) và trạng thái nghiên cứu công nghệ.
+`mod/aoetips.c` được biên dịch thành `dsound.dll` (proxy DLL) và thay file `data\dsound.dll` của game. File gốc được đổi tên thành `dsound_o.dll`, và mọi hàm DirectSound đều được chuyển tiếp sang nó. Mod hook `DirectDrawCreate` để vẽ chữ thẳng lên primary surface, nhờ đó chữ là một phần khung hình của game. Mod đọc từ bộ nhớ của `EMPIRESX.EXE`: màn hình hiện tại, dân tộc, đời, loại bản đồ, ngoại giao (để biết đối thủ) và trạng thái nghiên cứu công nghệ.
 
 | Thư mục | Nội dung |
 |---|---|

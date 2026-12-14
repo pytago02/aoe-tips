@@ -25,10 +25,16 @@ static class Program
         if (args.Length >= 2 && (args[0] == "--install" || args[0] == "--uninstall")) {
             string msg;
             try {
-                if (!Mod.IsGameDir(args[1])) throw new Exception(UI.S("Không phải thư mục game: ", "Not a game folder: ") + args[1]);
-                msg = args[0] == "--install" ? Mod.Install(args[1]) : Mod.Uninstall(args[1]);
+                string g = Mod.IsGameDir(args[1]) ? args[1] : Mod.Resolve(args[1]);
+                if (g == null) throw new Exception(UI.S("Không phải thư mục game: ", "Not a game folder: ") + args[1]);
+                msg = args[0] == "--install" ? Mod.Install(g) : Mod.Uninstall(g);
             } catch (Exception ex) { msg = UI.S("Lỗi: ", "Error: ") + ex.Message; Environment.ExitCode = 1; }
             try { File.WriteAllText(Path.Combine(Path.GetTempPath(), "aoe_tips_setup.txt"), msg); } catch { }
+            return;
+        }
+        if (args.Length >= 1 && args[0] == "--find") {   // dò thư mục game, kết quả vào %TEMP%\aoe_tips_setup.txt
+            string r; try { r = args.Length >= 2 ? (Mod.Resolve(args[1]) ?? "(none)") : (Mod.FindGameDir() ?? "(none)"); } catch (Exception ex) { r = "error " + ex; }
+            try { File.WriteAllText(Path.Combine(Path.GetTempPath(), "aoe_tips_setup.txt"), r); } catch { }
             return;
         }
         if (args.Length >= 1 && args[0] == "--check-update") {   // kiểm tra bản mới, kết quả vào %TEMP%\aoe_tips_setup.txt
@@ -115,35 +121,144 @@ static class Mod
         return false;
     }
 
-    public static string FindGameDir()
+    // 2 = bản AoE-HD của XArena (đúng bản mod hỗ trợ), 1 = thư mục game AoE khác, 0 = không phải game
+    static int Score(string d)
     {
+        if (!IsGameDir(d)) return 0;
+        try {
+            if (File.Exists(Path.Combine(d, "EMPIRESX_HD.EXE")) || d.IndexOf("XArena", StringComparison.OrdinalIgnoreCase) >= 0) return 2;
+        } catch { }
+        return 1;
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    static extern IntPtr OpenProcess(int access, bool inherit, int pid);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    static extern bool QueryFullProcessImageName(IntPtr h, int flags, System.Text.StringBuilder name, ref int size);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    static extern bool CloseHandle(IntPtr h);
+
+    // đường dẫn exe của tiến trình, chạy được cả khi game mở bằng quyền Administrator
+    static string ProcessPath(int pid)
+    {
+        IntPtr h = OpenProcess(0x1000, false, pid);   // PROCESS_QUERY_LIMITED_INFORMATION
+        if (h == IntPtr.Zero) return null;
+        try {
+            var sb = new System.Text.StringBuilder(1024); int n = sb.Capacity;
+            return QueryFullProcessImageName(h, 0, sb, ref n) ? sb.ToString() : null;
+        } finally { CloseHandle(h); }
+    }
+
+    static void AddReg(System.Collections.Generic.List<string> list, Microsoft.Win32.RegistryHive hive, string key, Action<Microsoft.Win32.RegistryKey> f)
+    {
+        foreach (var view in new[] { Microsoft.Win32.RegistryView.Registry32, Microsoft.Win32.RegistryView.Registry64 }) {
+            try {
+                using (var root = Microsoft.Win32.RegistryKey.OpenBaseKey(hive, view))
+                using (var k = root.OpenSubKey(key)) if (k != null) f(k);
+            } catch { }
+        }
+    }
+
+    static System.Collections.Generic.List<string> Candidates()
+    {
+        var list = new System.Collections.Generic.List<string>();
         // 1. file cài nằm trong thư mục game (hoặc thư mục con của nó)
         string p = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-        for (int i = 0; i < 3 && !string.IsNullOrEmpty(p); i++) {
-            if (IsGameDir(p)) return p;
-            p = Path.GetDirectoryName(p);
-        }
+        for (int i = 0; i < 3 && !string.IsNullOrEmpty(p); i++) { list.Add(p); p = Path.GetDirectoryName(p); }
         // 2. game đang chạy
         foreach (var pr in Process.GetProcesses()) {
             try {
-                if (pr.ProcessName.ToUpperInvariant().StartsWith("EMPIRESX")) {
-                    string d = Path.GetDirectoryName(pr.MainModule.FileName);
-                    if (IsGameDir(d)) return d;
+                if (pr.ProcessName.ToUpperInvariant().StartsWith("EMPIRES")) {
+                    string f = ProcessPath(pr.Id);
+                    if (f != null) list.Add(Path.GetDirectoryName(f));
                 }
             } catch { }
         }
-        // 3. đường dẫn XArena thường gặp
-        string[] subs = { @"Program Files\XArena\Game\AoE-HD", @"Program Files (x86)\XArena\Game\AoE-HD", @"XArena\Game\AoE-HD" };
+        // 3. registry: thư mục cài của AoE, của XArena, danh sách tương thích của Windows
+        foreach (var hive in new[] { Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryHive.CurrentUser }) {
+            AddReg(list, hive, @"SOFTWARE\Microsoft\Games\Age of Empires\1.00", k => {
+                foreach (var v in new[] { "InstallationDirectory", "EXE Path", "Path", "CDPath" }) {
+                    var s = k.GetValue(v) as string; if (!string.IsNullOrEmpty(s)) list.Add(s.Trim().TrimEnd('\\'));
+                }
+            });
+            AddReg(list, hive, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", k => {
+                foreach (var n in k.GetSubKeyNames()) {
+                    try {
+                        using (var sk = k.OpenSubKey(n)) {
+                            var name = sk.GetValue("DisplayName") as string;
+                            if (name == null || name.IndexOf("XArena", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                            var loc = sk.GetValue("InstallLocation") as string;
+                            if (string.IsNullOrEmpty(loc)) { var ic = sk.GetValue("DisplayIcon") as string; if (ic != null) loc = Path.GetDirectoryName(ic.Trim('"')); }
+                            if (!string.IsNullOrEmpty(loc)) { list.Add(Path.Combine(loc, @"Game\AoE-HD")); list.Add(loc); }
+                        }
+                    } catch { }
+                }
+            });
+            AddReg(list, hive, @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers", k => {
+                foreach (var n in k.GetValueNames())
+                    if (Path.GetFileName(n).StartsWith("empires", StringComparison.OrdinalIgnoreCase)) list.Add(Path.GetDirectoryName(n));
+            });
+        }
+        // 4. đường dẫn XArena thường gặp trên mọi ổ đĩa
+        string[] subs = { @"Program Files\XArena\Game\AoE-HD", @"Program Files (x86)\XArena\Game\AoE-HD", @"XArena\Game\AoE-HD", @"Games\XArena\Game\AoE-HD", @"Game\XArena\Game\AoE-HD" };
         foreach (var drv in DriveInfo.GetDrives()) {
             try {
                 if (drv.DriveType != DriveType.Fixed) continue;
-                foreach (var s in subs) {
-                    string d = Path.Combine(drv.RootDirectory.FullName, s);
-                    if (IsGameDir(d)) return d;
-                }
+                foreach (var s in subs) list.Add(Path.Combine(drv.RootDirectory.FullName, s));
             } catch { }
         }
-        return null;
+        return list;
+    }
+
+    // chọn thư mục tốt nhất: ưu tiên bản AoE-HD của XArena, giữ thứ tự ưu tiên ở trên
+    static string Best(System.Collections.Generic.IEnumerable<string> dirs)
+    {
+        string best = null; int bs = 0;
+        foreach (var d in dirs) {
+            int sc = Score(d);
+            if (sc > bs) { best = Path.GetFullPath(d).TrimEnd('\\'); bs = sc; if (sc == 2) break; }
+        }
+        return best;
+    }
+
+    public static string FindGameDir()
+    {
+        try { return Best(Candidates()); } catch { return null; }
+    }
+
+    // người dùng chọn/dán nhầm (thư mục data, thư mục XArena, file EMPIRESX.EXE...): tìm thư mục game gần nhất
+    public static string Resolve(string d)
+    {
+        try {
+            if (string.IsNullOrWhiteSpace(d)) return null;
+            d = d.Trim().Trim('"').TrimEnd('\\');
+            if (d.Length == 2 && d[1] == ':') d += "\\";
+            if (File.Exists(d)) d = Path.GetDirectoryName(d);
+            if (!Directory.Exists(d)) return null;
+            var list = new System.Collections.Generic.List<string>();
+            string p = d;
+            for (int i = 0; i < 3 && !string.IsNullOrEmpty(p); i++) { list.Add(p); p = Path.GetDirectoryName(p); }
+            foreach (var sub in new[] { @"AoE-HD", @"Game\AoE-HD", @"XArena\Game\AoE-HD" }) list.Add(Path.Combine(d, sub));
+            AddChildren(list, d, 3);
+            return Best(list);
+        } catch { return null; }
+    }
+
+    static void AddChildren(System.Collections.Generic.List<string> list, string d, int depth)
+    {
+        if (depth == 0 || list.Count > 400) return;
+        string[] subs;
+        try { subs = Directory.GetDirectories(d); } catch { return; }
+        foreach (var s in subs) {
+            string n = Path.GetFileName(s);
+            if (n.StartsWith("$") || n.Equals("Windows", StringComparison.OrdinalIgnoreCase)) continue;
+            list.Add(s);
+        }
+        foreach (var s in subs) {
+            string n = Path.GetFileName(s);
+            if (n.StartsWith("$") || n.Equals("Windows", StringComparison.OrdinalIgnoreCase) || n.Equals("data", StringComparison.OrdinalIgnoreCase)) continue;
+            AddChildren(list, s, depth - 1);
+        }
     }
 
     public static byte[] Res(string name)
@@ -481,6 +596,8 @@ class MainForm : Form
         var dirp = new Panel { Size = new Size(W - 56 - 18, 34) };
         txtDir = new TextField { Bounds = new Rectangle(0, 0, dirp.Width - 120, 34), BackColor = Theme.Card };
         txtDir.Box.TextChanged += delegate { Refresh2(); };
+        txtDir.Box.Leave += delegate { FixDir(); };
+        txtDir.Box.KeyDown += (o, e) => { if (e.KeyCode == Keys.Enter) { FixDir(); e.SuppressKeyPress = true; } };
         var browse = new Btn(UI.S("Chọn...", "Browse..."), false) { Bounds = new Rectangle(dirp.Width - 110, 0, 110, 34), BackColor = Theme.Card };
         browse.Click += delegate { Browse(); };
         dirp.Controls.Add(txtDir); dirp.Controls.Add(browse);
@@ -593,12 +710,22 @@ class MainForm : Form
             dlg.ShowNewFolderButton = false;
             if (Directory.Exists(GameDir)) dlg.SelectedPath = GameDir;
             while (dlg.ShowDialog(this) == DialogResult.OK) {
-                if (Mod.IsGameDir(dlg.SelectedPath)) { txtDir.Box.Text = dlg.SelectedPath; return; }
+                string r = Mod.Resolve(dlg.SelectedPath);
+                if (r != null) { txtDir.Box.Text = r; return; }
                 MessageBox.Show(this, UI.S("Thư mục này không có EMPIRESX.EXE:\n", "This folder has no EMPIRESX.EXE:\n") + dlg.SelectedPath
                     + UI.S("\n\nHãy chọn lại thư mục game AoE-HD.", "\n\nPlease pick the AoE-HD game folder."),
                     "AoE Tips Mod", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+    }
+
+    // ô thư mục: nếu gõ/dán nhầm cấp thư mục thì tự chuyển về thư mục game gần nhất
+    void FixDir()
+    {
+        string d = GameDir;
+        if (d.Length == 0 || Mod.IsGameDir(d)) return;
+        string r = Mod.Resolve(d);
+        if (r != null) txtDir.Box.Text = r;
     }
 
     void Refresh2()
