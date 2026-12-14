@@ -1,13 +1,17 @@
 # AoE Tips Mod
 
-Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý ngay trong trận, ở góc trên bên phải màn hình:
+Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý ngay trong trận, ở một góc màn hình:
 
 - Dân tộc bạn đang chơi (mod tự nhận ra) và đặc điểm của dân đó
-- Đời 3, đời 4 nên đánh quân gì (tên quân theo cách gọi của cộng đồng: cung R, sọc đơn, Y, phù thủy...)
-- Nên nâng cấp gì, ở nhà nào (BM, BC, BS, BP...)
-- Tự bật F4 và F11 của game khi vào trận
+- Đồng hồ trận và mốc nên lên đời tiếp theo (trễ mốc thì chữ đỏ)
+- Quân nên đánh ở **đời hiện tại** (tên quân theo cách gọi của cộng đồng: cung R, sọc đơn, Y, phù thủy...)
+- Nên nâng cấp gì, ở nhà nào (BM, BC, BS, BP...). Nâng cấp đã nghiên cứu tự biến mất
+- **Đối thủ** là dân gì và cách đánh với họ
+- Mẹo riêng khi chơi **bản đồ nước** (đảo, ven biển, Địa Trung Hải...)
 - 3 cấp độ hướng dẫn: **Người mới** (ngắn gọn, ghi rõ nhà ra quân), **Cơ bản**, **Nâng cao** (thêm đời 2 và cách khắc chế)
-- Tùy chỉnh font, cỡ chữ, màu, vị trí, tự ẩn sau N phút, có khung xem trước. Lưu khi game đang mở thì mod áp dụng ngay.
+- Nội dung tips bằng **tiếng Việt hoặc tiếng Anh**; bộ cài cũng có giao diện tiếng Anh
+- Tự bật F4 và F11 của game khi vào trận
+- Tùy chỉnh font, cỡ chữ, màu, vị trí, phím tắt, tự ẩn sau N phút, có khung xem trước. Mỗi tính năng đều bật/tắt được. Lưu khi game đang mở thì mod áp dụng ngay.
 
 Tips chỉ hiện trong trận.
 
@@ -26,9 +30,9 @@ Tips chỉ hiện trong trận.
 
 Muốn gỡ mod: thoát game, chạy lại bộ cài và bấm **Gỡ mod**.
 
-| Tab Cài mod | Tab Tùy chỉnh |
-|---|---|
-| ![Bộ cài - tab Cài mod](docs/images/installer-install.png) | ![Bộ cài - tab Tùy chỉnh](docs/images/installer-settings.png) |
+| Tab Cài mod | Tab Tùy chỉnh | Tab Tính năng |
+|---|---|---|
+| ![Bộ cài - tab Cài mod](docs/images/installer-install.png) | ![Bộ cài - tab Tùy chỉnh](docs/images/installer-settings.png) | ![Bộ cài - tab Tính năng](docs/images/installer-features.png) |
 
 Tab **TÙY CHỈNH** gồm:
 
@@ -40,9 +44,21 @@ Tab **TÙY CHỈNH** gồm:
 | Hiển thị | Góc màn hình, tự ẩn sau N phút, ẩn/hiện dòng đặc điểm và dòng nâng cấp |
 | Phím game | Tự bật F4 / F11 khi vào trận |
 
-Tab **CÀI MOD** còn có các nút mở thư mục game, sửa nội dung tips bằng Notepad và xem log của mod.
+Tab **TÍNH NĂNG** (mỗi mục đều bật/tắt được):
 
-## Phím tắt trong trận
+| Tính năng | Mô tả |
+|---|---|
+| Chỉ hiện đời hiện tại | Đang Đời 3 thì chỉ hiện mục Đời 3; chưa tới đời có tips thì hiện mục sắp tới |
+| Đồng hồ + nhắc lên đời | Thời gian trận và mốc phút nên lên đời 2/3/4 (đổi được) |
+| Ẩn nâng cấp đã làm | Mod đọc cây công nghệ trong game, nâng cấp đã nghiên cứu thì bỏ khỏi dòng nâng cấp |
+| Thông tin đối thủ | Tên, dân tộc của từng đối thủ và cách đánh với dân đó |
+| Mẹo bản đồ nước | Mục "Bản đồ nước" chỉ hiện khi bản đồ có nhiều nước |
+| Ngôn ngữ của tips | Tiếng Việt hoặc English |
+| Phím tắt | Chọn phím cho từng việc trong F1, F2, F6–F9, F12 |
+
+Tab **CÀI MOD** còn có các nút mở thư mục game, sửa nội dung tips bằng Notepad, xem log của mod và kiểm tra bản mới. Bộ cài tự hỏi GitHub khi mở xem có bản mới không (tắt được). Nút **VI | EN** trên cùng đổi ngôn ngữ giao diện.
+
+## Phím tắt trong trận (mặc định, đổi được ở tab Tính năng)
 
 | Phím | Chức năng |
 |---|---|
@@ -52,17 +68,21 @@ Tab **CÀI MOD** còn có các nút mở thư mục game, sửa nội dung tips 
 | F8 / Shift+F8 | Xem tips dân tộc khác |
 | F6 | Về tips dân tộc của bạn |
 
+Phím Shift dùng chung với phím Đổi góc và phím Dân khác, kể cả khi bạn đổi sang phím khác.
+
 ## Cách hoạt động
 
-`mod/aoetips.c` được biên dịch thành `dsound.dll` (proxy DLL) và thay file `data\dsound.dll` của game. File gốc được đổi tên thành `dsound_o.dll`, và mọi hàm DirectSound đều được chuyển tiếp sang nó. Mod hook `DirectDrawCreate` để vẽ chữ thẳng lên primary surface, nhờ đó chữ là một phần khung hình của game. Mod đọc màn hình hiện tại và dân tộc người chơi từ bộ nhớ của `EMPIRESX.EXE`.
+`mod/aoetips.c` được biên dịch thành `dsound.dll` (proxy DLL) và thay file `data\dsound.dll` của game. File gốc được đổi tên thành `dsound_o.dll`, và mọi hàm DirectSound đều được chuyển tiếp sang nó. Mod hook `DirectDrawCreate` để vẽ chữ thẳng lên primary surface, nhờ đó chữ là một phần khung hình của game. Mod đọc từ bộ nhớ của `EMPIRESX.EXE`: màn hình hiện tại, dân tộc, đời, thời gian trận, loại bản đồ, ngoại giao (để biết đối thủ) và trạng thái nghiên cứu công nghệ.
 
 | Thư mục | Nội dung |
 |---|---|
-| `mod/` | Mã nguồn mod; nội dung tips 3 cấp độ (`aoe_tips_nguoimoi.txt`, `aoe_tips.txt`, `aoe_tips_nangcao.txt`); các script cài/cập nhật dùng khi phát triển |
-| `installer/` | Bộ cài giao diện (WinForms, C# 5): `Installer.cs` (cài/gỡ, hướng dẫn), `Settings.cs` (tab tùy chỉnh) |
+| `mod/` | Mã nguồn mod; nội dung tips 3 cấp độ tiếng Việt (`aoe_tips_nguoimoi.txt`, `aoe_tips.txt`, `aoe_tips_nangcao.txt`) và tiếng Anh (`aoe_tips_en_beginner.txt`, `aoe_tips_en.txt`, `aoe_tips_en_advanced.txt`); cách đánh từng dân khi là đối thủ (`aoe_tips_doithu.txt`, `aoe_tips_en_enemy.txt`); các script cài/cập nhật dùng khi phát triển |
+| `installer/` | Bộ cài giao diện (WinForms, C# 5): `Installer.cs` (cài/gỡ, hướng dẫn, kiểm tra bản mới), `Settings.cs` (tab tùy chỉnh và tính năng) |
+| `tools/reh.py` | Script hỗ trợ dịch ngược `EMPIRESX.EXE` (pefile + capstone) |
 
 Mod đọc cài đặt từ `aoe_tips.ini` trong thư mục game, và tự nạp lại khi file này hoặc file tips thay đổi.
-| `tools/reh.py` | Script hỗ trợ dịch ngược `EMPIRESX.EXE` (pefile + capstone) |
+
+Trong file tips, mục `## Đời N:` / `## Age N:` được lọc theo đời hiện tại, mục `## Bản đồ nước:` / `## Water map:` chỉ hiện trên bản đồ nước, và dòng bắt đầu bằng `Nâng cấp` / `Upgrades` được lọc bỏ nâng cấp đã nghiên cứu.
 
 ## Biên dịch
 

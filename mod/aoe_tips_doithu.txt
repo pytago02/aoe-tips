@@ -1,0 +1,50 @@
+// AoE-HD Tips — cách đối phó từng dân tộc khi họ là đối thủ (UTF-8). Mỗi dân tộc 1 dòng.
+// "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số.
+
+# CIV 1 Egyptian
+đánh xe & phù thủy → lạc đà, Y khắc xe; ngựa chém giết phù.
+
+# CIV 2 Greek
+đánh Y → cung & cẩu đá bắn từ xa, đừng đánh giáp lá cà.
+
+# CIV 3 Babylonian
+tháp, tường trâu & phù thủy → cẩu đá phá thủ, ngựa giết phù.
+
+# CIV 4 Assyrian
+cung bắn nhanh → Y, BB giáp tốt; cẩu đá bắn cụm cung.
+
+# CIV 5 Minoan
+cung A tầm xa, tàu mạnh → ngựa chém lao thẳng vào cung.
+
+# CIV 6 Hittite
+cẩu đá & cung mạnh → ngựa chém đuổi cẩu đá.
+
+# CIV 7 Phoenician
+voi rẻ → phù thủy cải đạo voi, Y đỡ voi.
+
+# CIV 8 Sumerian
+cẩu đá & xe → ngựa chém phá cẩu đá, lạc đà đánh xe.
+
+# CIV 9 Persian
+voi → phù thủy cải đạo voi; Y, BB đánh voi.
+
+# CIV 10 Shang
+dân đông, ngựa & cung → ép sớm, tháp giữ nhà.
+
+# CIV 11 Yamato
+ngựa & horse rẻ → Y, lạc đà; tháp giữ dân.
+
+# CIV 12 Choson
+BB thần trâu → cung bắn từ xa, cẩu đá.
+
+# CIV 13 Roman
+BB & tháp rẻ → cung bắn BB, cẩu đá phá tháp.
+
+# CIV 14 Carthaginian
+voi & Y trâu → cung, cẩu đá; phù thủy cải đạo voi.
+
+# CIV 15 Palmyran
+lạc đà & dân mạnh → Y, cung bắn lạc đà; ép sớm.
+
+# CIV 16 Macedonian
+Y chịu tên, khó cải đạo → cẩu đá & BB thần.

@@ -58,7 +58,7 @@ try {
         Remove-Item $orig -Force
         Remove-Item (Join-Path $data 'dsound_mod_cu.dll') -Force -ErrorAction SilentlyContinue
         $keep = (Resolve-Path $here).Path -eq $GameDir   # bộ cài nằm trong thư mục game: giữ aoe_tips.txt của gói
-        foreach ($f in 'aoe_tips.txt', 'aoe_tips.txt.bak', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nguoimoi.txt.bak', 'aoe_tips_nangcao.txt', 'aoe_tips_nangcao.txt.bak', 'aoe_tips.ini', 'aoe_tips.log') {
+        foreach ($f in 'aoe_tips.txt', 'aoe_tips.txt.bak', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nguoimoi.txt.bak', 'aoe_tips_nangcao.txt', 'aoe_tips_nangcao.txt.bak', 'aoe_tips_doithu.txt', 'aoe_tips_doithu.txt.bak', 'aoe_tips_en.txt', 'aoe_tips_en.txt.bak', 'aoe_tips_en_beginner.txt', 'aoe_tips_en_beginner.txt.bak', 'aoe_tips_en_advanced.txt', 'aoe_tips_en_advanced.txt.bak', 'aoe_tips_en_enemy.txt', 'aoe_tips_en_enemy.txt.bak', 'aoe_tips.ini', 'aoe_tips.log') {
             if ($keep -and $f -eq 'aoe_tips.txt') { continue }
             Remove-Item (Join-Path $GameDir $f) -Force -ErrorAction SilentlyContinue
         }
@@ -75,7 +75,7 @@ try {
         Remove-Item $cu -Force -ErrorAction SilentlyContinue
         Rename-Item $target 'dsound_mod_cu.dll'
         Copy-Item $modDll $target -Force
-        foreach ($name in 'aoe_tips.txt', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nangcao.txt') {
+        foreach ($name in 'aoe_tips.txt', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nangcao.txt', 'aoe_tips_doithu.txt', 'aoe_tips_en.txt', 'aoe_tips_en_beginner.txt', 'aoe_tips_en_advanced.txt', 'aoe_tips_en_enemy.txt') {
             $tips = Join-Path $GameDir $name
             $newTips = Join-Path $here $name
             if (-not (Test-Path $newTips)) { continue }

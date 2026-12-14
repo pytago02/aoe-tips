@@ -13,6 +13,8 @@ Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2 (BS) ·
 ## Đời 4:
 !Đạp đôi + Voi tên + Phù thủy
 Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Lên lửa (BC)
+## Bản đồ nước:
+!Trireme + Tàu đá (Catapult Trireme) → Juggernaught ở đời 4
 
 # CIV 2 Greek
 Đặc điểm: Y chạy nhanh +30% · tàu chiến nhanh +30%.
@@ -22,6 +24,8 @@ Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC)
 ## Đời 4:
 !Y thần (Centurion) + Bẹt thần (Helepolis) + Ngựa chém
 Nâng cấp: Quý tộc (tốc Y), Kỹ thuật (tầm pháo) (BC) · Chiêng sắt, Áo ngựa 3 (BS)
+## Bản đồ nước:
+!Tàu chạy nhanh +30%: Trireme + Tàu đá → Juggernaught
 
 # CIV 3 Babylonian
 Đặc điểm: tường & tháp ×2 máu · đào đá nhanh · phù thủy hồi nhanh.
@@ -31,6 +35,8 @@ Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC)
 ## Đời 4:
 !BB thần (Legion) + Đạp đôi + Cẩu đá thần
 Nâng cấp: Cuồng tín (BP) · Kỹ thuật (tầm pháo) (BC)
+## Bản đồ nước:
+Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
 
 # CIV 4 Assyrian
 Đặc điểm: cung bắn nhanh hơn · dân chạy nhanh.
@@ -40,6 +46,8 @@ Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Công 2, Áo ngựa 2 (BS)
 ## Đời 4:
 !Horse + Ngựa thần (Cataphract) + BB thần (Legion)
 Nâng cấp: Chặt gỗ 3 (BM) · Công 3 (BS) · Cuồng tín (BP)
+## Bản đồ nước:
+!Trireme (không có Tàu đá); cung trên bờ hỗ trợ
 
 # CIV 5 Minoan
 Đặc điểm: tàu rẻ 30% · cung A +2 tầm · ruộng nhiều thịt hơn.
@@ -49,6 +57,8 @@ Nâng cấp: Chặt gỗ 2 (BM) · Áo cung 2, Công 2, Chiêng đồng (BS)
 ## Đời 4:
 !Y thần (Centurion) + Cung A + Cẩu đá thần
 Nâng cấp: Công 3, Chiêng sắt (BS) · Quý tộc (tốc Y), Lên lửa (BC) · Chặt gỗ 3 (BM)
+## Bản đồ nước:
+!Tàu rẻ 30%: Trireme + Tàu đá → Juggernaught, đánh nước rất mạnh
 
 # CIV 6 Hittite
 Đặc điểm: cung +1 công · cẩu đá ×2 máu · tàu +4 tầm.
@@ -58,6 +68,8 @@ Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo ng
 ## Đời 4:
 !Horse thần + Voi tên + Cẩu đá thần
 Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa, Kỹ thuật (tầm pháo) (BC) · Áo cung 3 (BS)
+## Bản đồ nước:
+Hải quân yếu (không có Trireme): tàu chiến +4 tầm giữ biển sớm rồi đánh đất.
 
 # CIV 7 Phoenician
 Đặc điểm: voi rẻ 25% · thuyền pháo bắn nhanh · đốn gỗ nhanh.
@@ -67,6 +79,8 @@ Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC)
 ## Đời 4:
 !Voi húc thần + Voi tên + BB thần (Legion)
 Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa (BC) · Chiêng sắt (BS) · Cuồng tín (BP)
+## Bản đồ nước:
+!Tàu đá bắn nhanh: Trireme + Tàu đá → Juggernaught
 
 # CIV 8 Sumerian
 Đặc điểm: cẩu đá bắn nhanh · dân +15 máu · ruộng nhiều thịt.
@@ -76,6 +90,8 @@ Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2 (BS)
 ## Đời 4:
 !Cẩu đá thần + Đạp đôi + Horse thần
 Nâng cấp: Kỹ thuật (tầm pháo), Lên lửa (BC) · Áo ngựa 3, Áo cung 3 (BS)
+## Bản đồ nước:
+!Trireme giữ biển (không có Tàu đá)
 
 # CIV 9 Persian
 Đặc điểm: voi chạy nhanh · săn nhanh · thuyền bắn nhanh.
@@ -85,6 +101,8 @@ Nâng cấp: Áo cung 2, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
 ## Đời 4:
 !Voi húc thần + Voi tên + Horse thần
 Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Lên lửa (BC)
+## Bản đồ nước:
+!Trireme + Tàu đá → Juggernaught
 
 # CIV 10 Shang
 Đặc điểm: dân rẻ (35 thịt) · tường ×2 máu.
@@ -94,6 +112,8 @@ Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2, Cô
 ## Đời 4:
 !Horse thần + Ngựa thần (Cataphract) + Đạp đôi
 Nâng cấp: Chặt gỗ 3 (BM) · Áo cung 3, Công 3, Áo ngựa 3 (BS)
+## Bản đồ nước:
+Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
 
 # CIV 11 Yamato
 Đặc điểm: ngựa & horse rẻ 25% · tàu +30% máu · dân chạy nhanh.
@@ -103,6 +123,8 @@ Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2, Áo cung 2 (BS) · Chặ
 ## Đời 4:
 !Horse thần + Ngựa thần (Cataphract) + Y thần (Centurion)
 Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa (BC) · Áo cung 3, Công 3, Áo ngựa 3 (BS)
+## Bản đồ nước:
+!Tàu +30% máu: Trireme + Tàu đá → Juggernaught
 
 # CIV 12 Choson
 Đặc điểm: BB thần +80 máu · phù thủy rẻ 32% · tháp +2 tầm.
@@ -112,6 +134,8 @@ Nâng cấp: Công 2, Chiêng đồng (BS) · Hậu cần (BC) · Huyền bí (m
 ## Đời 4:
 !BB thần (Legion) + Ngựa thần (Cataphract) + Bẹt thần (Helepolis)
 Nâng cấp: Công 3 (BS) · Cuồng tín (BP)
+## Bản đồ nước:
+!Trireme giữ biển (không có Tàu đá)
 
 # CIV 13 Roman
 Đặc điểm: BB chém nhanh · tháp rẻ 50% · nhà rẻ 15%.
@@ -121,6 +145,8 @@ Nâng cấp: Công 2, Chiêng đồng (BS) · Hậu cần, Đầu máu (BC) · B
 ## Đời 4:
 !BB thần (Legion) + Y thần (Centurion) + Cẩu đá thần
 Nâng cấp: Công 3, Chiêng sắt (BS) · Cuồng tín (BP) · Quý tộc (tốc Y), Kỹ thuật (tầm pháo) (BC)
+## Bản đồ nước:
+!Trireme + Tàu đá → Juggernaught
 
 # CIV 14 Carthaginian
 Đặc điểm: voi & Y +25% máu · vận tải nhanh · thuyền lửa mạnh.
@@ -130,6 +156,8 @@ Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC)
 ## Đời 4:
 !Y thần (Centurion) + Voi húc thần + Voi tên
 Nâng cấp: Quý tộc (tốc Y), Lên lửa (BC) · Chiêng sắt (BS) · Chặt gỗ 3 (BM)
+## Bản đồ nước:
+!Trireme; tàu vận tải nhanh, đổ quân sang đảo địch
 
 # CIV 15 Palmyran
 Đặc điểm: dân làm nhanh & +1 giáp (đắt hơn) · lạc đà nhanh · cống nạp miễn phí.
@@ -139,6 +167,8 @@ Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2 (BS) · Chặt gỗ 2, B�
 ## Đời 4:
 !Horse thần + Voi húc thần + Đạp đôi
 Nâng cấp: Lên lửa (BC) · Áo cung 3, Áo ngựa 3 (BS)
+## Bản đồ nước:
+!Trireme giữ biển (không có Tàu đá)
 
 # CIV 16 Macedonian
 Đặc điểm: Y +2 giáp xa · công thành rẻ 50% · không có phù thủy.
@@ -148,3 +178,5 @@ Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS)
 ## Đời 4:
 !Y thần (Centurion) + Pháo bẹt + Ngựa thần (Cataphract)
 Nâng cấp: Công 3, Chiêng sắt, Áo ngựa 3 (BS) · Quý tộc (tốc Y) (BC)
+## Bản đồ nước:
+!Trireme + Tàu đá (không có Juggernaught)

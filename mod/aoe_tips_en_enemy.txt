@@ -1,0 +1,50 @@
+// AoE-HD Tips — how to fight each civilization when it is your enemy (English, UTF-8). One line per civ.
+// "# CIV <id> Name": id = civilization id in the game, do not change.
+
+# CIV 1 Egyptian
+chariots & priests → camels, hoplites vs chariots; cavalry to kill priests.
+
+# CIV 2 Greek
+hoplites → archers & stone throwers from range, avoid melee.
+
+# CIV 3 Babylonian
+strong towers/walls & priests → stone throwers break defenses, cavalry kills priests.
+
+# CIV 4 Assyrian
+fast-firing archers → well-armored hoplites/swordsmen; stone throwers on archer blobs.
+
+# CIV 5 Minoan
+long-range composite bowmen, strong navy → cavalry charging the archers.
+
+# CIV 6 Hittite
+strong stone throwers & archers → cavalry to hunt the stone throwers.
+
+# CIV 7 Phoenician
+cheap elephants → priests to convert elephants, hoplites to tank them.
+
+# CIV 8 Sumerian
+stone throwers & chariots → cavalry vs stone throwers, camels vs chariots.
+
+# CIV 9 Persian
+elephants → priests to convert; hoplites, swordsmen vs elephants.
+
+# CIV 10 Shang
+many villagers, cavalry & archers → pressure early, towers at home.
+
+# CIV 11 Yamato
+cheap cavalry & horse archers → hoplites, camels; towers protect villagers.
+
+# CIV 12 Choson
+tough Legions → archers from range, stone throwers.
+
+# CIV 13 Roman
+swordsmen & cheap towers → archers vs swordsmen, stone throwers vs towers.
+
+# CIV 14 Carthaginian
+tough elephants & hoplites → archers, stone throwers; priests convert elephants.
+
+# CIV 15 Palmyran
+camels & strong villagers → hoplites, archers vs camels; pressure early.
+
+# CIV 16 Macedonian
+hoplites resist arrows & conversion → stone throwers and Legions.

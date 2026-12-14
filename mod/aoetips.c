@@ -87,6 +87,10 @@ static void logf_(const char *fmt, ...)
 //  [0x585e88]            = đối tượng game; game+0x3f4 = world
 //  world+0x3c (short)    = số người chơi; world+0x40 = mảng người chơi; world+0x7c (short) = người chơi hiện tại
 //  player+0x109 (byte)   = dân tộc (1 Ai Cập ... 16 Macedonia)
+//  player+0x44 (char*)   = tên; player+0x50 (float*) = thuộc tính, [6] = đời hiện tại (1 Đá .. 4 Sắt)
+//  player+0x84 (byte*)   = quan hệ với từng người chơi: 0 đồng minh, 1 trung lập, 3 kẻ địch
+//  player+0x224          = bảng công nghệ: [+0] mảng 8 byte/công nghệ (word +4 = trạng thái, 3 = đã xong), [+4] word số lượng
+//  world+4 (dword)       = thời gian trận (ms); game+0xa80 = loại bản đồ (0 Small Islands .. 8 Narrows)
 #define ADDR_CUR_PANEL   (0x588138 + 0xc)
 #define VT_GAME_SCREEN   0x54b7f0
 #define ADDR_GAME        0x585e88
@@ -134,6 +138,88 @@ static int my_civ(void) // 0 nếu không đọc được
     return (civ >= 1 && civ <= 16) ? civ : 0;
 }
 
+// --- trạng thái trận (đọc mỗi lần dựng lại chữ) ---
+static uint32_t my_player(void)
+{
+    int ok = 1;
+    uint32_t game = rd32(ADDR_GAME, &ok);
+    uint32_t world = ok && game ? rd32(game + 0x3f4, &ok) : 0;
+    if (!ok || !world) return 0;
+    int16_t cnt = 0, cur = 0;
+    if (!rd(world + 0x3c, &cnt, 2) || !rd(world + 0x7c, &cur, 2) || cur < 0 || cur >= cnt || cnt > 9) return 0;
+    uint32_t players = rd32(world + 0x40, &ok);
+    return ok && players ? rd32(players + cur * 4, &ok) : 0;
+}
+static int cur_age(void) // 1..4, 0 nếu không đọc được
+{
+#ifdef TIPS_TEST
+    return 3;
+#endif
+    int ok = 1; uint32_t pl = my_player(), attr = pl ? rd32(pl + 0x50, &ok) : 0;
+    float f = 0;
+    if (!ok || !attr || !rd(attr + 0x18, &f, 4)) return 0;
+    int a = (int)(f + 0.5f);
+    return a >= 1 && a <= 4 ? a : 0;
+}
+static int game_seconds(void) // -1 nếu không đọc được
+{
+#ifdef TIPS_TEST
+    return 12 * 60 + 31;
+#endif
+    int ok = 1;
+    uint32_t game = rd32(ADDR_GAME, &ok), world = ok && game ? rd32(game + 0x3f4, &ok) : 0;
+    uint32_t ms = world ? rd32(world + 4, &ok) : 0;
+    return ok && world ? (int)(ms / 1000) : -1;
+}
+static int map_type(void) // 0..8, -1 nếu không rõ
+{
+#ifdef TIPS_TEST
+    return 1;
+#endif
+    int ok = 1; uint32_t game = rd32(ADDR_GAME, &ok), m = ok && game ? rd32(game + 0xa80, &ok) : 0xffffffff;
+    return ok && m <= 8 ? (int)m : -1;
+}
+static int is_water_map(int m) { return m == 0 || m == 1 || m == 2 || m == 6 || m == 8; } // đảo, ven biển, Địa Trung Hải, eo biển
+static int tech_done(int id)
+{
+#ifdef TIPS_TEST
+    return id == 32 || id == 28; // giả lập: Chặt gỗ 2, Bánh xe đã xong
+#endif
+    int ok = 1; uint32_t pl = my_player(), tt = pl ? rd32(pl + 0x224, &ok) : 0, arr = tt ? rd32(tt, &ok) : 0;
+    int16_t cnt = 0, st = 0;
+    if (!ok || !arr || !rd(tt + 4, &cnt, 2) || id < 0 || id >= cnt) return 0;
+    return rd(arr + id * 8 + 4, &st, 2) && st == 3;
+}
+typedef struct { int civ; wchar_t name[40]; } Enemy;
+static int enemies(Enemy *out, int max)
+{
+#ifdef TIPS_TEST
+    if (max < 2) return 0;
+    out[0].civ = 9; wcscpy(out[0].name, L"Player 2"); out[1].civ = 2; wcscpy(out[1].name, L"Player 3");
+    return 2;
+#endif
+    int ok = 1, n = 0;
+    uint32_t game = rd32(ADDR_GAME, &ok), world = ok && game ? rd32(game + 0x3f4, &ok) : 0;
+    if (!ok || !world) return 0;
+    int16_t cnt = 0, cur = 0;
+    if (!rd(world + 0x3c, &cnt, 2) || !rd(world + 0x7c, &cur, 2) || cur < 0 || cur >= cnt || cnt > 9) return 0;
+    uint32_t players = rd32(world + 0x40, &ok), me = ok && players ? rd32(players + cur * 4, &ok) : 0;
+    uint32_t dip = me ? rd32(me + 0x84, &ok) : 0;
+    if (!ok || !dip) return 0;
+    for (int i = 1; i < cnt && n < max; i++) { // 0 = Gaia
+        uint8_t stance = 0, civ = 0;
+        if (i == cur || !rd(dip + i, &stance, 1) || stance != 3) continue;
+        uint32_t p = rd32(players + i * 4, &ok);
+        if (!p || !rd(p + 0x109, &civ, 1)) continue;
+        out[n].civ = civ; out[n].name[0] = 0;
+        char nm[40] = {0}; uint32_t np = rd32(p + 0x44, &ok);
+        if (np && rd(np, nm, 39)) { nm[39] = 0; MultiByteToWideChar(CP_ACP, 0, nm, -1, out[n].name, 40); }
+        if (!out[n].name[0]) swprintf(out[n].name, 40, L"P%d", i + 1);
+        n++;
+    }
+    return n;
+}
+
 /* ====================================================================== */
 /*  4. Nội dung tips (aoe_tips.txt)                                        */
 /* ====================================================================== */
@@ -142,10 +228,13 @@ static int my_civ(void) // 0 nếu không đọc được
 //  "## Tên mục"      -> mục con (vd: Đời Đồng, Đời Sắt); dòng "!" = tô xanh
 #define MAXLINES 24
 typedef struct { wchar_t *text[MAXLINES]; int n; } Block;
-typedef struct { int id; wchar_t *title; Block general; wchar_t *subName[6]; Block sub[6]; int nsub; } Page;
+#define MAXSUB 8
+typedef struct { int id; wchar_t *title; Block general; wchar_t *subName[MAXSUB]; Block sub[MAXSUB]; int nsub; } Page;
 
 static Page g_civs[40];
 static int g_ncivs;
+static Page g_foes[40];            // aoe_tips_doithu.txt: cách đối phó từng dân tộc
+static int g_nfoes;
 static char g_loadErr[200];
 
 static int g_corner = 1, g_font, g_visible = 1, g_autoF11 = 1, g_autoF4 = 1;
@@ -162,8 +251,20 @@ static COLORREF g_cTitle = RGB(255, 220, 80), g_cTrait = RGB(120, 210, 255),
                 g_cHead = RGB(255, 220, 80), g_cUnit = RGB(120, 255, 120), g_cText = RGB(255, 255, 255);
 static volatile int g_hiddenThisMatch;  // đã tự ẩn trong trận này
 static volatile DWORD g_levelFlash;      // hiện tên cấp độ ở dòng tiêu đề tới thời điểm này
-static const wchar_t *LEVEL_NAME[3] = {L"Người mới", L"Cơ bản", L"Nâng cao"};
-static const wchar_t *LEVEL_FILE[3] = {L"aoe_tips_nguoimoi.txt", L"aoe_tips.txt", L"aoe_tips_nangcao.txt"};
+// --- tính năng trong trận ---
+static int g_onlyAge = 1;          // chỉ hiện mục của đời đang chơi (hoặc đời sắp tới)
+static int g_enemyInfo = 1;        // hiện dân tộc đối thủ + cách đối phó
+static int g_hideDone = 1;         // ẩn nâng cấp đã nghiên cứu
+static int g_clock = 1;            // đồng hồ trận + nhắc lên đời
+static int g_ageMin[5] = {0, 0, 6, 15, 28}; // mốc phút nên lên đời 2/3/4
+static int g_mapTips = 1;          // mục "Bản đồ nước": bật = hiện khi bản đồ có nhiều nước, tắt = không hiện
+static int g_lang;                 // 0 tiếng Việt, 1 English
+static int g_keyHome = VK_F6, g_keyToggle = VK_F7, g_keyCiv = VK_F8, g_keyCorner = VK_F9;
+static const wchar_t *LEVEL_NAME[2][3] = {{L"Người mới", L"Cơ bản", L"Nâng cao"}, {L"Beginner", L"Standard", L"Advanced"}};
+static const wchar_t *LEVEL_FILE[2][3] = {{L"aoe_tips_nguoimoi.txt", L"aoe_tips.txt", L"aoe_tips_nangcao.txt"},
+                                          {L"aoe_tips_en_beginner.txt", L"aoe_tips_en.txt", L"aoe_tips_en_advanced.txt"}};
+static const wchar_t *FOE_FILE[2] = {L"aoe_tips_doithu.txt", L"aoe_tips_en_enemy.txt"};
+#define TR(vi, en) (g_lang ? (en) : (vi))
 static int g_manual;        // 0 = tự nhận dân tộc; >0 = id dân tộc đang xem thủ công
 static int g_shownCiv;      // dân tộc đang vẽ
 static volatile LONG g_dirty = 1;
@@ -174,36 +275,32 @@ static void blk_trim(Block *b)
     while (b->n && !b->text[b->n - 1][0]) free(b->text[--b->n]);
     while (b->n && !b->text[0][0]) { free(b->text[0]); memmove(b->text, b->text + 1, (--b->n) * sizeof(wchar_t *)); }
 }
-static void free_pages(void)
+static void free_pageset(Page *arr, int *n)
 {
-    for (int i = 0; i < g_ncivs; i++) {
-        Page *p = &g_civs[i];
+    for (int i = 0; i < *n; i++) {
+        Page *p = &arr[i];
         free(p->title);
         for (int k = 0; k < p->general.n; k++) free(p->general.text[k]);
         for (int j = 0; j < p->nsub; j++) { free(p->subName[j]); for (int k = 0; k < p->sub[j].n; k++) free(p->sub[j].text[k]); }
     }
-    memset(g_civs, 0, sizeof g_civs);
-    g_ncivs = 0;
+    memset(arr, 0, sizeof(Page) * 40);
+    *n = 0;
 }
-static Page *find_civ(int id)
+static Page *find_in(Page *arr, int n, int id)
 {
-    for (int i = 0; i < g_ncivs; i++) if (g_civs[i].id == id) return &g_civs[i];
+    for (int i = 0; i < n; i++) if (arr[i].id == id) return &arr[i];
     return NULL;
 }
+static Page *find_civ(int id) { return find_in(g_civs, g_ncivs, id); }
 
-static void load_tips(void)
+// đọc 1 file tips vào arr; trả về 0 nếu không mở được
+static int load_pageset(const wchar_t *name, Page *arr, int *n)
 {
-    free_pages();
-    g_loadErr[0] = 0;
+    free_pageset(arr, n);
     wchar_t path[MAX_PATH];
-    int lv = g_level < 0 || g_level > 2 ? 1 : g_level;
-    swprintf(path, MAX_PATH, L"%ls\\%ls", g_gameDir, LEVEL_FILE[lv]);
+    swprintf(path, MAX_PATH, L"%ls\\%ls", g_gameDir, name);
     FILE *f = _wfopen(path, L"rb");
-    if (!f) { // thiếu file của cấp độ này -> dùng bản cơ bản
-        swprintf(path, MAX_PATH, L"%ls\\aoe_tips.txt", g_gameDir);
-        f = _wfopen(path, L"rb");
-    }
-    if (!f) { strcpy(g_loadErr, "Khong tim thay aoe_tips.txt trong thu muc game"); return; }
+    if (!f) return 0;
     char line[2048]; wchar_t w[2048];
     Page *cur = NULL; Block *target = NULL;
     while (fgets(line, sizeof line, f)) {
@@ -214,23 +311,35 @@ static void load_tips(void)
         if (s[0] == '/' && s[1] == '/') continue;
         MultiByteToWideChar(CP_UTF8, 0, s, -1, w, 2048);
         if (!wcsncmp(w, L"# CIV ", 6)) {
-            if (g_ncivs >= 40) { cur = NULL; target = NULL; continue; }
-            cur = &g_civs[g_ncivs++];
+            if (*n >= 40) { cur = NULL; target = NULL; continue; }
+            cur = &arr[(*n)++];
             wchar_t *t = w + 6, *end;
             long id = wcstol(t, &end, 10);
             if (end != t) { cur->id = (int)id; t = end; while (*t == L' ') t++; }
-            else cur->id = g_ncivs;
+            else cur->id = *n;
             cur->title = _wcsdup(t);
             target = &cur->general;
         } else if (!wcsncmp(w, L"# ", 2)) {
-            cur = NULL; target = NULL; // khối khác (bỏ qua)
+            cur = NULL; target = NULL;
         } else if (!wcsncmp(w, L"## ", 3) && cur) {
-            if (cur->nsub < 6) { cur->subName[cur->nsub] = _wcsdup(w + 3); target = &cur->sub[cur->nsub++]; }
+            if (cur->nsub < MAXSUB) { cur->subName[cur->nsub] = _wcsdup(w + 3); target = &cur->sub[cur->nsub++]; }
             else target = NULL;
         } else if (target) blk_add(target, w);
     }
     fclose(f);
-    for (int i = 0; i < g_ncivs; i++) { blk_trim(&g_civs[i].general); for (int j = 0; j < g_civs[i].nsub; j++) blk_trim(&g_civs[i].sub[j]); }
+    for (int i = 0; i < *n; i++) { blk_trim(&arr[i].general); for (int j = 0; j < arr[i].nsub; j++) blk_trim(&arr[i].sub[j]); }
+    return 1;
+}
+
+static void load_tips(void)
+{
+    g_loadErr[0] = 0;
+    int lv = g_level < 0 || g_level > 2 ? 1 : g_level, lg = g_lang ? 1 : 0;
+    if (!load_pageset(LEVEL_FILE[lg][lv], g_civs, &g_ncivs) &&      // thiếu file cấp độ này
+        !load_pageset(LEVEL_FILE[lg][1], g_civs, &g_ncivs) &&       // -> bản cơ bản cùng ngôn ngữ
+        !load_pageset(L"aoe_tips.txt", g_civs, &g_ncivs))           // -> bản tiếng Việt
+        strcpy(g_loadErr, "Khong tim thay aoe_tips.txt trong thu muc game");
+    if (!load_pageset(FOE_FILE[lg], g_foes, &g_nfoes)) load_pageset(FOE_FILE[0], g_foes, &g_nfoes);
 }
 
 static COLORREF parse_color(const char *v, COLORREF def)
@@ -245,6 +354,20 @@ static void put_color(FILE *f, const char *k, COLORREF c)
     fprintf(f, "%s=%02X%02X%02X\n", k, GetRValue(c), GetGValue(c), GetBValue(c));
 }
 static int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
+// "F7" -> VK_F7 (chỉ nhận F1..F12)
+static int parse_key(const char *v, int def)
+{
+    while (*v == ' ') v++;
+    if ((v[0] == 'F' || v[0] == 'f') && v[1]) { int k = atoi(v + 1); if (k >= 1 && k <= 12) return VK_F1 + k - 1; }
+    return def;
+}
+static const wchar_t *key_name(int vk)
+{
+    static wchar_t b[4][8]; static int i;
+    i = (i + 1) & 3;
+    if (vk >= VK_F1 && vk <= VK_F12) swprintf(b[i], 8, L"F%d", vk - VK_F1 + 1); else wcscpy(b[i], L"?");
+    return b[i];
+}
 
 static void cfg_path(wchar_t *p) { swprintf(p, MAX_PATH, L"%ls\\aoe_tips.ini", g_gameDir); }
 
@@ -287,6 +410,19 @@ static void load_cfg(void)
         else if (!strcmp(k, "color_head")) g_cHead = parse_color(v, g_cHead);
         else if (!strcmp(k, "color_unit")) g_cUnit = parse_color(v, g_cUnit);
         else if (!strcmp(k, "color_text")) g_cText = parse_color(v, g_cText);
+        else if (!strcmp(k, "only_current_age")) g_onlyAge = n != 0;
+        else if (!strcmp(k, "enemy_info")) g_enemyInfo = n != 0;
+        else if (!strcmp(k, "hide_done_upgrades")) g_hideDone = n != 0;
+        else if (!strcmp(k, "clock")) g_clock = n != 0;
+        else if (!strcmp(k, "age2_min")) g_ageMin[2] = clampi(n, 0, 99);
+        else if (!strcmp(k, "age3_min")) g_ageMin[3] = clampi(n, 0, 99);
+        else if (!strcmp(k, "age4_min")) g_ageMin[4] = clampi(n, 0, 99);
+        else if (!strcmp(k, "map_tips")) g_mapTips = n != 0;
+        else if (!strcmp(k, "lang")) g_lang = !_stricmp(v, "en");
+        else if (!strcmp(k, "key_home")) g_keyHome = parse_key(v, g_keyHome);
+        else if (!strcmp(k, "key_toggle")) g_keyToggle = parse_key(v, g_keyToggle);
+        else if (!strcmp(k, "key_civ")) g_keyCiv = parse_key(v, g_keyCiv);
+        else if (!strcmp(k, "key_corner")) g_keyCorner = parse_key(v, g_keyCorner);
     }
     fclose(f);
 }
@@ -308,6 +444,10 @@ static void save_cfg(void)
     if (!f) return;
     put_color(f, "color_title", g_cTitle); put_color(f, "color_trait", g_cTrait); put_color(f, "color_head", g_cHead);
     put_color(f, "color_unit", g_cUnit); put_color(f, "color_text", g_cText);
+    fprintf(f, "only_current_age=%d\r\nenemy_info=%d\r\nhide_done_upgrades=%d\r\nclock=%d\r\nage2_min=%d\r\nage3_min=%d\r\nage4_min=%d\r\n"
+               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\n",
+            g_onlyAge, g_enemyInfo, g_hideDone, g_clock, g_ageMin[2], g_ageMin[3], g_ageMin[4], g_mapTips, g_lang ? "en" : "vi",
+            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1);
     fclose(f);
 }
 
@@ -337,30 +477,188 @@ static uint32_t *g_img;            // 0 = trong suốt, 0x01RRGGBB = chữ, 0x02
 static int g_iw, g_ih, g_ix, g_iy;
 static int g_builtFor_w, g_builtFor_h;
 
+// tên nâng cấp (như trong file tips) -> mã công nghệ trong game; dùng để ẩn nâng cấp đã nghiên cứu
+static const struct { const wchar_t *name; int id; } UPG[] = {
+    {L"Chặt gỗ 1", 107}, {L"Chặt gỗ 2", 32}, {L"Chặt gỗ 3", 110}, {L"Bánh xe", 28},
+    {L"Đầu máu", 34}, {L"Lên lửa", 37}, {L"Hậu cần", 121}, {L"Quý tộc", 113}, {L"Kỹ thuật", 35},
+    {L"Công 1", 46}, {L"Công 2", 51}, {L"Công 3", 52},
+    {L"Áo cung 2", 44}, {L"Áo cung 3", 49}, {L"Áo ngựa 2", 45}, {L"Áo ngựa 3", 50},
+    {L"Chiêng đồng", 47}, {L"Chiêng sắt", 117},
+    {L"Huyền bí", 21}, {L"Thiên văn", 22}, {L"Độc thần", 19}, {L"Hậu thế", 18}, {L"Cuồng tín", 20},
+    // English
+    {L"Woodworking", 107}, {L"Artisanship", 32}, {L"Craftsmanship", 110}, {L"Wheel", 28},
+    {L"Nobility", 34}, {L"Alchemy", 37}, {L"Logistics", 121}, {L"Aristocracy", 113}, {L"Engineering", 35},
+    {L"Toolworking", 46}, {L"Metalworking", 51}, {L"Metallurgy", 52},
+    {L"Archer Scale Armor", 44}, {L"Archer Chain Mail", 49}, {L"Cavalry Scale Armor", 45}, {L"Cavalry Chain Mail", 50},
+    {L"Bronze Shield", 47}, {L"Iron Shield", 117},
+    {L"Mysticism", 21}, {L"Astrology", 22}, {L"Monotheism", 19}, {L"Afterlife", 18}, {L"Fanaticism", 20},
+};
+static int upg_id(const wchar_t *item)
+{
+    while (*item == L' ') item++;
+    for (size_t i = 0; i < sizeof UPG / sizeof UPG[0]; i++) {
+        size_t n = wcslen(UPG[i].name);
+        if (!wcsncmp(item, UPG[i].name, n) && (item[n] == 0 || item[n] == L' ' || item[n] == L'(')) return UPG[i].id;
+    }
+    return -1;
+}
+static int is_upgrade_line(const wchar_t *t) { return !wcsncmp(t, L"Nâng cấp", 8) || !wcsncmp(t, L"Upgrades", 8); }
+
+// bỏ các nâng cấp đã nghiên cứu khỏi dòng "Nâng cấp: A, B (BM) · C (BC)". Trả về 0 nếu đã xong hết.
+static int strip_done(const wchar_t *src, wchar_t *out, int outn)
+{
+    const wchar_t *colon = wcschr(src, L':');
+    if (!colon) { wcsncpy(out, src, outn - 1); out[outn - 1] = 0; return 1; }
+    int prefix = (int)(colon - src) + 1, kept = 0;
+    wchar_t body[1024]; wcsncpy(body, colon + 1, 1023); body[1023] = 0;
+    wcsncpy(out, src, prefix); out[prefix] = 0;
+    wchar_t *grp = body;
+    while (grp && *grp) {
+        wchar_t *next = wcsstr(grp, L" · ");
+        if (next) { *next = 0; next += 3; }
+        // tách hậu tố nhà "(BM)" ở cuối nhóm
+        wchar_t *suf = wcsrchr(grp, L'(');
+        wchar_t sufbuf[64] = L"";
+        if (suf && suf > grp && wcschr(suf, L')') && wcschr(suf, L')')[1] == 0) {
+            // chỉ coi là tên nhà nếu đứng sau một nhóm tên khác (vd "... (máu phù) (BP)")
+            wcsncpy(sufbuf, suf, 63); *suf = 0;
+        }
+        wchar_t items[512] = L""; int nitems = 0;
+        wchar_t *it = grp;
+        while (it && *it) {
+            wchar_t *nx = wcsstr(it, L", ");
+            if (nx) { *nx = 0; nx += 2; }
+            wchar_t tmp[200]; wcsncpy(tmp, it, 199); tmp[199] = 0;
+            size_t L = wcslen(tmp); while (L && tmp[L - 1] == L' ') tmp[--L] = 0;
+            wchar_t *t = tmp; while (*t == L' ') t++;
+            int id = upg_id(t);
+            if (*t && !(id >= 0 && tech_done(id))) {
+                if (nitems++) wcsncat(items, L", ", 511 - wcslen(items));
+                wcsncat(items, t, 511 - wcslen(items));
+            }
+            it = nx;
+        }
+        if (nitems) {
+            wcsncat(out, kept++ ? L" · " : L" ", outn - 1 - wcslen(out));
+            wcsncat(out, items, outn - 1 - wcslen(out));
+            if (sufbuf[0]) { wcsncat(out, L" ", outn - 1 - wcslen(out)); wcsncat(out, sufbuf, outn - 1 - wcslen(out)); }
+        }
+        grp = next;
+    }
+    return kept > 0;
+}
+
+// số đời trong tên mục: "Đời 3:" / "Age 3:" -> 3; 0 nếu không phải mục theo đời
+static int section_age(const wchar_t *name)
+{
+    if (!wcsncmp(name, L"Đời ", 4)) return _wtoi(name + 4);
+    if (!wcsncmp(name, L"Age ", 4)) return _wtoi(name + 4);
+    return 0;
+}
+static int is_water_section(const wchar_t *name) { return !wcsncmp(name, L"Bản đồ nước", 11) || !wcsncmp(name, L"Water map", 9); }
+
+static wchar_t g_dyn[48][1024]; // chuỗi dựng động cho 1 lần build
+static int g_ndyn;
+static wchar_t *dyn(void) { return g_ndyn < 48 ? g_dyn[g_ndyn++] : g_dyn[47]; }
+
 static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
 {
-    int n = 0;
+    (void)buf; (void)bufn;
+    int n = 0; g_ndyn = 0;
 #define ADD(T, C, B) do { if (n < max) { L[n].t = (T); L[n].c = (C); L[n].bold = (B); n++; } } while (0)
-    if (g_loadErr[0]) { MultiByteToWideChar(CP_UTF8, 0, g_loadErr, -1, buf, bufn); ADD(buf, C_RED, 1); return n; }
+    if (g_loadErr[0]) { wchar_t *b = dyn(); MultiByteToWideChar(CP_UTF8, 0, g_loadErr, -1, b, 1024); ADD(b, C_RED, 1); return n; }
     Page *c = find_civ(g_shownCiv);
     if (!c) {
-        swprintf(buf, bufn, L"Chưa có tips cho dân tộc #%d (F8: xem dân tộc khác)", g_shownCiv);
-        ADD(buf, C_GREY, 0);
+        wchar_t *b = dyn();
+        swprintf(b, 1024, TR(L"Chưa có tips cho dân tộc #%d (%ls: xem dân tộc khác)", L"No tips for civilization #%d (%ls: other civs)"), g_shownCiv, key_name(g_keyCiv));
+        ADD(b, C_GREY, 0);
         return n;
     }
-    if (g_manual) { swprintf(buf, bufn, L"%ls   [xem thủ công · F6: về dân của bạn]", c->title); ADD(buf, g_cTitle, 1); }
-    else if (g_levelFlash && GetTickCount() < g_levelFlash) {
-        swprintf(buf, bufn, L"%ls   [Hướng dẫn: %ls · Shift+F9 đổi]", c->title, LEVEL_NAME[g_level % 3]); ADD(buf, g_cTitle, 1);
+    // tiêu đề
+    if (g_manual) {
+        wchar_t *b = dyn(); swprintf(b, 1024, TR(L"%ls   [xem thủ công · %ls: về dân của bạn]", L"%ls   [manual · %ls: back to your civ]"), c->title, key_name(g_keyHome));
+        ADD(b, g_cTitle, 1);
+    } else if (g_levelFlash && GetTickCount() < g_levelFlash) {
+        wchar_t *b = dyn(); swprintf(b, 1024, TR(L"%ls   [Hướng dẫn: %ls · Shift+%ls đổi]", L"%ls   [Level: %ls · Shift+%ls to change]"),
+                                     c->title, LEVEL_NAME[g_lang ? 1 : 0][g_level % 3], key_name(g_keyCorner));
+        ADD(b, g_cTitle, 1);
+    } else ADD(c->title, g_cTitle, 1);
+
+    int age = g_manual ? 0 : cur_age();      // xem dân khác thì không lọc theo đời
+    // đồng hồ + nhắc lên đời
+    if (g_clock && !g_manual) {
+        int sec = game_seconds();
+        if (sec >= 0) {
+            wchar_t *b = dyn(); COLORREF col = g_cText;
+            int nextAge = age >= 1 && age < 4 ? age + 1 : 0, target = nextAge ? g_ageMin[nextAge] : 0;
+            if (nextAge && target > 0) {
+                int late = sec >= target * 60;
+                swprintf(b, 1024, late ? TR(L"%d:%02d · Đời %d · đã trễ mốc lên đời %d (%d:00)", L"%d:%02d · Age %d · late for age %d (%d:00)")
+                                       : TR(L"%d:%02d · Đời %d · nên lên đời %d trước %d:00", L"%d:%02d · Age %d · aim for age %d by %d:00"),
+                         sec / 60, sec % 60, age, nextAge, target);
+                if (late) col = C_RED;
+            } else if (age) swprintf(b, 1024, TR(L"%d:%02d · Đời %d", L"%d:%02d · Age %d"), sec / 60, sec % 60, age);
+            else swprintf(b, 1024, L"%d:%02d", sec / 60, sec % 60);
+            ADD(b, col, g_bold);
+        }
     }
-    else ADD(c->title, g_cTitle, 1);
     if (g_showTraits) for (int i = 0; i < c->general.n; i++) ADD(c->general.text[i], g_cTrait, g_bold);
+
+    // chọn mục theo đời: mục của đời hiện tại, nếu chưa tới thì mục sắp tới gần nhất
+    int target = 0;
+    if (g_onlyAge && age) {
+        int best = 0, maxA = 0;
+        for (int j = 0; j < c->nsub; j++) {
+            int a = section_age(c->subName[j]);
+            if (a > maxA) maxA = a;
+            if (a >= age && (!best || a < best)) best = a;
+        }
+        target = best ? best : maxA;
+    }
+    int water = g_mapTips && is_water_map(map_type()); // tắt = không bao giờ hiện mục nước
     for (int j = 0; j < c->nsub; j++) {
-        ADD(c->subName[j], g_cHead, 1);
-        Block *b = &c->sub[j];
-        for (int i = 0; i < b->n; i++) {
-            const wchar_t *t = b->text[i];
-            if (!g_showUpg && !wcsncmp(t, L"Nâng cấp", 8)) continue;
+        int a = section_age(c->subName[j]);
+        if (target && a && a != target) continue;
+        if (is_water_section(c->subName[j]) && !water) continue;
+        if (target && a > age && age) {
+            wchar_t *b = dyn(); swprintf(b, 1024, TR(L"%ls (sắp tới)", L"%ls (next)"), c->subName[j]);
+            ADD(b, g_cHead, 1);
+        } else ADD(c->subName[j], g_cHead, 1);
+        Block *bk = &c->sub[j];
+        for (int i = 0; i < bk->n; i++) {
+            const wchar_t *t = bk->text[i];
+            if (is_upgrade_line(t)) {
+                if (!g_showUpg) continue;
+                if (g_hideDone && !g_manual) {
+                    wchar_t *b = dyn();
+                    if (!strip_done(t, b, 1024)) {
+                        const wchar_t *colon = wcschr(t, L':');
+                        int p = colon ? (int)(colon - t) + 1 : 0;
+                        wcsncpy(b, t, p); b[p] = 0;
+                        wcscat(b, TR(L" đã nâng hết", L" all done"));
+                        ADD(b, g_cUnit, g_bold);
+                    } else ADD(b, g_cText, g_bold);
+                    continue;
+                }
+            }
             if (t[0] == L'!') ADD(t + 1, g_cUnit, 1); else ADD(t, g_cText, g_bold);
+        }
+    }
+
+    // đối thủ
+    if (g_enemyInfo && !g_manual) {
+        Enemy e[8]; int ne = enemies(e, 8);
+        if (ne) {
+            ADD(TR(L"Đối thủ:", L"Enemies:"), g_cHead, 1);
+            for (int i = 0; i < ne; i++) {
+                Page *f = find_in(g_foes, g_nfoes, e[i].civ);
+                Page *cv = find_civ(e[i].civ);
+                const wchar_t *cn = f ? f->title : cv ? cv->title : L"?";
+                wchar_t *b = dyn();
+                if (f && f->general.n) swprintf(b, 1024, L"%ls (%ls): %ls", e[i].name, cn, f->general.text[0]);
+                else swprintf(b, 1024, L"%ls (%ls)", e[i].name, cn);
+                ADD(b, g_cTrait, g_bold);
+            }
         }
     }
     return n;
@@ -956,8 +1254,8 @@ static DWORD WINAPI key_thread(void *arg)
     uint32_t f11Panel = 0; DWORD f11Since = 0; int f11Tries = 0, f4Tries = 0;
     DWORD lastCheck = 0, matchStart = GetTickCount(), leftAt = 0;
     ULONGLONG stIni = 0, stTips = 0;
-    static const int keys[] = {VK_F6, VK_F7, VK_F8, VK_F9};
     int prev[4] = {0};
+    unsigned sig = 0; DWORD lastSig = 0;
     int lastInMatch = -1;
     for (;;) {
         Sleep(30);
@@ -966,7 +1264,8 @@ static DWORD WINAPI key_thread(void *arg)
         if (GetTickCount() - lastCheck > 1000u) {
             lastCheck = GetTickCount();
             ULONGLONG si = file_stamp(L"aoe_tips.ini"), st = 0;
-            for (int i = 0; i < 3; i++) st = st * 31 + file_stamp(LEVEL_FILE[i]);
+            for (int i = 0; i < 6; i++) st = st * 31 + file_stamp(LEVEL_FILE[i / 3][i % 3]);
+            st = st * 31 + file_stamp(FOE_FILE[0]); st = st * 31 + file_stamp(FOE_FILE[1]);
             if (si != stIni || st != stTips) {
                 if (stIni || stTips) {
                     EnterCriticalSection(&g_cs);
@@ -1011,23 +1310,36 @@ static DWORD WINAPI key_thread(void *arg)
                 else { if (*t) logf_("F%d dang bat (state=%d)", k ? 11 : 4, st); *t = 3; }
             }
         }
+        // nội dung động (đời, đồng hồ, nâng cấp đã làm, đối thủ, bản đồ) đổi thì vẽ lại, kiểm tra 4 lần/giây
+        if (im && g_visible && GetTickCount() - lastSig > 250u) {
+            lastSig = GetTickCount();
+            unsigned h = 2166136261u;
+#define MIX(v) (h = (h ^ (unsigned)(v)) * 16777619u)
+            MIX(cur_age()); MIX(g_mapTips ? is_water_map(map_type()) : 0);
+            if (g_clock) MIX(game_seconds());
+            if (g_hideDone) for (size_t u = 0; u < sizeof UPG / sizeof UPG[0]; u++) MIX(tech_done(UPG[u].id));
+            if (g_enemyInfo) { Enemy e[8]; int ne = enemies(e, 8); MIX(ne); for (int q = 0; q < ne; q++) MIX(e[q].civ); }
+#undef MIX
+            if (h != sig) { sig = h; request_redraw(); }
+        }
         DWORD pid = 0;
         GetWindowThreadProcessId(GetForegroundWindow(), &pid);
         int active = im && pid == GetCurrentProcessId();
         int ctrl = GetAsyncKeyState(VK_CONTROL) & 0x8000, alt = GetAsyncKeyState(VK_MENU) & 0x8000;
         int shift = GetAsyncKeyState(VK_SHIFT) & 0x8000;
         for (int i = 0; i < 4; i++) {
+            int keys[4] = {g_keyHome, g_keyToggle, g_keyCiv, g_keyCorner};
             int down = active && !ctrl && !alt && (GetAsyncKeyState(keys[i]) & 0x8000);
             if (down && !prev[i]) {
                 EnterCriticalSection(&g_cs);
-                switch (keys[i]) {
-                case VK_F7:
+                switch (i) {
+                case 1: // ẩn/hiện
                     if (g_hiddenThisMatch) { g_hiddenThisMatch = 0; g_visible = 1; } // hiện lại sau khi tự ẩn
                     else g_visible = !g_visible;
                     break;
-                case VK_F8: g_visible = 1; g_manual = next_civ_id(g_manual ? g_manual : g_shownCiv, shift ? -1 : 1); break;
-                case VK_F6: g_visible = 1; g_manual = 0; break;
-                case VK_F9:
+                case 2: g_visible = 1; g_manual = next_civ_id(g_manual ? g_manual : g_shownCiv, shift ? -1 : 1); break;
+                case 0: g_visible = 1; g_manual = 0; break;
+                case 3:
                     if (shift) { g_level = (g_level + 1) % 3; g_visible = 1; load_tips(); g_levelFlash = GetTickCount() + 3000; } // Shift+F9: đổi cấp độ
                     else g_corner = (g_corner + 1) & 3;
                     break;
@@ -1058,7 +1370,7 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)
         load_cfg();
         load_tips();
         int ok = hook_iat();
-        logf_("AoE Tips mod v3 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
+        logf_("AoE Tips mod v4 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
         CloseHandle(CreateThread(NULL, 0, key_thread, NULL, 0, NULL));
     }
     return TRUE;

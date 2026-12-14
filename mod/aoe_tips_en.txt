@@ -1,0 +1,181 @@
+// =====================================================================
+//  AoE-HD Tips — STANDARD level (English, UTF-8). Edit freely.
+//  "# CIV <id> Name": id = civilization id in the game, do not change. "## ..." = section. Lines starting with "!" = green.
+//  Section "## Age N:" is shown by current age; "## Water map:" only on water maps.
+// =====================================================================
+
+# CIV 1 Egyptian
+Traits: Chariots & chariot archers +33% HP · priests +3 range · faster gold mining.
+## Age 3:
+!Chariot Archer + Chariot + Priest
+Upgrades: Artisanship, Wheel (Market) · Nobility (Gov) · Metalworking (Storage Pit) · Mysticism (Temple)
+## Age 4:
+!Scythe Chariot + Elephant Archer + Priest
+Upgrades: Metallurgy, Cavalry Chain Mail, Archer Chain Mail (Storage Pit) · Craftsmanship (Market) · Alchemy (Gov)
+## Water map:
+!Triremes + Catapult Triremes → Juggernaughts in Iron
+
+# CIV 2 Greek
+Traits: Hoplites +30% speed · warships +30% speed.
+## Age 3:
+!Hoplite + Cavalry + Stone Thrower
+Upgrades: Metalworking, Bronze Shield, Cavalry Scale Armor (Storage Pit) · Nobility (Gov)
+## Age 4:
+!Centurion + Helepolis + Cavalry
+Upgrades: Aristocracy (hoplite speed), Engineering (siege range) (Gov) · Iron Shield, Cavalry Chain Mail (Storage Pit)
+## Water map:
+!Ships +30% speed: Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 3 Babylonian
+Traits: Walls & towers ×2 HP · faster stone mining · priests recharge faster.
+## Age 3:
+!Improved Bowman + Chariot Archer + Priest
+Upgrades: Artisanship, Wheel (Market) · Archer Scale Armor (Storage Pit) · Nobility (Gov) · Mysticism (Temple)
+## Age 4:
+!Legion + Scythe Chariot + Heavy Catapult
+Upgrades: Fanaticism (Temple) · Engineering (siege range) (Gov)
+## Water map:
+Weak navy (no Trireme): hold the shore with towers, win on land.
+
+# CIV 4 Assyrian
+Traits: Archers fire faster · villagers move faster.
+## Age 3:
+!Chariot Archer + Cavalry
+Upgrades: Artisanship, Wheel (Market) · Metalworking, Cavalry Scale Armor (Storage Pit)
+## Age 4:
+!Horse Archer + Cataphract + Legion
+Upgrades: Craftsmanship (Market) · Metallurgy (Storage Pit) · Fanaticism (Temple)
+## Water map:
+!Triremes (no Catapult Trireme); archers support from the shore
+
+# CIV 5 Minoan
+Traits: Ships 30% cheaper · composite bowmen +2 range · farms produce more.
+## Age 3:
+!Improved Bowman + Hoplite
+Upgrades: Artisanship (Market) · Archer Scale Armor, Metalworking, Bronze Shield (Storage Pit)
+## Age 4:
+!Centurion + Improved Bowman + Heavy Catapult
+Upgrades: Metallurgy, Iron Shield (Storage Pit) · Aristocracy (hoplite speed), Alchemy (Gov) · Craftsmanship (Market)
+## Water map:
+!Ships 30% cheaper: Triremes + Catapult Triremes → Juggernaughts; very strong on water
+
+# CIV 6 Hittite
+Traits: Archers +1 attack · stone throwers ×2 HP · warships +4 range.
+## Age 3:
+!Chariot Archer + Stone Thrower + Cavalry
+Upgrades: Artisanship, Wheel (Market) · Nobility (Gov) · Metalworking, Cavalry Scale Armor (Storage Pit)
+## Age 4:
+!Heavy Horse Archer + Elephant Archer + Heavy Catapult
+Upgrades: Craftsmanship (Market) · Alchemy, Engineering (siege range) (Gov) · Archer Chain Mail (Storage Pit)
+## Water map:
+Weak navy (no Trireme): war boats +4 range hold the sea early, then fight on land.
+
+# CIV 7 Phoenician
+Traits: Elephants 25% cheaper · catapult triremes fire faster · faster woodcutting.
+## Age 3:
+!Improved Bowman + Chariot Archer
+Upgrades: Artisanship, Wheel (Market) · Archer Scale Armor (Storage Pit) · Nobility (Gov)
+## Age 4:
+!Armored Elephant + Elephant Archer + Legion
+Upgrades: Craftsmanship (Market) · Alchemy (Gov) · Iron Shield (Storage Pit) · Fanaticism (Temple)
+## Water map:
+!Fast-firing Catapult Triremes: Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 8 Sumerian
+Traits: Stone throwers fire faster · villagers +15 HP · farms produce more.
+## Age 3:
+!Stone Thrower + Chariot + Chariot Archer
+Upgrades: Wheel, Artisanship (Market) · Nobility (Gov) · Metalworking (Storage Pit)
+## Age 4:
+!Heavy Catapult + Scythe Chariot + Heavy Horse Archer
+Upgrades: Engineering (siege range), Alchemy (Gov) · Cavalry Chain Mail, Archer Chain Mail (Storage Pit)
+## Water map:
+!Triremes hold the sea (no Catapult Trireme)
+
+# CIV 9 Persian
+Traits: Elephants move faster · faster hunting · triremes fire faster.
+## Age 3:
+!Improved Bowman + Cavalry + Camel
+Upgrades: Archer Scale Armor, Metalworking, Cavalry Scale Armor (Storage Pit) · Nobility (Gov)
+## Age 4:
+!Armored Elephant + Elephant Archer + Heavy Horse Archer
+Upgrades: Metallurgy, Cavalry Chain Mail, Archer Chain Mail (Storage Pit) · Alchemy (Gov)
+## Water map:
+!Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 10 Shang
+Traits: Cheap villagers (35 food) · walls ×2 HP.
+## Age 3:
+!Chariot Archer + Improved Bowman + Cavalry
+Upgrades: Artisanship, Wheel (Market) · Nobility (Gov) · Archer Scale Armor, Metalworking (Storage Pit)
+## Age 4:
+!Heavy Horse Archer + Cataphract + Scythe Chariot
+Upgrades: Craftsmanship (Market) · Archer Chain Mail, Metallurgy, Cavalry Chain Mail (Storage Pit)
+## Water map:
+Weak navy (no Trireme): hold the shore with towers, win on land.
+
+# CIV 11 Yamato
+Traits: Cavalry & horse archers 25% cheaper · ships +30% HP · villagers move faster.
+## Age 3:
+!Cavalry + Improved Bowman
+Upgrades: Nobility (Gov) · Metalworking, Cavalry Scale Armor, Archer Scale Armor (Storage Pit) · Artisanship (Market)
+## Age 4:
+!Heavy Horse Archer + Cataphract + Centurion
+Upgrades: Craftsmanship (Market) · Alchemy (Gov) · Archer Chain Mail, Metallurgy, Cavalry Chain Mail (Storage Pit)
+## Water map:
+!Ships +30% HP: Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 12 Choson
+Traits: Legions +80 HP · priests 32% cheaper · towers +2 range.
+## Age 3:
+!Swordsman + Priest + Improved Bowman
+Upgrades: Metalworking, Bronze Shield (Storage Pit) · Logistics (Gov) · Mysticism, Astrology (Temple)
+## Age 4:
+!Legion + Cataphract + Helepolis
+Upgrades: Metallurgy (Storage Pit) · Fanaticism (Temple)
+## Water map:
+!Triremes hold the sea (no Catapult Trireme)
+
+# CIV 13 Roman
+Traits: Swordsmen attack faster · towers 50% cheaper · houses 15% cheaper.
+## Age 3:
+!Swordsman + Chariot + Priest
+Upgrades: Metalworking, Bronze Shield (Storage Pit) · Logistics, Nobility (Gov) · Wheel (Market)
+## Age 4:
+!Legion + Centurion + Heavy Catapult
+Upgrades: Metallurgy, Iron Shield (Storage Pit) · Fanaticism (Temple) · Aristocracy (hoplite speed), Engineering (siege range) (Gov)
+## Water map:
+!Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 14 Carthaginian
+Traits: Elephants & hoplites +25% HP · faster transports · strong fire galleys.
+## Age 3:
+!Hoplite + Cavalry + Camel
+Upgrades: Metalworking, Bronze Shield, Cavalry Scale Armor (Storage Pit) · Nobility (Gov)
+## Age 4:
+!Centurion + Armored Elephant + Elephant Archer
+Upgrades: Aristocracy (hoplite speed), Alchemy (Gov) · Iron Shield (Storage Pit) · Craftsmanship (Market)
+## Water map:
+!Triremes; fast transports to land troops on enemy islands
+
+# CIV 15 Palmyran
+Traits: Villagers work faster & +1 armor (but cost more) · faster camels · free tribute.
+## Age 3:
+!Camel + Chariot Archer + Improved Bowman
+Upgrades: Nobility (Gov) · Metalworking, Cavalry Scale Armor (Storage Pit) · Artisanship, Wheel (Market)
+## Age 4:
+!Heavy Horse Archer + Armored Elephant + Scythe Chariot
+Upgrades: Alchemy (Gov) · Archer Chain Mail, Cavalry Chain Mail (Storage Pit)
+## Water map:
+!Triremes hold the sea (no Catapult Trireme)
+
+# CIV 16 Macedonian
+Traits: Hoplites +2 pierce armor · siege 50% cheaper · no priests.
+## Age 3:
+!Hoplite + Stone Thrower + Cavalry
+Upgrades: Metalworking, Bronze Shield, Cavalry Scale Armor (Storage Pit)
+## Age 4:
+!Centurion + Ballista + Cataphract
+Upgrades: Metallurgy, Iron Shield, Cavalry Chain Mail (Storage Pit) · Aristocracy (hoplite speed) (Gov)
+## Water map:
+!Triremes + Catapult Triremes (no Juggernaught)
