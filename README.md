@@ -11,6 +11,7 @@ Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý 
 - Nội dung tips bằng **tiếng Việt hoặc tiếng Anh**; bộ cài cũng có giao diện tiếng Anh
 - Nội dung lấy chủ yếu từ [ego-play.com](https://ego-play.com) và cây công nghệ của bản HD
 - Tự bật F4 và F11 của game khi vào trận
+- Chọn **chế độ cửa sổ** cho game: cửa sổ vừa màn hình hoặc toàn màn hình không viền, phóng to hình game mà **không đổi độ phân giải của máy**
 - Tùy chỉnh font, cỡ chữ, màu, vị trí, phím tắt, tự ẩn sau N phút, có khung xem trước. Mỗi tính năng đều bật/tắt được. Lưu khi game đang mở thì mod áp dụng ngay.
 
 Tips chỉ hiện trong trận.
