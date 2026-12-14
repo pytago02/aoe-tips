@@ -2,180 +2,197 @@
 //  AoE-HD Tips — BEGINNER level: short, says which building trains each unit (English, UTF-8). Edit freely.
 //  "# CIV <id> Name": id = civilization id in the game, do not change. "## ..." = section. Lines starting with "!" = green.
 //  Section "## Age N:" is shown by current age; "## Water map:" only on water maps.
+//  Sources: ego-play.com (Assyrian, Egyptian, Greek, Shang, Minoan, Roman, Palmyran, Carthaginian, Macedonian) + the HD tech tree.
 // =====================================================================
 
 # CIV 1 Egyptian
-Strong: tougher chariots (chariot archers, chariots) · long-range priests.
+Strong: tough chariots & chariot archers · long-range priests.
+Weak: no cavalry, horse archers, ballistas.
 ## Age 3:
 !Chariot Archer (Range) + Chariot (Stable)
-Upgrades first: Artisanship (Market) · Nobility (Gov)
+Upgrades first: Wheel (Market) · Nobility (Gov)
 ## Age 4:
-!Scythe Chariot (Stable) + Priest (Temple)
-Tip: add a few priests to convert enemy elephants.
+!Scythe Chariot (Stable) + Elephant Archer (Range)
+Tip: keep a few priests (Temple) behind to convert enemy units.
 ## Water map:
 !Triremes + Catapult Triremes → Juggernaughts in Iron
 
 # CIV 2 Greek
-Strong: fast hoplites · fast ships.
+Strong: fast, tough hoplites · fully upgraded siege.
+Weak: almost no archers, no camels.
 ## Age 3:
 !Hoplite (Academy) + Cavalry (Stable)
 Upgrades first: Metalworking, Bronze Shield (Storage Pit)
 ## Age 4:
 !Centurion (Academy) + Helepolis (Siege Workshop)
-Tip: hoplites fear archers; use cavalry to chase enemy archers.
+Tip: Greek hoplites are fast; run straight at enemy archers.
 ## Water map:
 !Ships +30% speed: Triremes + Catapult Triremes → Juggernaughts
 
 # CIV 3 Babylonian
-Strong: very tough walls & towers · priests recharge fast.
+Strong: very tough walls & towers · fast-recharging priests.
+Weak: no elephants, ballistas; armor and attack not maxed.
 ## Age 3:
-!Chariot Archer (Range) + Priest (Temple)
-Upgrades first: Artisanship (Market) · Nobility (Gov)
+!Improved Bowman (Range) + Priest (Temple)
+Upgrades first: Artisanship (Market) · Archer Scale Armor (Storage Pit)
 ## Age 4:
-!Legion (Barracks) + Heavy Catapult (Siege Workshop)
-Tip: build towers to guard gold; they are very sturdy.
+!Legion (Barracks) + Scythe Chariot (Stable)
+Tip: towers on your gold mines; Babylonian towers are very hard to kill.
 ## Water map:
 Weak navy (no Trireme): hold the shore with towers, win on land.
 
 # CIV 4 Assyrian
-Strong: archers fire faster · fast villagers.
+Strong: fastest-firing chariot archers · fast villagers.
+Weak: weak Age 4, no elephants or improved bow.
 ## Age 3:
-!Chariot Archer (Range) + Cavalry (Stable)
-Upgrades first: Artisanship (Market) · Metalworking (Storage Pit)
+!Chariot Archers (Range)
+Upgrades first: Wheel, Artisanship (Market)
 ## Age 4:
-!Horse Archer (Range) + Cataphract (Stable)
-Tip: Assyrian archers are very strong; archers are a safe choice.
+!Horse Archer (Range) + Catapult (Siege Workshop)
+Tip: Assyrians peak in Age 3; mass chariot archers and attack early.
 ## Water map:
 !Triremes (no Catapult Trireme); archers support from the shore
 
 # CIV 5 Minoan
-Strong: longer-range composite bowmen · cheap ships.
+Strong: longest-range bowmen · cheap ships, great on water.
+Weak: no chariot archers, horse archers, elephants.
 ## Age 3:
-!Improved Bowman (Range) + Hoplite (Academy)
-Upgrades first: Artisanship (Market) · Archer Scale Armor (Storage Pit)
+!Improved Bowman (Range) + Camel (Stable)
+Upgrades first: Archer Scale Armor (Storage Pit) · Artisanship (Market)
 ## Age 4:
-!Improved Bowman (Range) + Centurion (Academy)
-Tip: hoplites in front, bowmen shooting from behind.
+!Centurion (Academy) + Improved Bowman (Range)
+Tip: bowmen outrange everyone; hit and step back. On water maps build lots of ships.
 ## Water map:
 !Ships 30% cheaper: Triremes + Catapult Triremes → Juggernaughts; very strong on water
 
 # CIV 6 Hittite
-Strong: archers +1 attack · very tough stone throwers.
+Strong: hard-hitting archers · very tough siege.
+Weak: no improved bow, ballistas; weak priests.
 ## Age 3:
 !Chariot Archer (Range) + Stone Thrower (Siege Workshop)
-Upgrades first: Artisanship (Market) · Nobility (Gov)
+Upgrades first: Wheel (Market) · Nobility (Gov)
 ## Age 4:
 !Heavy Horse Archer (Range) + Heavy Catapult (Siege Workshop)
-Tip: stone throwers destroy enemy buildings and towers fast.
+Tip: Hittite siege is very tough; use it to break buildings and towers.
 ## Water map:
 Weak navy (no Trireme): war boats +4 range hold the sea early, then fight on land.
 
 # CIV 7 Phoenician
-Strong: cheap elephants · fast woodcutting.
+Strong: cheap elephants · lots of wood · strong at sea.
+Weak: no horse archers, ballistas; attack and armor not maxed.
 ## Age 3:
 !Improved Bowman (Range) + Chariot Archer (Range)
 Upgrades first: Artisanship (Market) · Archer Scale Armor (Storage Pit)
 ## Age 4:
 !Armored Elephant (Stable) + Elephant Archer (Range)
-Tip: elephants are cheap, so go elephants in Iron Age.
+Tip: elephants are cheap; mass them in Age 4.
 ## Water map:
 !Fast-firing Catapult Triremes: Triremes + Catapult Triremes → Juggernaughts
 
 # CIV 8 Sumerian
-Strong: tougher villagers · fast-firing stone throwers.
+Strong: tough villagers · fast-firing siege.
+Weak: no improved bow, cavalry, ballistas.
 ## Age 3:
 !Stone Thrower (Siege Workshop) + Chariot (Stable)
 Upgrades first: Wheel (Market) · Nobility (Gov)
 ## Age 4:
 !Heavy Catapult (Siege Workshop) + Scythe Chariot (Stable)
-Tip: your villagers are tough; they can fight back against early raids.
+Tip: Sumerian villagers are tough and can fight back against early rushes.
 ## Water map:
 !Triremes hold the sea (no Catapult Trireme)
 
 # CIV 9 Persian
-Strong: fast elephants · fast hunting.
+Strong: fast elephants, very strong Age 4.
+Weak: no hoplites, chariot archers, Wheel.
 ## Age 3:
 !Improved Bowman (Range) + Cavalry (Stable)
-Upgrades first: Archer Scale Armor, Metalworking (Storage Pit)
+Upgrades first: Archer Scale Armor (Storage Pit) · Nobility (Gov)
 ## Age 4:
 !Armored Elephant (Stable) + Elephant Archer (Range)
-Tip: hunt elephants and gazelles for lots of early food.
+Tip: Persian elephants are fast; mass them in Age 4.
 ## Water map:
 !Triremes + Catapult Triremes → Juggernaughts
 
 # CIV 10 Shang
-Strong: cheap villagers (35 food) · tough walls.
+Strong: cheap villagers, strong economy, many unit types.
+Weak: no truly strong unit, no elephants.
 ## Age 3:
-!Chariot Archer (Range) + Cavalry (Stable)
-Upgrades first: Artisanship (Market) · Nobility (Gov)
+!Chariot Archer (Range) + Chariot (Stable)
+Upgrades first: Wheel (Market) · Nobility (Gov)
 ## Age 4:
-!Heavy Horse Archer (Range) + Cataphract (Stable)
-Tip: villagers are cheap; keep making them nonstop.
+!Scythe Chariot (Stable) + Heavy Horse Archer (Range)
+Tip: villagers are cheap; keep making them to age up fast.
 ## Water map:
 Weak navy (no Trireme): hold the shore with towers, win on land.
 
 # CIV 11 Yamato
-Strong: cheap cavalry & horse archers · fast villagers.
+Strong: cheap, fast cavalry and horse archers.
+Weak: no chariot archers, elephants, catapults.
 ## Age 3:
 !Cavalry (Stable) + Improved Bowman (Range)
-Upgrades first: Nobility (Gov) · Metalworking (Storage Pit)
+Upgrades first: Nobility (Gov) · Cavalry Scale Armor (Storage Pit)
 ## Age 4:
 !Heavy Horse Archer (Range) + Cataphract (Stable)
-Tip: cheap cavalry; hit and run, raid enemy villagers.
+Tip: cheap cavalry; hit and run, kill enemy villagers.
 ## Water map:
 !Ships +30% HP: Triremes + Catapult Triremes → Juggernaughts
 
 # CIV 12 Choson
-Strong: very tough Legions · cheap priests.
+Strong: very tough legions · cheap priests.
+Weak: no chariot archers, elephants, catapults.
 ## Age 3:
 !Swordsman (Barracks) + Priest (Temple)
 Upgrades first: Metalworking (Storage Pit) · Logistics (Gov)
 ## Age 4:
 !Legion (Barracks) + Helepolis (Siege Workshop)
-Tip: the Choson Legion is this civ's strongest unit.
+Tip: the Choson legion is this civ's strongest unit.
 ## Water map:
 !Triremes hold the sea (no Catapult Trireme)
 
 # CIV 13 Roman
-Strong: fast-attacking swordsmen · cheap towers & houses.
+Strong: cheap buildings and towers · fast-swinging swordsmen.
+Weak: few archers, no camels or elephants.
 ## Age 3:
-!Swordsman (Barracks) + Chariot (Stable)
-Upgrades first: Metalworking (Storage Pit) · Logistics (Gov)
+!Chariot (Stable) + Cavalry (Stable)
+Upgrades first: Wheel (Market) · Nobility (Gov)
 ## Age 4:
-!Legion (Barracks) + Heavy Catapult (Siege Workshop)
-Tip: build cheap towers to hold ground.
+!Scythe Chariot (Stable) + Legion (Barracks)
+Tip: Roman towers are cheap; tower your gold mines.
 ## Water map:
 !Triremes + Catapult Triremes → Juggernaughts
 
 # CIV 14 Carthaginian
-Strong: tougher elephants & hoplites · strong ships.
+Strong: very tough hoplites and elephants · strong at sea.
+Weak: no chariot archers, catapults; attack and armor not maxed.
 ## Age 3:
-!Hoplite (Academy) + Cavalry (Stable)
-Upgrades first: Metalworking, Bronze Shield (Storage Pit)
+!Hoplite (Academy) + Camel (Stable)
+Upgrades first: Bronze Shield (Storage Pit) · Nobility (Gov)
 ## Age 4:
 !Centurion (Academy) + Armored Elephant (Stable)
-Tip: hoplites and elephants are very tough; push straight in.
+Tip: Carthaginian hoplites and elephants are tougher than normal; fight head-on.
 ## Water map:
 !Triremes; fast transports to land troops on enemy islands
 
 # CIV 15 Palmyran
-Strong: fast & tough villagers (but expensive) · fast camels.
+Strong: fast-working villagers · fast camels.
+Weak: expensive villagers (75 food); no Metallurgy.
 ## Age 3:
 !Camel (Stable) + Chariot Archer (Range)
-Upgrades first: Nobility (Gov) · Artisanship (Market)
+Upgrades first: Wheel (Market) · Nobility (Gov)
 ## Age 4:
-!Heavy Horse Archer (Range) + Armored Elephant (Stable)
-Tip: camels are great against enemy cavalry and chariots.
+!Scythe Chariot (Stable) + Heavy Horse Archer (Range)
+Tip: villagers are expensive but fast; keep them safe.
 ## Water map:
 !Triremes hold the sea (no Catapult Trireme)
 
 # CIV 16 Macedonian
-Strong: hoplites resist arrows · cheap siege. No priests.
+Strong: hoplites shrug off arrows · long sight · cheap siege.
+Weak: no priests, Wheel, chariot archers.
 ## Age 3:
-!Hoplite (Academy) + Stone Thrower (Siege Workshop)
-Upgrades first: Metalworking, Bronze Shield (Storage Pit)
+!Hoplite (Academy) + Cavalry (Stable)
+Upgrades first: Bronze Shield, Metalworking (Storage Pit)
 ## Age 4:
-!Centurion (Academy) + Ballista (Siege Workshop)
-Tip: enemy priests struggle to convert Macedonian units.
+!Centurion (Academy) + Cataphract (Stable)
+Tip: Macedonian hoplites take arrows well; send them at enemy archers.
 ## Water map:
 !Triremes + Catapult Triremes (no Juggernaught)

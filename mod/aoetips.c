@@ -469,13 +469,14 @@ static const struct { const wchar_t *name; int id; } UPG[] = {
     {L"Áo cung 2", 44}, {L"Áo cung 3", 49}, {L"Áo ngựa 2", 45}, {L"Áo ngựa 3", 50},
     {L"Chiêng đồng", 47}, {L"Chiêng sắt", 117},
     {L"Huyền bí", 21}, {L"Thiên văn", 22}, {L"Độc thần", 19}, {L"Hậu thế", 18}, {L"Cuồng tín", 20},
+    {L"Tên lửa", 37}, {L"Vòng ngọc", 113}, {L"Bánh răng", 35}, {L"Logistic", 121}, {L"Bắn chặn", 106},
     // English
     {L"Woodworking", 107}, {L"Artisanship", 32}, {L"Craftsmanship", 110}, {L"Wheel", 28},
     {L"Nobility", 34}, {L"Alchemy", 37}, {L"Logistics", 121}, {L"Aristocracy", 113}, {L"Engineering", 35},
     {L"Toolworking", 46}, {L"Metalworking", 51}, {L"Metallurgy", 52},
     {L"Archer Scale Armor", 44}, {L"Archer Chain Mail", 49}, {L"Cavalry Scale Armor", 45}, {L"Cavalry Chain Mail", 50},
     {L"Bronze Shield", 47}, {L"Iron Shield", 117},
-    {L"Mysticism", 21}, {L"Astrology", 22}, {L"Monotheism", 19}, {L"Afterlife", 18}, {L"Fanaticism", 20},
+    {L"Mysticism", 21}, {L"Astrology", 22}, {L"Monotheism", 19}, {L"Afterlife", 18}, {L"Fanaticism", 20}, {L"Ballistics", 106},
 };
 static int upg_id(const wchar_t *item)
 {

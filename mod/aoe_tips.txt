@@ -3,180 +3,197 @@
 //  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
 //  Tên nhà = B + phím xây: BN nhà chính, BM chợ, BC chính phủ, BP đền, BS kho, BB lính, BA cung, BL ngựa, BY học viện, BK công thành.
 //  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · F9 đổi góc
+//  Nguồn: ego-play.com (Assyrian, Egyptian, Greek, Shang, Minoan, Roman, Palmyran, Carthaginian, Macedonian) + cây công nghệ của bản HD.
 // =====================================================================
 
 # CIV 1 Egyptian
-Đặc điểm: sọc đơn & cung R +33% máu · phù thủy +3 tầm · đào vàng nhanh.
+Đặc điểm: Cung R & sọc đơn +33% máu · phù thủy +3 tầm · đào vàng nhanh.
+Điểm yếu: Không có ngựa chém, Horse, bẹt, pháo to · Y, Z không lên cấp cao · map sa mạc dễ thiếu gỗ.
 ## Đời 3:
 !Cung R + Sọc đơn + Phù thủy
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2 (BS) · Huyền bí (máu phù) (BP)
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo cung 2 (BS) · Huyền bí (BP)
 ## Đời 4:
 !Đạp đôi + Voi tên + Phù thủy
-Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Lên lửa (BC)
+Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Tên lửa (BC) · Cuồng tín (BP)
 ## Bản đồ nước:
 !Trireme + Tàu đá (Catapult Trireme) → Juggernaught ở đời 4
 
 # CIV 2 Greek
-Đặc điểm: Y chạy nhanh +30% · tàu chiến nhanh +30%.
+Đặc điểm: Y (xọc xiên) chạy nhanh +30% · tàu chiến nhanh +30%.
+Điểm yếu: BA chỉ có cung T (không cung A, cung R, Horse) · không lạc đà, voi, sọc đơn · thiếu Công 3.
 ## Đời 3:
-!Y + Ngựa chém + Cẩu đá
-Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC)
+!Y + Ngựa chém + Pháo
+Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
 ## Đời 4:
-!Y thần (Centurion) + Bẹt thần (Helepolis) + Ngựa chém
-Nâng cấp: Quý tộc (tốc Y), Kỹ thuật (tầm pháo) (BC) · Chiêng sắt, Áo ngựa 3 (BS)
+!Y thần + Bẹt thần + Pháo thần
+Nâng cấp: Vòng ngọc (tốc Y), Bánh răng (tầm pháo) (BC) · Chiêng sắt, Áo ngựa 3 (BS)
 ## Bản đồ nước:
 !Tàu chạy nhanh +30%: Trireme + Tàu đá → Juggernaught
 
 # CIV 3 Babylonian
-Đặc điểm: tường & tháp ×2 máu · đào đá nhanh · phù thủy hồi nhanh.
+Đặc điểm: Tường & chòi ×2 máu · đào đá nhanh · phù thủy hồi phép nhanh.
+Điểm yếu: Không có voi, bẹt, chém vàng · Y không lên cấp · thiếu Công 3, giáp 3 · không có Trireme.
 ## Đời 3:
 !Cung A + Cung R + Phù thủy
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC) · Huyền bí (máu phù) (BP)
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2, Công 2 (BS) · Đầu máu (BC) · Huyền bí (BP)
 ## Đời 4:
-!BB thần (Legion) + Đạp đôi + Cẩu đá thần
-Nâng cấp: Cuồng tín (BP) · Kỹ thuật (tầm pháo) (BC)
+!Z thần + Đạp đôi + Pháo thần
+Nâng cấp: Cuồng tín (BP) · Bánh răng (tầm pháo), Tên lửa (BC) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
 
 # CIV 4 Assyrian
-Đặc điểm: cung bắn nhanh hơn · dân chạy nhanh.
+Đặc điểm: Cung R, Horse bắn nhanh hơn khoảng 1/3 · dân chạy nhanh ~18% → dễ ép đời.
+Điểm yếu: Không có cung A, quẩy đá, voi, đạp đôi, Y mạnh · không Đầu máu, Tên lửa, giáp 3 → đời 4 yếu dần.
 ## Đời 3:
-!Cung R + Ngựa chém
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Công 2, Áo ngựa 2 (BS)
+!Cung R (4-5 BA) + Lạc đà
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Công 2, Áo cung 2 (BS)
 ## Đời 4:
-!Horse + Ngựa thần (Cataphract) + BB thần (Legion)
-Nâng cấp: Chặt gỗ 3 (BM) · Công 3 (BS) · Cuồng tín (BP)
+!Horse + Pháo to + Z thần
+Nâng cấp: Bắn chặn (BC) · Công 3 (BS) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 !Trireme (không có Tàu đá); cung trên bờ hỗ trợ
 
 # CIV 5 Minoan
-Đặc điểm: tàu rẻ 30% · cung A +2 tầm · ruộng nhiều thịt hơn.
+Đặc điểm: Thuyền rẻ 30% · cung A +2 tầm · ruộng +60 thịt.
+Điểm yếu: Không có cung R, Horse, voi, sọc đơn · ngựa chém không lên cấp · phù thủy không có nâng cấp.
 ## Đời 3:
-!Cung A + Y
-Nâng cấp: Chặt gỗ 2 (BM) · Áo cung 2, Công 2, Chiêng đồng (BS)
+!Cung A + Lạc đà + Y
+Nâng cấp: Áo cung 2, Công 2 (BS) · Chặt gỗ 2 (BM) · Đầu máu (BC)
 ## Đời 4:
-!Y thần (Centurion) + Cung A + Cẩu đá thần
-Nâng cấp: Công 3, Chiêng sắt (BS) · Quý tộc (tốc Y), Lên lửa (BC) · Chặt gỗ 3 (BM)
+!Y thần + Cung A + Pháo thần
+Nâng cấp: Áo cung 3, Chiêng sắt (BS) · Tên lửa, Vòng ngọc (tốc Y) (BC) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 !Tàu rẻ 30%: Trireme + Tàu đá → Juggernaught, đánh nước rất mạnh
 
 # CIV 6 Hittite
-Đặc điểm: cung +1 công · cẩu đá ×2 máu · tàu +4 tầm.
+Đặc điểm: Cung +1 công · pháo ×2 máu · tàu chiến +4 tầm.
+Điểm yếu: Không có cung A, quẩy đá, bẹt, chém vàng, Z mạnh · phù thủy gần như không nâng cấp · không có Trireme.
 ## Đời 3:
-!Cung R + Cẩu đá + Ngựa chém
+!Cung R + Pháo + Ngựa chém
 Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo ngựa 2 (BS)
 ## Đời 4:
-!Horse thần + Voi tên + Cẩu đá thần
-Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa, Kỹ thuật (tầm pháo) (BC) · Áo cung 3 (BS)
+!Horse thần + Voi tên + Pháo thần
+Nâng cấp: Chặt gỗ 3 (BM) · Tên lửa, Bánh răng (tầm pháo) (BC) · Áo cung 3 (BS)
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): tàu chiến +4 tầm giữ biển sớm rồi đánh đất.
 
 # CIV 7 Phoenician
-Đặc điểm: voi rẻ 25% · thuyền pháo bắn nhanh · đốn gỗ nhanh.
+Đặc điểm: Voi rẻ 25% · chặt gỗ nhanh · tàu đá bắn nhanh.
+Điểm yếu: Không có Horse, bẹt, pháo to, chém vàng · thiếu Công 3 và giáp 3.
 ## Đời 3:
-!Cung A + Cung R
+!Cung A + Cung R + Phù thủy
 Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC)
 ## Đời 4:
-!Voi húc thần + Voi tên + BB thần (Legion)
-Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa (BC) · Chiêng sắt (BS) · Cuồng tín (BP)
+!Voi điên + Voi tên + Y thần
+Nâng cấp: Chặt gỗ 3 (BM) · Tên lửa (BC) · Chiêng sắt (BS) · Cuồng tín (BP)
 ## Bản đồ nước:
 !Tàu đá bắn nhanh: Trireme + Tàu đá → Juggernaught
 
 # CIV 8 Sumerian
-Đặc điểm: cẩu đá bắn nhanh · dân +15 máu · ruộng nhiều thịt.
+Đặc điểm: Dân +15 máu · pháo bắn nhanh · ruộng nhiều thịt.
+Điểm yếu: Không có cung A, ngựa chém, bẹt · thiếu Công 3, Chặt gỗ 3 · phù thủy yếu.
 ## Đời 3:
-!Cẩu đá + Sọc đơn + Cung R
+!Pháo + Sọc đơn + Cung R
 Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2 (BS)
 ## Đời 4:
-!Cẩu đá thần + Đạp đôi + Horse thần
-Nâng cấp: Kỹ thuật (tầm pháo), Lên lửa (BC) · Áo ngựa 3, Áo cung 3 (BS)
+!Pháo thần + Đạp đôi + Horse thần
+Nâng cấp: Bánh răng (tầm pháo), Tên lửa (BC) · Áo ngựa 3, Áo cung 3 (BS)
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 9 Persian
-Đặc điểm: voi chạy nhanh · săn nhanh · thuyền bắn nhanh.
+Đặc điểm: Voi chạy nhanh · săn nhanh · Trireme bắn nhanh.
+Điểm yếu: Không có BY (Y), cung R, sọc đơn, bẹt · không Bánh xe, Chặt gỗ 2-3 · làm ruộng yếu.
 ## Đời 3:
 !Cung A + Ngựa chém + Lạc đà
 Nâng cấp: Áo cung 2, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
 ## Đời 4:
-!Voi húc thần + Voi tên + Horse thần
-Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Lên lửa (BC)
+!Voi điên + Voi tên + Chém thần
+Nâng cấp: Tên lửa (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 10 Shang
-Đặc điểm: dân rẻ (35 thịt) · tường ×2 máu.
+Đặc điểm: Dân rẻ (35 thịt) → ép đời dễ · tường ×2 máu.
+Điểm yếu: Không có quân mạnh riêng · không voi, Y thần, Z thần, pháo thần · không Tên lửa, Bắn chặn · không có Trireme.
 ## Đời 3:
-!Cung R + Cung A + Ngựa chém
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2, Công 2 (BS)
+!Cung R + Sọc đơn + Lạc đà
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo cung 2 (BS)
 ## Đời 4:
-!Horse thần + Ngựa thần (Cataphract) + Đạp đôi
-Nâng cấp: Chặt gỗ 3 (BM) · Áo cung 3, Công 3, Áo ngựa 3 (BS)
+!Đạp đôi + Horse thần + Bẹt thần
+Nâng cấp: Chặt gỗ 3 (BM) · Công 3, Áo ngựa 3, Áo cung 3 (BS) · Cuồng tín (BP)
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
 
 # CIV 11 Yamato
-Đặc điểm: ngựa & horse rẻ 25% · tàu +30% máu · dân chạy nhanh.
+Đặc điểm: Ngựa & Horse rẻ 25% · tàu +30% máu · dân chạy nhanh.
+Điểm yếu: Không có cung R, sọc đơn, voi, lạc đà, bẹt, pháo to · Z không lên cấp · phù thủy yếu.
 ## Đời 3:
 !Ngựa chém + Cung A
-Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2, Áo cung 2 (BS) · Chặt gỗ 2 (BM)
+Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2, Áo cung 2 (BS) · Chặt gỗ 2, Bánh xe (BM)
 ## Đời 4:
-!Horse thần + Ngựa thần (Cataphract) + Y thần (Centurion)
-Nâng cấp: Chặt gỗ 3 (BM) · Lên lửa (BC) · Áo cung 3, Công 3, Áo ngựa 3 (BS)
+!Horse thần + Chém thần + Y thần
+Nâng cấp: Chặt gỗ 3 (BM) · Công 3, Áo ngựa 3, Áo cung 3 (BS) · Tên lửa (BC)
 ## Bản đồ nước:
 !Tàu +30% máu: Trireme + Tàu đá → Juggernaught
 
 # CIV 12 Choson
-Đặc điểm: BB thần +80 máu · phù thủy rẻ 32% · tháp +2 tầm.
+Đặc điểm: Z thần (Legion) +80 máu · phù thủy rẻ 32% · chòi +2 tầm.
+Điểm yếu: Không có cung R, sọc đơn, voi, lạc đà, pháo to · không Đầu máu, Tên lửa, giáp 3.
 ## Đời 3:
-!BB + Phù thủy + Cung A
-Nâng cấp: Công 2, Chiêng đồng (BS) · Hậu cần (BC) · Huyền bí (máu phù), Thiên văn (BP)
+!Z + Phù thủy + Cung A
+Nâng cấp: Công 2, Chiêng đồng (BS) · Logistic (BC) · Huyền bí, Thiên văn (BP)
 ## Đời 4:
-!BB thần (Legion) + Ngựa thần (Cataphract) + Bẹt thần (Helepolis)
-Nâng cấp: Công 3 (BS) · Cuồng tín (BP)
+!Z thần + Chém thần + Bẹt thần
+Nâng cấp: Công 3 (BS) · Cuồng tín (BP) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 13 Roman
-Đặc điểm: BB chém nhanh · tháp rẻ 50% · nhà rẻ 15%.
+Đặc điểm: Nhà rẻ 15%, chòi rẻ 50% · Z (kiếm) chém nhanh.
+Điểm yếu: Ít cung (không cung R, Horse, cung A 2 áo) · không lạc đà, voi · không Tên lửa · chòi chỉ cấp 2.
 ## Đời 3:
-!BB + Sọc đơn + Phù thủy
-Nâng cấp: Công 2, Chiêng đồng (BS) · Hậu cần, Đầu máu (BC) · Bánh xe (BM)
+!Sọc đơn + Ngựa chém + Y
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2, Áo ngựa 2 (BS)
 ## Đời 4:
-!BB thần (Legion) + Y thần (Centurion) + Cẩu đá thần
-Nâng cấp: Công 3, Chiêng sắt (BS) · Cuồng tín (BP) · Quý tộc (tốc Y), Kỹ thuật (tầm pháo) (BC)
+!Đạp đôi + Z thần + Pháo thần
+Nâng cấp: Logistic, Bắn chặn, Bánh răng (tầm pháo) (BC) · Công 3, Áo ngựa 3 (BS)
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 14 Carthaginian
-Đặc điểm: voi & Y +25% máu · vận tải nhanh · thuyền lửa mạnh.
+Đặc điểm: Voi & Y +25% máu · tàu chở nhanh · thuyền lửa mạnh.
+Điểm yếu: Không có cung R, sọc đơn, pháo to · thiếu Công 3, giáp 3 · gần như toàn quân vàng.
 ## Đời 3:
-!Y + Ngựa chém + Lạc đà
-Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC)
+!Y + Lạc đà + Cung A
+Nâng cấp: Chiêng đồng, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Chặt gỗ 2, Bánh xe (BM)
 ## Đời 4:
-!Y thần (Centurion) + Voi húc thần + Voi tên
-Nâng cấp: Quý tộc (tốc Y), Lên lửa (BC) · Chiêng sắt (BS) · Chặt gỗ 3 (BM)
+!Y thần + Voi điên + Bẹt thần
+Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt (BS) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 !Trireme; tàu vận tải nhanh, đổ quân sang đảo địch
 
 # CIV 15 Palmyran
-Đặc điểm: dân làm nhanh & +1 giáp (đắt hơn) · lạc đà nhanh · cống nạp miễn phí.
+Đặc điểm: Dân làm nhanh 25%, +1 giáp (nhưng giá 75 thịt) · lạc đà chạy nhanh 25%.
+Điểm yếu: Dân đắt, mất dân là thiệt nặng · thiếu Công 3, Chặt gỗ 3 · không có Y thần, Z thần, chém thần.
 ## Đời 3:
-!Lạc đà + Cung R + Cung A
-Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2 (BS) · Chặt gỗ 2, Bánh xe (BM)
+!Lạc đà + Cung R
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2, Áo ngựa 2 (BS)
 ## Đời 4:
-!Horse thần + Voi húc thần + Đạp đôi
-Nâng cấp: Lên lửa (BC) · Áo cung 3, Áo ngựa 3 (BS)
+!Đạp đôi + Voi điên + Horse thần
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo ngựa 3, Áo cung 3 (BS) · Cuồng tín (BP)
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 16 Macedonian
-Đặc điểm: Y +2 giáp xa · công thành rẻ 50% · không có phù thủy.
+Đặc điểm: Y +2 giáp chống tên · quân nhìn xa +2 · khó bị phù thủy cải đạo · pháo, bẹt rẻ 50%.
+Điểm yếu: Không có BP (phù thủy), Bánh xe, Đầu máu, Chặt gỗ 3 · không cung R, lạc đà, pháo to.
 ## Đời 3:
-!Y + Cẩu đá + Ngựa chém
-Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS)
+!Y + Ngựa chém + Pháo
+Nâng cấp: Chặt gỗ 2 (BM) · Công 2, Chiêng đồng, Áo ngựa 2 (BS)
 ## Đời 4:
-!Y thần (Centurion) + Pháo bẹt + Ngựa thần (Cataphract)
-Nâng cấp: Công 3, Chiêng sắt, Áo ngựa 3 (BS) · Quý tộc (tốc Y) (BC)
+!Y thần + Chém thần + Bẹt
+Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt, Công 3 (BS)
 ## Bản đồ nước:
 !Trireme + Tàu đá (không có Juggernaught)

@@ -2,180 +2,197 @@
 //  AoE-HD Tips — cấp độ NGƯỜI MỚI (UTF-8). Ngắn gọn, ghi rõ quân ra ở nhà nào.
 //  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
 //  Tên nhà: BN nhà chính, BM chợ, BC chính phủ, BP đền, BS kho, BB lính, BA cung, BL ngựa, BY học viện, BK công thành.
+//  Nguồn: ego-play.com (Assyrian, Egyptian, Greek, Shang, Minoan, Roman, Palmyran, Carthaginian, Macedonian) + cây công nghệ của bản HD.
 // =====================================================================
 
 # CIV 1 Egyptian
-Mạnh: xe chiến (cung R, sọc đơn) trâu hơn · phù thủy bắn xa.
+Mạnh: cung R, sọc đơn trâu máu · phù thủy cải đạo xa.
+Yếu: không có ngựa chém, Horse, bẹt.
 ## Đời 3:
 !Cung R (BA) + Sọc đơn (BL)
-Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
 ## Đời 4:
-!Đạp đôi (BL) + Phù thủy (BP)
-Mẹo: thêm vài phù thủy để cải đạo voi của địch.
+!Đạp đôi (BL) + Voi tên (BA)
+Mẹo: thêm vài phù thủy (BP) đứng sau để cải đạo quân địch.
 ## Bản đồ nước:
 !Trireme + Tàu đá (Catapult Trireme) → Juggernaught ở đời 4
 
 # CIV 2 Greek
-Mạnh: Y chạy nhanh · tàu chạy nhanh.
+Mạnh: Y chạy nhanh, đánh trâu · pháo, bẹt lên thần.
+Yếu: gần như không có cung, không có lạc đà.
 ## Đời 3:
 !Y (BY) + Ngựa chém (BL)
 Nâng cấp trước: Công 2, Chiêng đồng (BS)
 ## Đời 4:
 !Y thần (BY) + Bẹt thần (BK)
-Mẹo: Y sợ cung, nên dùng ngựa chém đuổi cung địch.
+Mẹo: Y Greek chạy nhanh, dồn thẳng vào cung địch.
 ## Bản đồ nước:
 !Tàu chạy nhanh +30%: Trireme + Tàu đá → Juggernaught
 
 # CIV 3 Babylonian
-Mạnh: tường & tháp rất trâu · phù thủy hồi phép nhanh.
+Mạnh: tường, chòi rất trâu · phù thủy hồi nhanh.
+Yếu: không có voi, bẹt; giáp, công không max.
 ## Đời 3:
-!Cung R (BA) + Phù thủy (BP)
-Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+!Cung A (BA) + Phù thủy (BP)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
 ## Đời 4:
-!BB thần (BB) + Cẩu đá thần (BK)
-Mẹo: xây tháp giữ mỏ vàng, đá rất chắc.
+!Z thần (BB) + Đạp đôi (BL)
+Mẹo: xây chòi giữ mỏ vàng, chòi Babylonian rất khó phá.
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
 
 # CIV 4 Assyrian
-Mạnh: cung bắn nhanh hơn · dân chạy nhanh.
+Mạnh: cung R bắn nhanh nhất game · dân chạy nhanh.
+Yếu: đời 4 yếu, không có voi và cung A.
 ## Đời 3:
-!Cung R (BA) + Ngựa chém (BL)
-Nâng cấp trước: Chặt gỗ 2 (BM) · Công 2 (BS)
+!Cung R (BA) thật nhiều
+Nâng cấp trước: Bánh xe, Chặt gỗ 2 (BM)
 ## Đời 4:
-!Horse (BA) + Ngựa thần (BL)
-Mẹo: cung Assyrian rất mạnh, cứ đánh cung là chắc.
+!Horse (BA) + Pháo to (BK)
+Mẹo: Assyrian mạnh nhất ở đời 3, dồn cung R đánh sớm.
 ## Bản đồ nước:
 !Trireme (không có Tàu đá); cung trên bờ hỗ trợ
 
 # CIV 5 Minoan
-Mạnh: cung A bắn xa hơn · tàu rẻ.
+Mạnh: cung A bắn xa nhất · thuyền rẻ, mạnh map nước.
+Yếu: không có cung R, Horse, voi.
 ## Đời 3:
-!Cung A (BA) + Y (BY)
-Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+!Cung A (BA) + Lạc đà (BL)
+Nâng cấp trước: Áo cung 2 (BS) · Chặt gỗ 2 (BM)
 ## Đời 4:
-!Cung A (BA) + Y thần (BY)
-Mẹo: để Y đứng trước chắn, cung A đứng sau bắn.
+!Y thần (BY) + Cung A (BA)
+Mẹo: cung A bắn xa, đánh rồi lùi; map nước thì ra nhiều thuyền.
 ## Bản đồ nước:
 !Tàu rẻ 30%: Trireme + Tàu đá → Juggernaught, đánh nước rất mạnh
 
 # CIV 6 Hittite
-Mạnh: cung +1 công · cẩu đá rất trâu.
+Mạnh: cung bắn đau · pháo rất trâu.
+Yếu: không có cung A, bẹt; phù thủy yếu.
 ## Đời 3:
-!Cung R (BA) + Cẩu đá (BK)
-Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+!Cung R (BA) + Pháo (BK)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
 ## Đời 4:
-!Horse thần (BA) + Cẩu đá thần (BK)
-Mẹo: cẩu đá phá nhà và tháp địch rất nhanh.
+!Horse thần (BA) + Pháo thần (BK)
+Mẹo: pháo Hittite rất trâu, dùng để phá nhà và chòi.
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): tàu chiến +4 tầm giữ biển sớm rồi đánh đất.
 
 # CIV 7 Phoenician
-Mạnh: voi rẻ · đốn gỗ nhanh.
+Mạnh: voi rẻ · nhiều gỗ · mạnh trên biển.
+Yếu: không có Horse, bẹt; công, giáp không max.
 ## Đời 3:
 !Cung A (BA) + Cung R (BA)
 Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
 ## Đời 4:
-!Voi húc thần (BL) + Voi tên (BA)
-Mẹo: voi rẻ, lên đời 4 là đánh voi.
+!Voi điên (BL) + Voi tên (BA)
+Mẹo: voi rẻ, đời 4 dồn voi.
 ## Bản đồ nước:
 !Tàu đá bắn nhanh: Trireme + Tàu đá → Juggernaught
 
 # CIV 8 Sumerian
-Mạnh: dân trâu hơn · cẩu đá bắn nhanh.
+Mạnh: dân trâu · pháo bắn nhanh.
+Yếu: không có cung A, ngựa chém, bẹt.
 ## Đời 3:
-!Cẩu đá (BK) + Sọc đơn (BL)
+!Pháo (BK) + Sọc đơn (BL)
 Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
 ## Đời 4:
-!Cẩu đá thần (BK) + Đạp đôi (BL)
-Mẹo: dân trâu, có thể cho dân đánh lại khi bị quấy sớm.
+!Pháo thần (BK) + Đạp đôi (BL)
+Mẹo: dân Sumerian trâu, có thể đánh trả khi bị rush sớm.
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 9 Persian
-Mạnh: voi chạy nhanh · săn bắt nhanh.
+Mạnh: voi chạy nhanh, đời 4 rất mạnh.
+Yếu: không có Y, cung R, Bánh xe.
 ## Đời 3:
 !Cung A (BA) + Ngựa chém (BL)
-Nâng cấp trước: Áo cung 2, Công 2 (BS)
+Nâng cấp trước: Áo cung 2 (BS) · Đầu máu (BC)
 ## Đời 4:
-!Voi húc thần (BL) + Voi tên (BA)
-Mẹo: săn voi rừng/hươu để có nhiều thịt sớm.
+!Voi điên (BL) + Voi tên (BA)
+Mẹo: voi Persian chạy nhanh, đời 4 dồn voi.
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 10 Shang
-Mạnh: dân rẻ (35 thịt) · tường trâu.
+Mạnh: dân rẻ, kinh tế mạnh, nhiều loại quân.
+Yếu: không có quân nào thật mạnh, không có voi.
 ## Đời 3:
-!Cung R (BA) + Ngựa chém (BL)
-Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+!Cung R (BA) + Sọc đơn (BL)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
 ## Đời 4:
-!Horse thần (BA) + Ngựa thần (BL)
-Mẹo: dân rẻ, hãy tạo dân liên tục.
+!Đạp đôi (BL) + Horse thần (BA)
+Mẹo: dân rẻ, xin dân liên tục để lên đời nhanh.
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
 
 # CIV 11 Yamato
-Mạnh: ngựa & horse rẻ · dân chạy nhanh.
+Mạnh: ngựa và Horse rẻ, chạy nhanh.
+Yếu: không có cung R, voi, pháo to.
 ## Đời 3:
 !Ngựa chém (BL) + Cung A (BA)
-Nâng cấp trước: Đầu máu (BC) · Công 2 (BS)
+Nâng cấp trước: Đầu máu (BC) · Áo ngựa 2 (BS)
 ## Đời 4:
-!Horse thần (BA) + Ngựa thần (BL)
-Mẹo: ngựa rẻ, đánh nhanh rút nhanh, quấy dân địch.
+!Horse thần (BA) + Chém thần (BL)
+Mẹo: ngựa rẻ, đánh rồi chạy, giết dân địch.
 ## Bản đồ nước:
 !Tàu +30% máu: Trireme + Tàu đá → Juggernaught
 
 # CIV 12 Choson
-Mạnh: BB thần rất trâu · phù thủy rẻ.
+Mạnh: Z thần rất trâu · phù thủy rẻ.
+Yếu: không có cung R, voi, pháo to.
 ## Đời 3:
-!BB (BB) + Phù thủy (BP)
-Nâng cấp trước: Công 2 (BS) · Hậu cần (BC)
+!Z (BB) + Phù thủy (BP)
+Nâng cấp trước: Công 2 (BS) · Logistic (BC)
 ## Đời 4:
-!BB thần (BB) + Bẹt thần (BK)
-Mẹo: BB thần Choson là quân mạnh nhất của dân này.
+!Z thần (BB) + Bẹt thần (BK)
+Mẹo: Z thần Choson là quân mạnh nhất của dân này.
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 13 Roman
-Mạnh: BB chém nhanh · tháp và nhà rẻ.
+Mạnh: nhà rẻ, chòi rẻ · Z chém nhanh.
+Yếu: ít cung, không có lạc đà, voi.
 ## Đời 3:
-!BB (BB) + Sọc đơn (BL)
-Nâng cấp trước: Công 2 (BS) · Hậu cần (BC)
+!Sọc đơn (BL) + Ngựa chém (BL)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
 ## Đời 4:
-!BB thần (BB) + Cẩu đá thần (BK)
-Mẹo: xây tháp rẻ để giữ đất.
+!Đạp đôi (BL) + Z thần (BB)
+Mẹo: chòi Roman rẻ, xây chòi giữ mỏ vàng.
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 14 Carthaginian
-Mạnh: voi & Y trâu hơn · thuyền mạnh.
+Mạnh: Y và voi rất trâu · mạnh trên biển.
+Yếu: không có cung R, pháo to; công, giáp không max.
 ## Đời 3:
-!Y (BY) + Ngựa chém (BL)
-Nâng cấp trước: Công 2, Chiêng đồng (BS)
+!Y (BY) + Lạc đà (BL)
+Nâng cấp trước: Chiêng đồng (BS) · Đầu máu (BC)
 ## Đời 4:
-!Y thần (BY) + Voi húc thần (BL)
-Mẹo: Y và voi rất trâu, cứ đẩy thẳng vào.
+!Y thần (BY) + Voi điên (BL)
+Mẹo: Y và voi Carthaginian trâu hơn bình thường, đánh trực diện.
 ## Bản đồ nước:
 !Trireme; tàu vận tải nhanh, đổ quân sang đảo địch
 
 # CIV 15 Palmyran
-Mạnh: dân làm nhanh & trâu (nhưng đắt) · lạc đà nhanh.
+Mạnh: dân làm việc nhanh · lạc đà chạy nhanh.
+Yếu: dân đắt (75 thịt); thiếu Công 3.
 ## Đời 3:
 !Lạc đà (BL) + Cung R (BA)
-Nâng cấp trước: Đầu máu (BC) · Chặt gỗ 2 (BM)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
 ## Đời 4:
-!Horse thần (BA) + Voi húc thần (BL)
-Mẹo: lạc đà rất tốt để đánh ngựa và xe của địch.
+!Đạp đôi (BL) + Horse thần (BA)
+Mẹo: dân đắt nhưng làm nhanh, giữ dân an toàn.
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 16 Macedonian
-Mạnh: Y chịu tên tốt · công thành rẻ. Không có phù thủy.
+Mạnh: Y chịu tên tốt · nhìn xa · pháo rẻ.
+Yếu: không có phù thủy, Bánh xe, cung R.
 ## Đời 3:
-!Y (BY) + Cẩu đá (BK)
-Nâng cấp trước: Công 2, Chiêng đồng (BS)
+!Y (BY) + Ngựa chém (BL)
+Nâng cấp trước: Chiêng đồng, Công 2 (BS)
 ## Đời 4:
-!Y thần (BY) + Pháo bẹt (BK)
-Mẹo: phù thủy địch khó cải đạo quân Macedonian.
+!Y thần (BY) + Chém thần (BL)
+Mẹo: Y Macedonian chịu tên tốt, dồn Y đánh cung địch.
 ## Bản đồ nước:
 !Trireme + Tàu đá (không có Juggernaught)
