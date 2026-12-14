@@ -49,7 +49,7 @@ class Cfg
     public int Corner = 1, Font = 0, Bold = 0, Outline = 1, Level = 1, Visible = 1, Width = 36,
                MarginX = 8, MarginY = 0, AutoHide = 0, ShowTraits = 1, ShowUpg = 1, AutoF4 = 1, AutoF11 = 1;
     // tính năng v1.2
-    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, Clock = 1, Age2 = 6, Age3 = 15, Age4 = 28, MapTips = 1, Lang = 0,
+    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, MapTips = 1, Lang = 0,
                KeyHome = 6, KeyToggle = 7, KeyCiv = 8, KeyCorner = 9;
     public string FontName = "Arial";
     public Color CTitle = Color.FromArgb(255, 220, 80), CTrait = Color.FromArgb(120, 210, 255),
@@ -122,10 +122,6 @@ class Cfg
                 case "only_current_age": c.OnlyAge = n != 0 ? 1 : 0; break;
                 case "enemy_info": c.EnemyInfo = n != 0 ? 1 : 0; break;
                 case "hide_done_upgrades": c.HideDone = n != 0 ? 1 : 0; break;
-                case "clock": c.Clock = n != 0 ? 1 : 0; break;
-                case "age2_min": c.Age2 = Clamp(n, 0, 99); break;
-                case "age3_min": c.Age3 = Clamp(n, 0, 99); break;
-                case "age4_min": c.Age4 = Clamp(n, 0, 99); break;
                 case "map_tips": c.MapTips = n != 0 ? 1 : 0; break;
                 case "lang": c.Lang = v.ToLowerInvariant() == "en" ? 1 : 0; hasLang = true; break;
                 case "key_home": c.KeyHome = Key(v, c.KeyHome); break;
@@ -148,8 +144,8 @@ class Cfg
         W("auto_f4", AutoF4); W("auto_f11", AutoF11);
         W("color_title", Hex(CTitle)); W("color_trait", Hex(CTrait)); W("color_head", Hex(CHead));
         W("color_unit", Hex(CUnit)); W("color_text", Hex(CText));
-        W("only_current_age", OnlyAge); W("enemy_info", EnemyInfo); W("hide_done_upgrades", HideDone); W("clock", Clock);
-        W("age2_min", Age2); W("age3_min", Age3); W("age4_min", Age4); W("map_tips", MapTips); W("lang", Lang == 1 ? "en" : "vi");
+        W("only_current_age", OnlyAge); W("enemy_info", EnemyInfo); W("hide_done_upgrades", HideDone); W("map_tips", MapTips);
+        W("lang", Lang == 1 ? "en" : "vi");
         W("key_home", "F" + KeyHome); W("key_toggle", "F" + KeyToggle); W("key_civ", "F" + KeyCiv); W("key_corner", "F" + KeyCorner);
         File.WriteAllText(Path.Combine(gameDir, "aoe_tips.ini"), sb.ToString(), new UTF8Encoding(false));
     }
@@ -218,105 +214,11 @@ static class TipsDoc
     }
 }
 
-// ---------------------------------------------------------------- điều khiển tự vẽ
-class Toggle : Control
-{
-    bool on;
-    public event EventHandler Changed;
-    public bool On { get { return on; } set { on = value; Invalidate(); } }
-    public Toggle(string text)
-    {
-        Text = text; Cursor = Cursors.Hand; Font = Theme.F(10f); Height = 26;
-        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.SupportsTransparentBackColor, true);
-        BackColor = Theme.Bg;
-    }
-    protected override void OnClick(EventArgs e) { On = !On; if (Changed != null) Changed(this, e); base.OnClick(e); }
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias; g.Clear(BackColor);
-        var r = new Rectangle(0, 5, 34, 16);
-        using (var path = FlatBtn.Round(r, 8)) using (var b = new SolidBrush(on ? Theme.GoldDark : Theme.Line)) g.FillPath(b, path);
-        using (var b = new SolidBrush(on ? Theme.Gold : Theme.Muted)) g.FillEllipse(b, on ? 20 : 2, 7, 12, 12);
-        TextRenderer.DrawText(g, Text, Font, new Point(42, 4), Theme.Text);
-    }
-}
-
-class Choice : Control
-{
-    public bool Selected; public string Sub;
-    bool hover;
-    public Choice(string title, string sub)
-    {
-        Text = title; Sub = sub; Cursor = Cursors.Hand;
-        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
-    }
-    protected override void OnMouseEnter(EventArgs e) { hover = true; Invalidate(); base.OnMouseEnter(e); }
-    protected override void OnMouseLeave(EventArgs e) { hover = false; Invalidate(); base.OnMouseLeave(e); }
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias; g.Clear(Parent.BackColor);
-        var r = new Rectangle(0, 0, Width - 1, Height - 1);
-        using (var path = FlatBtn.Round(r, 8)) {
-            using (var b = new SolidBrush(Selected ? Color.FromArgb(58, 46, 26) : hover ? Theme.Line : Theme.Panel)) g.FillPath(b, path);
-            using (var p = new Pen(Selected ? Theme.Gold : Theme.Line, Selected ? 2 : 1)) g.DrawPath(p, path);
-        }
-        TextRenderer.DrawText(g, Text, Theme.F(10.5f, FontStyle.Bold), new Rectangle(10, 6, Width - 20, 22), Selected ? Theme.Gold : Theme.Text, TextFormatFlags.Left);
-        TextRenderer.DrawText(g, Sub, Theme.F(8.5f), new Rectangle(10, 28, Width - 16, Height - 30), Theme.Muted, TextFormatFlags.WordBreak | TextFormatFlags.Left);
-    }
-}
-
-class Swatch : Control
-{
-    Color c;
-    public event EventHandler Changed;
-    public Color Color { get { return c; } set { c = value; Invalidate(); } }
-    public Swatch(string label)
-    {
-        Text = label; Cursor = Cursors.Hand; Size = new Size(76, 52);
-        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
-    }
-    protected override void OnClick(EventArgs e)
-    {
-        using (var d = new ColorDialog { Color = c, FullOpen = true, AnyColor = true }) {
-            if (d.ShowDialog(FindForm()) == DialogResult.OK) { Color = d.Color; if (Changed != null) Changed(this, e); }
-        }
-    }
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias; g.Clear(Parent.BackColor);
-        var r = new Rectangle((Width - 30) / 2, 2, 30, 24);
-        using (var path = FlatBtn.Round(r, 5)) {
-            using (var b = new SolidBrush(c)) g.FillPath(b, path);
-            using (var p = new Pen(Theme.Line, 2)) g.DrawPath(p, path);
-        }
-        TextRenderer.DrawText(g, Text, Theme.F(8.5f), new Rectangle(0, 30, Width, 20), Theme.Muted, TextFormatFlags.HorizontalCenter);
-    }
-}
-
-// ô chọn tối màu
-class DarkCombo : ComboBox
-{
-    public DarkCombo(int w)
-    {
-        DropDownStyle = ComboBoxStyle.DropDownList; FlatStyle = FlatStyle.Flat;
-        BackColor = Theme.Panel; ForeColor = Theme.Text; Font = Theme.F(10f); Width = w;
-        DrawMode = DrawMode.OwnerDrawFixed; ItemHeight = 22; MaxDropDownItems = 14;
-    }
-    protected override void OnDrawItem(DrawItemEventArgs e)
-    {
-        if (e.Index < 0) return;
-        bool sel = (e.State & DrawItemState.Selected) != 0 && (e.State & DrawItemState.ComboBoxEdit) == 0;
-        using (var b = new SolidBrush(sel ? Theme.GoldDark : Theme.Panel)) e.Graphics.FillRectangle(b, e.Bounds);
-        TextRenderer.DrawText(e.Graphics, Items[e.Index].ToString(), Font, new Rectangle(e.Bounds.X + 6, e.Bounds.Y, e.Bounds.Width - 6, e.Bounds.Height),
-            sel ? Color.FromArgb(28, 22, 12) : Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
-    }
-}
-
-// ---------------------------------------------------------------- xem trước (giả lập: 12:31, Đời 3, bản đồ nước, 1 đối thủ)
+// ---------------------------------------------------------------- xem trước (giả lập: Đời 3, bản đồ nước, 1 đối thủ)
 class PreviewBox : Control
 {
     public Cfg Cfg; public TipsCiv Civ; public List<TipsCiv> Foes;
-    public const int SimSec = 12 * 60 + 31, SimAge = 3;
+    public const int SimAge = 3;
     static readonly string[] SimDone = { "Chặt gỗ 2", "Bánh xe", "Artisanship", "Wheel" };   // giả lập đã nâng
 
     public PreviewBox()
@@ -369,15 +271,6 @@ class PreviewBox : Control
         bool bold = Cfg.Bold != 0, en = Cfg.Lang == 1;
         Func<string, string, string> TR = (vi, e) => en ? e : vi;
         L.Add(new Ln { T = Civ.Title, C = Cfg.CTitle, B = true });
-        if (Cfg.Clock != 0) {
-            string clk = (SimSec / 60) + ":" + (SimSec % 60).ToString("00");
-            if (Cfg.Age4 > 0) {
-                bool late = SimSec >= Cfg.Age4 * 60;
-                L.Add(new Ln { T = string.Format(late ? TR("{0} · Đời {1} · đã trễ mốc lên đời {2} ({3}:00)", "{0} · Age {1} · late for age {2} ({3}:00)")
-                                                      : TR("{0} · Đời {1} · nên lên đời {2} trước {3}:00", "{0} · Age {1} · aim for age {2} by {3}:00"),
-                                                 clk, SimAge, SimAge + 1, Cfg.Age4), C = late ? Color.FromArgb(255, 90, 80) : Cfg.CText, B = bold });
-            } else L.Add(new Ln { T = string.Format(TR("{0} · Đời {1}", "{0} · Age {1}"), clk, SimAge), C = Cfg.CText, B = bold });
-        }
         if (Cfg.ShowTraits != 0) foreach (var t in Civ.General) L.Add(new Ln { T = t, C = Cfg.CTrait, B = bold });
 
         int target = 0;
@@ -461,6 +354,9 @@ class PreviewBox : Control
             // nền giả lập góc màn hình game
             int barH = SH / 26 + 4, panelH = SH * 22 / 100;
             float scale = Math.Min(1f, Math.Min((Width - 2f * 10) / ow, (Height - 2f * 10 - (bottom ? 34 : 18)) / oh));
+            g.Clear(BackColor);
+            var clip = Theme.Round(new RectangleF(0, 0, Width, Height), 8);
+            g.SetClip(clip);
             using (var grass = new LinearGradientBrush(ClientRectangle, Color.FromArgb(62, 92, 38), Color.FromArgb(40, 66, 28), 60f))
                 g.FillRectangle(grass, ClientRectangle);
             using (var dots = new HatchBrush(HatchStyle.DottedGrid, Color.FromArgb(28, 0, 0, 0), Color.Transparent))
@@ -478,10 +374,13 @@ class PreviewBox : Control
             g.DrawImage(bmp, new Rectangle(px, py, dw, dh));
             if (scale < 0.999f)
                 TextRenderer.DrawText(g, UI.S("thu nhỏ " + (int)(scale * 100) + "% để vừa khung", "scaled to " + (int)(scale * 100) + "% to fit"),
-                    Theme.F(8f), new Point(right ? 8 : Width - 150, bottom ? 6 : stripH + 4), Color.FromArgb(220, 255, 255, 255));
+                    Theme.F(8f), new Point(right ? 8 : Width - 150, bottom ? 6 : Height - 22), Color.FromArgb(220, 255, 255, 255));
+            g.ResetClip();
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            using (var path = Theme.Round(new RectangleF(0.5f, 0.5f, Width - 1, Height - 1), 8)) using (var p = new Pen(Theme.CardBorder)) g.DrawPath(p, path);
+            clip.Dispose();
         }
         fN.Dispose(); fB.Dispose();
-        using (var p = new Pen(Theme.Line)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
     }
 }
 
@@ -494,154 +393,133 @@ class SettingsPage : Panel
     Cfg cfg = new Cfg();
     bool loading;
     string loadedDir;
-    Choice[] levels = new Choice[3];
-    DarkCombo cbFont, cbSize, cbCorner, cbHide, cbWidth, cbPalette, cbCiv, cbLang, cbA2, cbA3, cbA4;
-    DarkCombo[] cbKey = new DarkCombo[4];
-    Toggle tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tClock, tHideDone, tEnemy, tMap;
+    RadioList levels;
+    DropDown cbFont, cbSize, cbCorner, cbHide, cbWidth, cbPalette, cbCiv, cbLang;
+    DropDown[] cbKey = new DropDown[4];
+    Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tHideDone, tEnemy, tMap;
     Swatch[] sw = new Swatch[5];
     PreviewBox preview;
-    Label msg;
-    FlatBtn btnSave;
+    InfoBar msg;
+    Btn btnSave;
+    Label title;
+    ScrollHost look, feat;
     readonly Dictionary<string, List<TipsCiv>> docs = new Dictionary<string, List<TipsCiv>>();
-    readonly List<Control> look = new List<Control>(), feat = new List<Control>();
 
     static readonly string[] Recommended = { "Arial", "Tahoma", "Segoe UI", "Verdana", "Calibri", "Times New Roman", "Trebuchet MS", "Cambria", "Georgia", "Consolas" };
     static readonly int[] HideMin = { 0, 5, 10, 15, 20, 30 };
     static readonly int[] Widths = { 28, 36, 46 };
     static readonly int[] CornerOf = { 1, 0, 3, 2 }; // Trên phải, Trên trái, Dưới phải, Dưới trái
-    static readonly int[] AgeMins = { 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 25, 26, 28, 30, 32, 35, 40, 45, 50, 60 };
 
-    Label H(string t, int x, int y)
-    {
-        var l = new Label { Text = t, Location = new Point(x, y), AutoSize = true, Font = Theme.F(9f, FontStyle.Bold), ForeColor = Theme.Muted, BackColor = Color.Transparent };
-        Controls.Add(l); return l;
-    }
-    Label T(string t, int x, int y)
-    {
-        var l = new Label { Text = t, Location = new Point(x, y), AutoSize = true, Font = Theme.F(10f), ForeColor = Theme.Text, BackColor = Color.Transparent };
-        Controls.Add(l); return l;
-    }
-    Label Sub(string t, int x, int y)
-    {
-        var l = new Label { Text = t, Location = new Point(x, y), AutoSize = true, Font = Theme.F(8.5f), ForeColor = Theme.Muted, BackColor = Color.Transparent };
-        Controls.Add(l); return l;
-    }
-    T Add<T>(T c) where T : Control { Controls.Add(c); return c; }
-
-    public SettingsPage(Func<string> gameDir, Func<string, string> tipsText)
+    public SettingsPage(Func<string> gameDir, Func<string, string> tipsText, Size size)
     {
         this.gameDir = gameDir; this.tipsText = tipsText;
-        BackColor = Theme.Bg;
-        int L = 28;
-        int mark = Controls.Count;
+        BackColor = Theme.Bg; Size = size;
+        const int P = 24, Top = 72, LW = 474;
+        title = new Label { Location = new Point(P, 16), AutoSize = true, Font = Theme.Display(20f), ForeColor = Theme.Text, BackColor = Theme.Bg };
+        Controls.Add(title);
 
-        // ---------- TÙY CHỈNH (giao diện chữ)
-        H(UI.S("CẤP ĐỘ HƯỚNG DẪN", "GUIDE LEVEL"), L, 14);
-        string[] subs = UI.En
+        // ---------- TÙY CHỈNH
+        look = new ScrollHost { Bounds = new Rectangle(P, Top, LW, size.Height - Top) };
+        Controls.Add(look);
+        int W = look.Inner;
+        levels = new RadioList(W - 56 - 18, Cfg.LevelName, UI.En
             ? new[] { "Short, says which building trains each unit", "Age 3 & 4 units and key upgrades", "Adds Age 2 and counters" }
-            : new[] { "Ít chữ, ghi rõ nhà ra quân", "Quân đời 3, đời 4 và các nâng cấp chính", "Thêm đời 2 và cách khắc chế" };
-        for (int i = 0; i < 3; i++) {
-            int k = i;
-            levels[i] = Add(new Choice(Cfg.LevelName[i], subs[i]) { Bounds = new Rectangle(L + i * 146, 36, 138, 70) });
-            levels[i].Click += delegate { cfg.Level = k; Sync(); };
-        }
+            : new[] { "Ít chữ, ghi rõ nhà ra quân", "Quân đời 3, đời 4 và các nâng cấp chính", "Thêm đời 2 và cách khắc chế" });
+        levels.Changed += delegate { cfg.Level = levels.Selected; Sync(); };
+        look.Add(new Row(W, "\uE8F1", UI.S("Cấp độ hướng dẫn", "Guide level"),
+            UI.S("Trong trận: Shift + phím Đổi góc để đổi nhanh", "In a match: Shift + the Move corner key to switch"), null, levels, false), 0);
 
-        H(UI.S("CHỮ", "TEXT"), L, 122);
-        T("Font", L, 146); cbFont = Add(new DarkCombo(178) { Location = new Point(L + 44, 142) });
-        T(UI.S("Cỡ", "Size"), L + 228, 146); cbSize = Add(new DarkCombo(98) { Location = new Point(L + 264, 142) });
-        T(UI.S("Rộng", "Width"), L + 222, 182); cbWidth = Add(new DarkCombo(98) { Location = new Point(L + 264, 178) });
-        tBold = Add(new Toggle(UI.S("Chữ đậm", "Bold")) { Bounds = new Rectangle(L, 180, 110, 26) });
-        tOutline = Add(new Toggle(UI.S("Viền đen", "Outline")) { Bounds = new Rectangle(L + 112, 180, 110, 26) });
+        look.Add(new Section(UI.S("Chữ", "Text"), W), 18);
+        cbFont = new DropDown(180); look.Add(new Row(W, "\uE8D2", "Font", null, cbFont), 6);
+        cbSize = new DropDown(130); look.Add(new Row(W, "\uE8E9", UI.S("Cỡ chữ", "Font size"), UI.S("Tự động: theo độ phân giải màn hình", "Auto: follows the screen resolution"), cbSize), 4);
+        cbWidth = new DropDown(130); look.Add(new Row(W, "\uE740", UI.S("Độ rộng khung", "Box width"), null, cbWidth), 4);
+        tBold = new Switch(); look.Add(new Row(W, "\uE8DD", UI.S("Chữ đậm", "Bold"), null, tBold), 4);
+        tOutline = new Switch(); look.Add(new Row(W, "\uE7B3", UI.S("Viền đen", "Black outline"), UI.S("Dễ đọc trên nền sáng", "Easier to read on bright ground"), tOutline), 4);
 
-        H(UI.S("MÀU CHỮ", "COLORS"), L, 222);
-        cbPalette = Add(new DarkCombo(150) { Location = new Point(L + 212, 216) });
+        look.Add(new Section(UI.S("Màu chữ", "Colors"), W), 18);
+        var swp = new Panel { Size = new Size(5 * 72, 54) };
         string[] sl = UI.En ? new[] { "Civ name", "Traits", "Headings", "Units", "Text" } : new[] { "Tên dân", "Đặc điểm", "Tiêu đề", "Quân", "Chữ thường" };
-        for (int i = 0; i < 5; i++) sw[i] = Add(new Swatch(sl[i]) { Location = new Point(L + i * 86, 246) });
+        for (int i = 0; i < 5; i++) { sw[i] = new Swatch(sl[i]) { Location = new Point(i * 72, 0), BackColor = Theme.Card }; swp.Controls.Add(sw[i]); }
+        cbPalette = new DropDown(160);
+        look.Add(new Row(W, "\uE790", UI.S("Bảng màu", "Palette"), UI.S("Bấm vào ô màu để tự chọn", "Click a swatch to pick your own"), cbPalette, swp, false), 6);
 
-        H(UI.S("HIỂN THỊ", "DISPLAY"), L, 312);
-        T(UI.S("Vị trí", "Corner"), L, 336); cbCorner = Add(new DarkCombo(130) { Location = new Point(L + 56, 332) });
-        T(UI.S("Tự ẩn", "Auto-hide"), L + 196, 336); cbHide = Add(new DarkCombo(150) { Location = new Point(L + 262, 332) });
-        tTraits = Add(new Toggle(UI.S("Đặc điểm dân", "Civ traits")) { Bounds = new Rectangle(L, 370, 140, 26) });
-        tUpg = Add(new Toggle(UI.S("Dòng nâng cấp", "Upgrade lines")) { Bounds = new Rectangle(L + 146, 370, 150, 26) });
-        tF4 = Add(new Toggle(UI.S("Tự bật F4", "Auto F4")) { Bounds = new Rectangle(L, 400, 140, 26) });
-        tF11 = Add(new Toggle(UI.S("Tự bật F11", "Auto F11")) { Bounds = new Rectangle(L + 146, 400, 150, 26) });
-        Add(new Label { Bounds = new Rectangle(L, 440, 430, 40), Font = Theme.F(9f), ForeColor = Theme.Muted, BackColor = Color.Transparent,
-            Text = UI.S("Các tính năng trong trận (đồng hồ, đối thủ, phím tắt...) ở tab TÍNH NĂNG.\r\nLưu khi game đang mở thì mod tự áp dụng sau khoảng 1 giây.",
-                        "In-match features (clock, enemies, hotkeys...) are on the FEATURES tab.\r\nSaving while the game runs applies within about 1 second.") });
-        for (int i = mark; i < Controls.Count; i++) look.Add(Controls[i]);
-        mark = Controls.Count;
+        look.Add(new Section(UI.S("Hiển thị", "Display"), W), 18);
+        cbCorner = new DropDown(140); look.Add(new Row(W, "\uE7C4", UI.S("Vị trí trên màn hình", "Screen corner"), null, cbCorner), 6);
+        cbHide = new DropDown(150); look.Add(new Row(W, "\uE916", UI.S("Tự ẩn", "Auto-hide"), UI.S("Phím Ẩn/hiện để hiện lại", "Press Show/hide to bring it back"), cbHide), 4);
+        tTraits = new Switch(); look.Add(new Row(W, "\uE946", UI.S("Dòng đặc điểm dân", "Civ traits line"), null, tTraits), 4);
+        tUpg = new Switch(); look.Add(new Row(W, "\uE8EC", UI.S("Dòng nâng cấp", "Upgrade lines"), null, tUpg), 4);
+        look.Add(new Section(UI.S("Bảng của game", "Game panels"), W), 18);
+        tF4 = new Switch(); look.Add(new Row(W, "\uE7FC", UI.S("Tự bật F4 khi vào trận", "Turn on F4 in a match"), null, tF4), 6);
+        tF11 = new Switch(); look.Add(new Row(W, "\uE7FC", UI.S("Tự bật F11 khi vào trận", "Turn on F11 in a match"), null, tF11), 4);
 
         // ---------- TÍNH NĂNG
-        H(UI.S("TÍNH NĂNG TRONG TRẬN", "IN-MATCH FEATURES"), L, 14);
-        tOnlyAge = Add(new Toggle(UI.S("Chỉ hiện đời hiện tại", "Show only the current age")) { Bounds = new Rectangle(L, 36, 420, 26) });
-        Sub(UI.S("Đang Đời 3 thì chỉ hiện mục Đời 3; chưa tới thì hiện mục sắp tới", "In Age 3 only the Age 3 section shows; before that, the next one"), L + 42, 60);
-        tClock = Add(new Toggle(UI.S("Đồng hồ trận + nhắc mốc lên đời", "Match clock + age-up reminder")) { Bounds = new Rectangle(L, 86, 420, 26) });
-        string a = UI.S("Đời ", "Age ");
-        T(a + "2", L + 42, 116); cbA2 = Add(new DarkCombo(64) { Location = new Point(L + 92, 112) });
-        T(a + "3", L + 166, 116); cbA3 = Add(new DarkCombo(64) { Location = new Point(L + 216, 112) });
-        T(a + "4", L + 290, 116); cbA4 = Add(new DarkCombo(64) { Location = new Point(L + 340, 112) });
-        T(UI.S("phút", "min"), L + 410, 116);
-        tHideDone = Add(new Toggle(UI.S("Ẩn nâng cấp đã làm", "Hide researched upgrades")) { Bounds = new Rectangle(L, 152, 420, 26) });
-        Sub(UI.S("Nâng cấp đã nghiên cứu xong thì tự biến mất khỏi danh sách", "Upgrades you already researched drop off the list"), L + 42, 176);
-        tEnemy = Add(new Toggle(UI.S("Thông tin đối thủ", "Enemy info")) { Bounds = new Rectangle(L, 200, 420, 26) });
-        Sub(UI.S("Dân tộc của đối thủ và cách đánh với họ", "Your enemies' civilizations and how to beat them"), L + 42, 224);
-        tMap = Add(new Toggle(UI.S("Mẹo bản đồ nước", "Water-map tips")) { Bounds = new Rectangle(L, 248, 420, 26) });
-        Sub(UI.S("Hiện mục 'Bản đồ nước' khi chơi bản đồ đảo, ven biển...", "Shows the 'Water map' section on island, coastal... maps"), L + 42, 272);
+        feat = new ScrollHost { Bounds = new Rectangle(P, Top, LW, size.Height - Top) };
+        Controls.Add(feat);
+        feat.Add(new Section(UI.S("Trong trận", "In the match"), W), 0);
+        tOnlyAge = new Switch(); feat.Add(new Row(W, "\uE81C", UI.S("Chỉ hiện đời hiện tại", "Show only the current age"),
+            UI.S("Đang Đời 3 thì chỉ hiện mục Đời 3; chưa tới thì hiện mục sắp tới", "In Age 3 only the Age 3 section shows; before that, the next one"), tOnlyAge), 6);
+        tHideDone = new Switch(); feat.Add(new Row(W, "\uE73E", UI.S("Ẩn nâng cấp đã làm", "Hide researched upgrades"),
+            UI.S("Nâng cấp đã nghiên cứu tự biến mất khỏi danh sách", "Upgrades you already researched drop off the list"), tHideDone), 4);
+        tEnemy = new Switch(); feat.Add(new Row(W, "\uE716", UI.S("Thông tin đối thủ", "Enemy info"),
+            UI.S("Dân tộc của đối thủ và cách đánh với họ", "Your enemies' civilizations and how to beat them"), tEnemy), 4);
+        tMap = new Switch(); feat.Add(new Row(W, "\uE909", UI.S("Mẹo bản đồ nước", "Water-map tips"),
+            UI.S("Mục 'Bản đồ nước' khi chơi bản đồ đảo, ven biển...", "The 'Water map' section on island, coastal... maps"), tMap), 4);
 
-        H(UI.S("NGÔN NGỮ CỦA TIPS", "TIPS LANGUAGE"), L, 310);
-        cbLang = Add(new DarkCombo(160) { Location = new Point(L + 200, 304) });
+        feat.Add(new Section(UI.S("Ngôn ngữ", "Language"), W), 18);
+        cbLang = new DropDown(140); feat.Add(new Row(W, "\uE8C1", UI.S("Ngôn ngữ của tips", "Tips language"), null, cbLang), 6);
 
-        H(UI.S("PHÍM TẮT TRONG TRẬN", "IN-MATCH HOTKEYS"), L, 346);
+        feat.Add(new Section(UI.S("Phím tắt trong trận", "In-match hotkeys"), W), 18);
         string[] kl = UI.En ? new[] { "Back to my civ", "Show / hide", "Other civs", "Move corner" } : new[] { "Về dân mình", "Ẩn / hiện", "Dân khác", "Đổi góc" };
-        int[] order = { 1, 3, 2, 0 };   // hiển thị: Ẩn/hiện, Đổi góc / Dân khác, Về dân mình
+        string[] kd = UI.En ? new[] { null, null, "Shift + this key: go back", "Shift + this key: change level" }
+                            : new[] { null, null, "Shift + phím này: lùi lại", "Shift + phím này: đổi cấp độ" };
+        int[] order = { 1, 3, 2, 0 };
         for (int j = 0; j < 4; j++) {
-            int i = order[j], x = L + (j % 2) * 216, y = 370 + (j / 2) * 36;
-            T(kl[i], x, y + 4);
-            cbKey[i] = Add(new DarkCombo(76) { Location = new Point(x + 118, y) });
+            int i = order[j];
+            cbKey[i] = new DropDown(90);
+            feat.Add(new Row(W, "\uE765", kl[i], kd[i], cbKey[i]), j == 0 ? 6 : 4);
         }
-        Add(new Label { Bounds = new Rectangle(L, 446, 440, 40), Font = Theme.F(9f), ForeColor = Theme.Muted, BackColor = Color.Transparent,
-            Text = UI.S("Shift + Đổi góc = đổi cấp độ · Shift + Dân khác = lùi lại.\r\nF3, F4, F5, F10, F11 game đã dùng nên không có trong danh sách.",
-                        "Shift + Move corner = change level · Shift + Other civs = go back.\r\nF3, F4, F5, F10, F11 are used by the game, so they are not offered.") });
-        for (int i = mark; i < Controls.Count; i++) feat.Add(Controls[i]);
+        feat.Add(new Label { Size = new Size(W, 40), Font = Theme.F(9f), ForeColor = Theme.Text3, BackColor = Theme.Bg, TextAlign = ContentAlignment.MiddleLeft,
+            Text = UI.S("F3, F4, F5, F10, F11 game đã dùng nên không có trong danh sách.", "F3, F4, F5, F10, F11 are used by the game, so they are not offered.") }, 6);
 
         // ---------- cột phải: xem trước (chung)
-        int R = 484;
-        H(UI.S("XEM TRƯỚC", "PREVIEW"), R, 14);
-        cbCiv = Add(new DarkCombo(190) { Location = new Point(R + 198, 8) });
-        preview = Add(new PreviewBox { Bounds = new Rectangle(R, 40, 388, 322), Cfg = cfg });
-        btnSave = Add(new FlatBtn(UI.S("LƯU CÀI ĐẶT", "SAVE SETTINGS"), true) { Bounds = new Rectangle(R, 374, 240, 46) });
-        btnSave.Font = Theme.F(11f, FontStyle.Bold);
+        int R = P + LW + 12, RW = size.Width - R - P;
+        Controls.Add(new Label { Text = UI.S("Xem trước", "Preview"), Location = new Point(R, Top + 6), AutoSize = true, Font = Theme.F(10.5f, true), ForeColor = Theme.Text, BackColor = Theme.Bg });
+        cbCiv = new DropDown(180) { Location = new Point(R + RW - 180, Top) };
+        Controls.Add(cbCiv);
+        preview = new PreviewBox { Bounds = new Rectangle(R, Top + 42, RW, 300), Cfg = cfg, BackColor = Theme.Bg };
+        Controls.Add(preview);
+        btnSave = new Btn(UI.S("Lưu cài đặt", "Save settings"), true) { Bounds = new Rectangle(R, Top + 356, RW - 128, 34), Glyph = "\uE74E" };
         btnSave.Click += delegate { Save(); };
-        var btnReset = Add(new FlatBtn(UI.S("Mặc định", "Defaults"), false) { Bounds = new Rectangle(R + 252, 374, 136, 46) });
+        Controls.Add(btnSave);
+        var btnReset = new Btn(UI.S("Mặc định", "Defaults"), false) { Bounds = new Rectangle(R + RW - 118, Top + 356, 118, 34) };
         btnReset.Click += delegate {
             var lv = cfg.Level; var lg = cfg.Lang; cfg = new Cfg(); cfg.Level = lv; cfg.Lang = lg; preview.Cfg = cfg; Fill();
-            msg.ForeColor = Theme.Muted; msg.Text = UI.S("Đã đặt lại mặc định (chưa lưu).", "Defaults restored (not saved yet).");
+            msg.Show(0, UI.S("Đã đặt lại mặc định (chưa lưu).", "Defaults restored (not saved yet)."));
         };
-        msg = Add(new Label { Bounds = new Rectangle(R, 426, 388, 40), Font = Theme.F(9.5f), ForeColor = Theme.Muted, BackColor = Color.Transparent });
-        Add(new Label { Bounds = new Rectangle(R, 470, 388, 44), Font = Theme.F(8.5f), ForeColor = Theme.Muted, BackColor = Color.Transparent,
-            Text = UI.S("Xem trước giả lập trong trận: phút 12:31, Đời 3, bản đồ nước, đối thủ Persian, đã nâng Chặt gỗ 2 và Bánh xe.",
-                        "Preview simulates a match: 12:31, Age 3, water map, a Persian enemy, Artisanship and Wheel researched.") });
+        Controls.Add(btnReset);
+        msg = new InfoBar(RW) { Location = new Point(R, Top + 402) };
+        Controls.Add(msg);
+        Controls.Add(new Label { Bounds = new Rectangle(R, size.Height - 52, RW, 44), Font = Theme.F(8.5f), ForeColor = Theme.Text3, BackColor = Theme.Bg,
+            Text = UI.S("Xem trước giả lập một trận: Đời 3, bản đồ nước, đối thủ Persian, đã nâng Chặt gỗ 2 và Bánh xe.",
+                        "The preview simulates a match: Age 3, water map, a Persian enemy, Artisanship and Wheel researched.") });
 
         // nạp danh sách
-        var fams = new List<string>();
         var installed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var f in FontFamily.Families) installed.Add(f.Name);
-        foreach (var f in Recommended) if (installed.Contains(f)) fams.Add(f);
-        foreach (var f in FontFamily.Families) if (!fams.Contains(f.Name) && !f.Name.StartsWith("@")) fams.Add(f.Name);
-        cbFont.Items.AddRange(fams.ToArray());
+        foreach (var f in Recommended) if (installed.Contains(f)) cbFont.Items.Add(f);
+        foreach (var f in FontFamily.Families) if (!cbFont.Items.Contains(f.Name) && !f.Name.StartsWith("@")) cbFont.Items.Add(f.Name);
         cbSize.Items.Add(UI.S("Tự động", "Auto")); for (int s = 9; s <= 24; s++) cbSize.Items.Add(s + " px");
-        cbWidth.Items.AddRange(UI.En ? new object[] { "Narrow", "Medium", "Wide" } : new object[] { "Hẹp", "Vừa", "Rộng" });
-        cbCorner.Items.AddRange(UI.En ? new object[] { "Top right", "Top left", "Bottom right", "Bottom left" } : new object[] { "Trên phải", "Trên trái", "Dưới phải", "Dưới trái" });
+        cbWidth.Items.AddRange(UI.En ? new[] { "Narrow", "Medium", "Wide" } : new[] { "Hẹp", "Vừa", "Rộng" });
+        cbCorner.Items.AddRange(UI.En ? new[] { "Top right", "Top left", "Bottom right", "Bottom left" } : new[] { "Trên phải", "Trên trái", "Dưới phải", "Dưới trái" });
         cbHide.Items.Add(UI.S("Không tự ẩn", "Never")); for (int i = 1; i < HideMin.Length; i++) cbHide.Items.Add(UI.S("Sau " + HideMin[i] + " phút", "After " + HideMin[i] + " min"));
         cbPalette.Items.AddRange(Cfg.PaletteName); cbPalette.Items.Add(UI.S("Tùy chọn", "Custom"));
-        foreach (var cb in new[] { cbA2, cbA3, cbA4 }) foreach (var m in AgeMins) cb.Items.Add(m == 0 ? UI.S("tắt", "off") : m.ToString());
-        cbLang.Items.AddRange(new object[] { "Tiếng Việt", "English" });
+        cbLang.Items.AddRange(new[] { "Tiếng Việt", "English" });
         foreach (var cb in cbKey) foreach (var k in Cfg.KeyOpts) cb.Items.Add("F" + k);
 
         EventHandler ch = delegate { if (!loading) Read(); };
-        foreach (var c in new ComboBox[] { cbFont, cbSize, cbCorner, cbHide, cbWidth, cbA2, cbA3, cbA4, cbLang }) c.SelectedIndexChanged += ch;
+        foreach (var c in new[] { cbFont, cbSize, cbCorner, cbHide, cbWidth, cbLang }) c.SelectedIndexChanged += ch;
         foreach (var c in cbKey) c.SelectedIndexChanged += ch;
-        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tClock, tHideDone, tEnemy, tMap }) t.Changed += ch;
+        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tHideDone, tEnemy, tMap }) t.Changed += ch;
         foreach (var s in sw) s.Changed += delegate { if (!loading) { Read(); loading = true; cbPalette.SelectedIndex = PalIndex(); loading = false; } };
         cbPalette.SelectedIndexChanged += delegate {
             if (loading || cbPalette.SelectedIndex >= Cfg.PaletteName.Length) return;
@@ -651,10 +529,12 @@ class SettingsPage : Panel
         SetMode(0);
     }
 
+    public void OpenFontList() { cbFont.Open(); }   // dùng khi chụp ảnh kiểm tra
+
     public void SetMode(int m)
     {
-        foreach (var c in look) c.Visible = m == 0;
-        foreach (var c in feat) c.Visible = m == 1;
+        look.Visible = m == 0; feat.Visible = m == 1;
+        title.Text = m == 0 ? UI.S("Tùy chỉnh", "Appearance") : UI.S("Tính năng", "Features");
     }
 
     int PalIndex() { int m = cfg.MatchPalette(); return m < 0 ? Cfg.PaletteName.Length : m; }
@@ -682,14 +562,13 @@ class SettingsPage : Panel
         int keep = cbCiv.SelectedIndex;
         cbCiv.Items.Clear();
         foreach (var c in Doc(Cfg.LevelFile(cfg.Lang, 1))) cbCiv.Items.Add(c.Title);
-        if (keep >= 0 && keep < cbCiv.Items.Count) cbCiv.SelectedIndex = keep;
-        else if (cbCiv.Items.Count > 0) cbCiv.SelectedIndex = 0;
+        cbCiv.SelectedIndex = keep >= 0 && keep < cbCiv.Items.Count ? keep : cbCiv.Items.Count > 0 ? 0 : -1;
+        cbCiv.Invalidate();
         loading = false;
         Fill();
         bool ok = Mod.IsGameDir(dir);
-        btnSave.Enabled = ok; btnSave.Invalidate();
-        msg.ForeColor = ok ? Theme.Muted : Theme.Red;
-        msg.Text = ok ? "" : UI.S("Chưa có thư mục game. Hãy chọn ở tab CÀI MOD trước.", "No game folder yet. Pick it on the INSTALL tab first.");
+        btnSave.Enabled = ok;
+        if (ok) msg.Show(0, ""); else msg.Show(2, UI.S("Chưa có thư mục game. Hãy chọn ở trang Cài mod trước.", "No game folder yet. Pick it on the Install page first."));
     }
 
     static int Nearest(int[] arr, int v)
@@ -714,10 +593,8 @@ class SettingsPage : Panel
         tF4.On = cfg.AutoF4 != 0; tF11.On = cfg.AutoF11 != 0;
         sw[0].Color = cfg.CTitle; sw[1].Color = cfg.CTrait; sw[2].Color = cfg.CHead; sw[3].Color = cfg.CUnit; sw[4].Color = cfg.CText;
         cbPalette.SelectedIndex = PalIndex();
-        tOnlyAge.On = cfg.OnlyAge != 0; tClock.On = cfg.Clock != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0;
-        cbA2.SelectedIndex = Nearest(AgeMins, cfg.Age2); cbA3.SelectedIndex = Nearest(AgeMins, cfg.Age3); cbA4.SelectedIndex = Nearest(AgeMins, cfg.Age4);
+        tOnlyAge.On = cfg.OnlyAge != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0;
         cbLang.SelectedIndex = cfg.Lang;
-        foreach (var c in new Control[] { cbA2, cbA3, cbA4 }) c.Enabled = cfg.Clock != 0;
         int[] keys = { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
         for (int i = 0; i < 4; i++) cbKey[i].SelectedIndex = Math.Max(0, Array.IndexOf(Cfg.KeyOpts, keys[i]));
         loading = false;
@@ -726,7 +603,7 @@ class SettingsPage : Panel
 
     void Read()
     {
-        cfg.FontName = (string)cbFont.SelectedItem ?? "Arial";
+        cfg.FontName = cbFont.SelectedItem ?? "Arial";
         cfg.Font = cbSize.SelectedIndex <= 0 ? 0 : cbSize.SelectedIndex + 8;
         cfg.Width = Widths[Math.Max(0, cbWidth.SelectedIndex)];
         cfg.Corner = CornerOf[Math.Max(0, cbCorner.SelectedIndex)];
@@ -734,19 +611,16 @@ class SettingsPage : Panel
         cfg.Bold = tBold.On ? 1 : 0; cfg.Outline = tOutline.On ? 1 : 0; cfg.ShowTraits = tTraits.On ? 1 : 0; cfg.ShowUpg = tUpg.On ? 1 : 0;
         cfg.AutoF4 = tF4.On ? 1 : 0; cfg.AutoF11 = tF11.On ? 1 : 0;
         cfg.CTitle = sw[0].Color; cfg.CTrait = sw[1].Color; cfg.CHead = sw[2].Color; cfg.CUnit = sw[3].Color; cfg.CText = sw[4].Color;
-        cfg.OnlyAge = tOnlyAge.On ? 1 : 0; cfg.Clock = tClock.On ? 1 : 0; cfg.HideDone = tHideDone.On ? 1 : 0;
-        cfg.EnemyInfo = tEnemy.On ? 1 : 0; cfg.MapTips = tMap.On ? 1 : 0;
-        cfg.Age2 = AgeMins[Math.Max(0, cbA2.SelectedIndex)]; cfg.Age3 = AgeMins[Math.Max(0, cbA3.SelectedIndex)]; cfg.Age4 = AgeMins[Math.Max(0, cbA4.SelectedIndex)];
+        cfg.OnlyAge = tOnlyAge.On ? 1 : 0; cfg.HideDone = tHideDone.On ? 1 : 0; cfg.EnemyInfo = tEnemy.On ? 1 : 0; cfg.MapTips = tMap.On ? 1 : 0;
         cfg.Lang = Math.Max(0, cbLang.SelectedIndex);
         cfg.KeyHome = Cfg.KeyOpts[Math.Max(0, cbKey[0].SelectedIndex)]; cfg.KeyToggle = Cfg.KeyOpts[Math.Max(0, cbKey[1].SelectedIndex)];
         cfg.KeyCiv = Cfg.KeyOpts[Math.Max(0, cbKey[2].SelectedIndex)]; cfg.KeyCorner = Cfg.KeyOpts[Math.Max(0, cbKey[3].SelectedIndex)];
-        foreach (var c in new Control[] { cbA2, cbA3, cbA4 }) c.Enabled = tClock.On;
         Sync();
     }
 
     void Sync()
     {
-        for (int i = 0; i < 3; i++) { levels[i].Selected = cfg.Level == i; levels[i].Invalidate(); }
+        levels.Selected = cfg.Level;
         UpdatePreview();
     }
 
@@ -770,15 +644,14 @@ class SettingsPage : Panel
             if (!Mod.IsGameDir(d)) throw new Exception(UI.S("Chưa có thư mục game.", "No game folder."));
             Read();
             var ks = new HashSet<int> { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
-            if (ks.Count < 4) throw new Exception(UI.S("Mỗi phím tắt phải là một phím khác nhau (tab TÍNH NĂNG).", "Each hotkey must be a different key (FEATURES tab)."));
+            if (ks.Count < 4) throw new Exception(UI.S("Mỗi phím tắt phải là một phím khác nhau (trang Tính năng).", "Each hotkey must be a different key (Features page)."));
             cfg.Save(d);
-            msg.ForeColor = Theme.Green;
-            msg.Text = Mod.GameRunning()
+            msg.Show(1, Mod.GameRunning()
                 ? UI.S("Đã lưu. Game đang mở: mod sẽ tự áp dụng trong khoảng 1 giây.", "Saved. The game is running: the mod applies it within about 1 second.")
                 : (Mod.IsInstalled(d) ? UI.S("Đã lưu. Áp dụng khi bạn mở game.", "Saved. Applies when you start the game.")
-                                      : UI.S("Đã lưu. Hãy cài mod ở tab CÀI MOD để dùng.", "Saved. Install the mod on the INSTALL tab to use it."));
+                                      : UI.S("Đã lưu. Hãy cài mod ở trang Cài mod để dùng.", "Saved. Install the mod on the Install page to use it.")));
         } catch (Exception ex) {
-            msg.ForeColor = Theme.Red; msg.Text = UI.S("Lỗi: ", "Error: ") + ex.Message;
+            msg.Show(3, ex.Message);
         }
     }
 }

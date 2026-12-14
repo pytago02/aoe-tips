@@ -161,16 +161,6 @@ static int cur_age(void) // 1..4, 0 nếu không đọc được
     int a = (int)(f + 0.5f);
     return a >= 1 && a <= 4 ? a : 0;
 }
-static int game_seconds(void) // -1 nếu không đọc được
-{
-#ifdef TIPS_TEST
-    return 12 * 60 + 31;
-#endif
-    int ok = 1;
-    uint32_t game = rd32(ADDR_GAME, &ok), world = ok && game ? rd32(game + 0x3f4, &ok) : 0;
-    uint32_t ms = world ? rd32(world + 4, &ok) : 0;
-    return ok && world ? (int)(ms / 1000) : -1;
-}
 static int map_type(void) // 0..8, -1 nếu không rõ
 {
 #ifdef TIPS_TEST
@@ -255,8 +245,6 @@ static volatile DWORD g_levelFlash;      // hiện tên cấp độ ở dòng ti
 static int g_onlyAge = 1;          // chỉ hiện mục của đời đang chơi (hoặc đời sắp tới)
 static int g_enemyInfo = 1;        // hiện dân tộc đối thủ + cách đối phó
 static int g_hideDone = 1;         // ẩn nâng cấp đã nghiên cứu
-static int g_clock = 1;            // đồng hồ trận + nhắc lên đời
-static int g_ageMin[5] = {0, 0, 6, 15, 28}; // mốc phút nên lên đời 2/3/4
 static int g_mapTips = 1;          // mục "Bản đồ nước": bật = hiện khi bản đồ có nhiều nước, tắt = không hiện
 static int g_lang;                 // 0 tiếng Việt, 1 English
 static int g_keyHome = VK_F6, g_keyToggle = VK_F7, g_keyCiv = VK_F8, g_keyCorner = VK_F9;
@@ -413,10 +401,6 @@ static void load_cfg(void)
         else if (!strcmp(k, "only_current_age")) g_onlyAge = n != 0;
         else if (!strcmp(k, "enemy_info")) g_enemyInfo = n != 0;
         else if (!strcmp(k, "hide_done_upgrades")) g_hideDone = n != 0;
-        else if (!strcmp(k, "clock")) g_clock = n != 0;
-        else if (!strcmp(k, "age2_min")) g_ageMin[2] = clampi(n, 0, 99);
-        else if (!strcmp(k, "age3_min")) g_ageMin[3] = clampi(n, 0, 99);
-        else if (!strcmp(k, "age4_min")) g_ageMin[4] = clampi(n, 0, 99);
         else if (!strcmp(k, "map_tips")) g_mapTips = n != 0;
         else if (!strcmp(k, "lang")) g_lang = !_stricmp(v, "en");
         else if (!strcmp(k, "key_home")) g_keyHome = parse_key(v, g_keyHome);
@@ -444,9 +428,9 @@ static void save_cfg(void)
     if (!f) return;
     put_color(f, "color_title", g_cTitle); put_color(f, "color_trait", g_cTrait); put_color(f, "color_head", g_cHead);
     put_color(f, "color_unit", g_cUnit); put_color(f, "color_text", g_cText);
-    fprintf(f, "only_current_age=%d\r\nenemy_info=%d\r\nhide_done_upgrades=%d\r\nclock=%d\r\nage2_min=%d\r\nage3_min=%d\r\nage4_min=%d\r\n"
+    fprintf(f, "only_current_age=%d\r\nenemy_info=%d\r\nhide_done_upgrades=%d\r\n"
                "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\n",
-            g_onlyAge, g_enemyInfo, g_hideDone, g_clock, g_ageMin[2], g_ageMin[3], g_ageMin[4], g_mapTips, g_lang ? "en" : "vi",
+            g_onlyAge, g_enemyInfo, g_hideDone, g_mapTips, g_lang ? "en" : "vi",
             g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1);
     fclose(f);
 }
@@ -585,23 +569,6 @@ static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
     } else ADD(c->title, g_cTitle, 1);
 
     int age = g_manual ? 0 : cur_age();      // xem dân khác thì không lọc theo đời
-    // đồng hồ + nhắc lên đời
-    if (g_clock && !g_manual) {
-        int sec = game_seconds();
-        if (sec >= 0) {
-            wchar_t *b = dyn(); COLORREF col = g_cText;
-            int nextAge = age >= 1 && age < 4 ? age + 1 : 0, target = nextAge ? g_ageMin[nextAge] : 0;
-            if (nextAge && target > 0) {
-                int late = sec >= target * 60;
-                swprintf(b, 1024, late ? TR(L"%d:%02d · Đời %d · đã trễ mốc lên đời %d (%d:00)", L"%d:%02d · Age %d · late for age %d (%d:00)")
-                                       : TR(L"%d:%02d · Đời %d · nên lên đời %d trước %d:00", L"%d:%02d · Age %d · aim for age %d by %d:00"),
-                         sec / 60, sec % 60, age, nextAge, target);
-                if (late) col = C_RED;
-            } else if (age) swprintf(b, 1024, TR(L"%d:%02d · Đời %d", L"%d:%02d · Age %d"), sec / 60, sec % 60, age);
-            else swprintf(b, 1024, L"%d:%02d", sec / 60, sec % 60);
-            ADD(b, col, g_bold);
-        }
-    }
     if (g_showTraits) for (int i = 0; i < c->general.n; i++) ADD(c->general.text[i], g_cTrait, g_bold);
 
     // chọn mục theo đời: mục của đời hiện tại, nếu chưa tới thì mục sắp tới gần nhất
@@ -1316,7 +1283,6 @@ static DWORD WINAPI key_thread(void *arg)
             unsigned h = 2166136261u;
 #define MIX(v) (h = (h ^ (unsigned)(v)) * 16777619u)
             MIX(cur_age()); MIX(g_mapTips ? is_water_map(map_type()) : 0);
-            if (g_clock) MIX(game_seconds());
             if (g_hideDone) for (size_t u = 0; u < sizeof UPG / sizeof UPG[0]; u++) MIX(tech_done(UPG[u].id));
             if (g_enemyInfo) { Enemy e[8]; int ne = enemies(e, 8); MIX(ne); for (int q = 0; q < ne; q++) MIX(e[q].civ); }
 #undef MIX

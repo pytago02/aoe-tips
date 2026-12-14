@@ -3,7 +3,6 @@
 Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý ngay trong trận, ở một góc màn hình:
 
 - Dân tộc bạn đang chơi (mod tự nhận ra) và đặc điểm của dân đó
-- Đồng hồ trận và mốc nên lên đời tiếp theo (trễ mốc thì chữ đỏ)
 - Quân nên đánh ở **đời hiện tại** (tên quân theo cách gọi của cộng đồng: cung R, sọc đơn, Y, phù thủy...)
 - Nên nâng cấp gì, ở nhà nào (BM, BC, BS, BP...). Nâng cấp đã nghiên cứu tự biến mất
 - **Đối thủ** là dân gì và cách đánh với họ
@@ -30,11 +29,15 @@ Tips chỉ hiện trong trận.
 
 Muốn gỡ mod: thoát game, chạy lại bộ cài và bấm **Gỡ mod**.
 
-| Tab Cài mod | Tab Tùy chỉnh | Tab Tính năng |
-|---|---|---|
-| ![Bộ cài - tab Cài mod](docs/images/installer-install.png) | ![Bộ cài - tab Tùy chỉnh](docs/images/installer-settings.png) | ![Bộ cài - tab Tính năng](docs/images/installer-features.png) |
+Bộ cài có giao diện kiểu Windows 11, tự theo chế độ sáng/tối và màu nhấn của Windows.
 
-Tab **TÙY CHỈNH** gồm:
+| Trang Cài mod | Trang Tùy chỉnh |
+|---|---|
+| ![Bộ cài - trang Cài mod](docs/images/installer-install.png) | ![Bộ cài - trang Tùy chỉnh](docs/images/installer-settings.png) |
+| **Trang Tính năng** | **Trang Hướng dẫn** |
+| ![Bộ cài - trang Tính năng](docs/images/installer-features.png) | ![Bộ cài - trang Hướng dẫn](docs/images/installer-guide.png) |
+
+Trang **Tùy chỉnh** gồm:
 
 | Nhóm | Tùy chọn |
 |---|---|
@@ -44,21 +47,20 @@ Tab **TÙY CHỈNH** gồm:
 | Hiển thị | Góc màn hình, tự ẩn sau N phút, ẩn/hiện dòng đặc điểm và dòng nâng cấp |
 | Phím game | Tự bật F4 / F11 khi vào trận |
 
-Tab **TÍNH NĂNG** (mỗi mục đều bật/tắt được):
+Trang **Tính năng** (mỗi mục đều bật/tắt được):
 
 | Tính năng | Mô tả |
 |---|---|
 | Chỉ hiện đời hiện tại | Đang Đời 3 thì chỉ hiện mục Đời 3; chưa tới đời có tips thì hiện mục sắp tới |
-| Đồng hồ + nhắc lên đời | Thời gian trận và mốc phút nên lên đời 2/3/4 (đổi được) |
 | Ẩn nâng cấp đã làm | Mod đọc cây công nghệ trong game, nâng cấp đã nghiên cứu thì bỏ khỏi dòng nâng cấp |
 | Thông tin đối thủ | Tên, dân tộc của từng đối thủ và cách đánh với dân đó |
 | Mẹo bản đồ nước | Mục "Bản đồ nước" chỉ hiện khi bản đồ có nhiều nước |
 | Ngôn ngữ của tips | Tiếng Việt hoặc English |
 | Phím tắt | Chọn phím cho từng việc trong F1, F2, F6–F9, F12 |
 
-Tab **CÀI MOD** còn có các nút mở thư mục game, sửa nội dung tips bằng Notepad, xem log của mod và kiểm tra bản mới. Bộ cài tự hỏi GitHub khi mở xem có bản mới không (tắt được). Nút **VI | EN** trên cùng đổi ngôn ngữ giao diện.
+Trang **Cài mod** còn có các nút mở thư mục game, sửa nội dung tips bằng Notepad, xem log của mod và kiểm tra bản mới. Bộ cài tự hỏi GitHub khi mở xem có bản mới không (tắt được). Ô **Tiếng Việt | English** ở góc dưới bên trái đổi ngôn ngữ giao diện.
 
-## Phím tắt trong trận (mặc định, đổi được ở tab Tính năng)
+## Phím tắt trong trận (mặc định, đổi được ở trang Tính năng)
 
 | Phím | Chức năng |
 |---|---|
@@ -77,7 +79,7 @@ Phím Shift dùng chung với phím Đổi góc và phím Dân khác, kể cả 
 | Thư mục | Nội dung |
 |---|---|
 | `mod/` | Mã nguồn mod; nội dung tips 3 cấp độ tiếng Việt (`aoe_tips_nguoimoi.txt`, `aoe_tips.txt`, `aoe_tips_nangcao.txt`) và tiếng Anh (`aoe_tips_en_beginner.txt`, `aoe_tips_en.txt`, `aoe_tips_en_advanced.txt`); cách đánh từng dân khi là đối thủ (`aoe_tips_doithu.txt`, `aoe_tips_en_enemy.txt`); các script cài/cập nhật dùng khi phát triển |
-| `installer/` | Bộ cài giao diện (WinForms, C# 5): `Installer.cs` (cài/gỡ, hướng dẫn, kiểm tra bản mới), `Settings.cs` (tab tùy chỉnh và tính năng) |
+| `installer/` | Bộ cài giao diện (WinForms, C# 5): `Installer.cs` (cài/gỡ, hướng dẫn, kiểm tra bản mới), `Settings.cs` (trang tùy chỉnh và tính năng), `Fluent.cs` (các điều khiển tự vẽ kiểu Windows 11) |
 | `tools/reh.py` | Script hỗ trợ dịch ngược `EMPIRESX.EXE` (pefile + capstone) |
 
 Mod đọc cài đặt từ `aoe_tips.ini` trong thư mục game, và tự nạp lại khi file này hoặc file tips thay đổi.
