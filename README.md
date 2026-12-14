@@ -9,11 +9,33 @@ Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý 
 
 Tips chỉ hiện trong trận.
 
+## Tải về
+
+[![Tải AoE-Tips-Mod-Setup.exe](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-AoE--Tips--Mod--Setup.exe-dea94c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pytago02/aoe-tips/releases/latest/download/AoE-Tips-Mod-Setup.exe)
+
+**[⬇ Tải AoE-Tips-Mod-Setup.exe (bản mới nhất)](https://github.com/pytago02/aoe-tips/releases/latest/download/AoE-Tips-Mod-Setup.exe)**. Các bản cũ có ở trang [Releases](https://github.com/pytago02/aoe-tips/releases).
+
 ## Cài đặt
 
-Tải `AoE-Tips-Mod-Setup.exe` ở mục Releases, chạy file, rồi bấm **CÀI MOD**. Hướng dẫn chi tiết có trong tab *HƯỚNG DẪN* của bộ cài.
+1. Chạy `AoE-Tips-Mod-Setup.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
+   Nếu SmartScreen chặn, bấm **More info**, rồi **Run anyway** (file chưa có chữ ký số).
+2. Kiểm tra ô *Thư mục game*. Bộ cài đã tự tìm thư mục; nếu sai, bấm **Chọn...** và chọn thư mục AoE-HD (thư mục có `EMPIRESX.EXE`).
+3. Bấm **CÀI MOD**, rồi mở game và vào trận.
 
-Phím tắt trong trận: **F7** ẩn/hiện, **F9** đổi góc, **F8 / Shift+F8** xem dân tộc khác, **F6** về dân tộc của bạn.
+Muốn gỡ mod: thoát game, chạy lại bộ cài và bấm **Gỡ mod**.
+
+| Tab Cài đặt | Tab Hướng dẫn |
+|---|---|
+| ![Bộ cài - tab Cài đặt](docs/images/installer-install.png) | ![Bộ cài - tab Hướng dẫn](docs/images/installer-guide.png) |
+
+## Phím tắt trong trận
+
+| Phím | Chức năng |
+|---|---|
+| F7 | Ẩn / hiện tips |
+| F9 | Đổi góc hiển thị |
+| F8 / Shift+F8 | Xem tips dân tộc khác |
+| F6 | Về tips dân tộc của bạn |
 
 ## Cách hoạt động
 
