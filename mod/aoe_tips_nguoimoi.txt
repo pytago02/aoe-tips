@@ -1,198 +1,685 @@
 // =====================================================================
-//  AoE-HD Tips — cấp độ NGƯỜI MỚI (UTF-8). Ngắn gọn, ghi rõ quân ra ở nhà nào.
+//  AoE-HD Tips — cấp độ NGƯỜI MỚI: chia dân từng bước theo luật D3KT (UTF-8). Sửa thoải mái.
 //  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
-//  Tên nhà: BN nhà chính, BM chợ, BC chính phủ, BP đền, BS kho, BB lính, BA cung, BL ngựa, BY học viện, BK công thành.
-//  Nguồn: ego-play.com (Assyrian, Egyptian, Greek, Shang, Minoan, Roman, Palmyran, Carthaginian, Macedonian) + cây công nghệ của bản HD.
+//  Tên nhà = B + phím xây: BE nhà dân, BG kho lương, BS kho chứa, BF ruộng, BB lính, BA cung, BL ngựa,
+//  BM chợ, BC chính phủ, BP đền, BY học viện, BK công thành, BN nhà chính.
+//  Luật D3KT (Đời 3 Không Thành): Hill Country, tài nguyên Default, Conquest, dân số 200.
+//  Cấm móng thành (tường) và chòi (tháp); bo nhà bằng nhà dân vẫn được. Chưa lên xong Đời 3 thì
+//  không được giết dân địch, chỉ được có 1 quân (1 dò hoặc 1 cung T); bấm Đời 3 rồi mới được bơm.
+//  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · Shift+F9 đổi cấp độ
+//  Nguồn: luật D3KT (ego-play.com, aoe.vn); chia dân, ép đời, cách đánh từng dân tộc theo bài cộng đồng
+//  ego-play.com, gametv.vn, aoe.vn (Shang), xarena.vn (Assyrian), vuvangiap.com (bài theo chimsedinang),
+//  mytour.vn (Yamato, Persian), fptshop.com.vn (Macedonian), taimienphi.vn (Egyptian).
 // =====================================================================
 
 # CIV 1 Egyptian
-Mạnh: cung R, sọc đơn trâu máu · phù thủy cải đạo xa.
-Yếu: không có ngựa chém, Horse, bẹt.
+Mạnh: cung R, sọc đơn +33% máu · dân đào vàng nhanh · phù thủy +3 tầm.
+Yếu: không có ngựa chém, Horse; gỗ hay ở xa nhà.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 7 (xây 3 BS dần theo rừng)
+- hươu, voi - 11
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BA (nhà cung)
+Nâng cấp: Chặt gỗ 1 (BM)
+Chưa cần vàng: dồn dân ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây 7-8 ruộng (BF)
+- 3 dân sang vàng
+- xây thêm BA cho đủ 4-5 BA
+Luật: chỉ được có 1 quân: 1 dò (BL) hoặc 1 cung T (BA).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung R (BA) + Sọc đơn (BL)
+!Ra quân: Cung R (4-5 BA)
 Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+Chia dân:
+- ruộng (BF) - 8
+- vàng - 3
+- gỗ - 13
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: thêm vài phù thủy (BP), tầm xa +3, cải đạo quân địch.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Đạp đôi (BL) + Voi tên (BA)
-Mẹo: thêm vài phù thủy (BP) đứng sau để cải đạo quân địch.
+!Ra quân: Voi tên (BA) + Đạp đôi (BL)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme + Tàu đá (Catapult Trireme) → Juggernaught ở đời 4
 
 # CIV 2 Greek
-Mạnh: Y chạy nhanh, đánh trâu · pháo, bẹt lên thần.
-Yếu: gần như không có cung, không có lạc đà.
+Mạnh: Y chạy nhanh +30% · pháo, bẹt lên thần.
+Yếu: Đời 3 chỉ có ngựa chém, Y; không có cung; solo yếu ở D3KT.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 12
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Y (BY) + Ngựa chém (BL)
-Nâng cấp trước: Công 2, Chiêng đồng (BS)
+!Ra quân: Ngựa chém (2 BL) + Y (BY)
+Nâng cấp trước: Công 2 (BS) · Đầu máu (BC)
+Chia dân:
+- vàng - 6
+- gỗ - 12
+- ruộng (BF) - 6
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: giữ BY ở nhà để chống ngựa chém, lạc đà địch.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Y thần (BY) + Bẹt thần (BK)
-Mẹo: Y Greek chạy nhanh, dồn thẳng vào cung địch.
+!Ra quân: Y thần (BY) hoặc Song pháo (BK)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Tàu chạy nhanh +30%: Trireme + Tàu đá → Juggernaught
 
 # CIV 3 Babylonian
-Mạnh: tường, chòi rất trâu · phù thủy hồi nhanh.
-Yếu: không có voi, bẹt; giáp, công không max.
+Mạnh: cung R, cung A, lạc đà · phù thủy hồi phép nhanh.
+Yếu: bonus thành, chòi vô dụng ở D3KT; không có quân nào thật mạnh.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 7 (xây 3 BS dần theo rừng)
+- hươu, voi - 11
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BA (nhà cung)
+Nâng cấp: Chặt gỗ 1 (BM)
+Chưa cần vàng: dồn dân ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây 7-8 ruộng (BF)
+- 3 dân sang vàng
+- xây thêm BA cho đủ 4-5 BA
+Luật: chỉ được có 1 quân: 1 dò (BL) hoặc 1 cung T (BA).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung A (BA) + Phù thủy (BP)
+!Ra quân: Cung R (4-5 BA)
 Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+Chia dân:
+- ruộng (BF) - 8
+- vàng - 3
+- gỗ - 13
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: xây BA thành hàng để bo kín nhà, xin đều cung R.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Z thần (BB) + Đạp đôi (BL)
-Mẹo: xây chòi giữ mỏ vàng, chòi Babylonian rất khó phá.
+!Ra quân: Horse (BA) + Đạp đôi (BL)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
-Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
+Hải quân yếu (không có Trireme): bỏ biển, đánh đất là chính.
 
 # CIV 4 Assyrian
-Mạnh: cung R bắn nhanh nhất game · dân chạy nhanh.
-Yếu: đời 4 yếu, không có voi và cung A.
+Mạnh: cung R bắn nhanh +33% · dân chạy nhanh.
+Yếu: chỉ mạnh ở Đời 3; không có voi, cung A, đầu máu.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 26 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 7 (xây 3 BS dần theo rừng)
+- hươu, voi - 13
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Dân chạy nhanh: câu voi nhớ bấm S (dừng) kẻo voi mất bóng.
+!Đủ 26 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BA (nhà cung)
+Nâng cấp: Chặt gỗ 1 (BM)
+Chưa cần vàng: dồn dân ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây 7-8 ruộng (BF)
+- 3 dân sang vàng
+- xây thêm BA cho đủ 4-5 BA
+Luật: chỉ được có 1 quân: 1 dò (BL) hoặc 1 cung T (BA).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung R (BA) thật nhiều
-Nâng cấp trước: Bánh xe, Chặt gỗ 2 (BM)
+!Ra quân: Cung R (4-5 BA) thật nhiều
+Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+Chia dân:
+- ruộng (BF) - 8
+- vàng - 3
+- gỗ - 15
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: ép thật nhiều cung R, cố kết thúc trận ở Đời 3.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Horse (BA) + Pháo to (BK)
-Mẹo: Assyrian mạnh nhất ở đời 3, dồn cung R đánh sớm.
+!Ra quân: Horse (BA) + Pháo to (BK)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme (không có Tàu đá); cung trên bờ hỗ trợ
 
 # CIV 5 Minoan
-Mạnh: cung A bắn xa nhất · thuyền rẻ, mạnh map nước.
-Yếu: không có cung R, Horse, voi.
+Mạnh: cung A +2 tầm, mạnh nhất Đời 3 · ruộng nhiều thực.
+Yếu: không có cung R, Horse, voi tên, đạp đôi; cung A sợ pháo to.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 7 (xây 3 BS dần theo rừng)
+- hươu, voi - 11
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BA (nhà cung)
+Nâng cấp: Chặt gỗ 1 (BM)
+Chưa cần vàng: dồn dân ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây 7-8 ruộng (BF)
+- 3 dân sang vàng
+- xây thêm BA cho đủ 4-5 BA
+Luật: chỉ được có 1 quân: 1 dò (BL) hoặc 1 cung T (BA).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung A (BA) + Lạc đà (BL)
-Nâng cấp trước: Áo cung 2 (BS) · Chặt gỗ 2 (BM)
+!Ra quân: Cung A (4-5 BA)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+Chia dân:
+- ruộng (BF) - 8
+- vàng - 3
+- gỗ - 13
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: chỉ đánh cung khi nhà kín; nhà hở thì đánh chém.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Y thần (BY) + Cung A (BA)
-Mẹo: cung A bắn xa, đánh rồi lùi; map nước thì ra nhiều thuyền.
+!Ra quân: Song pháo thần (BK) + Y thần (BY)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Tàu rẻ 30%: Trireme + Tàu đá → Juggernaught, đánh nước rất mạnh
 
 # CIV 6 Hittite
-Mạnh: cung bắn đau · pháo rất trâu.
-Yếu: không có cung A, bẹt; phù thủy yếu.
+Mạnh: quân BA +1 công · pháo ×2 máu · quân toàn diện nhất.
+Yếu: không có cung A, quẩy đá; dân bình thường.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 7 (xây 3 BS dần theo rừng)
+- hươu, voi - 11
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BA (nhà cung)
+Nâng cấp: Chặt gỗ 1 (BM)
+Chưa cần vàng: dồn dân ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây 7-8 ruộng (BF)
+- 3 dân sang vàng
+- xây thêm BA cho đủ 4-5 BA
+Luật: chỉ được có 1 quân: 1 dò (BL) hoặc 1 cung T (BA).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung R (BA) + Pháo (BK)
+!Ra quân: Cung R (4-5 BA)
 Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+Chia dân:
+- ruộng (BF) - 8
+- vàng - 3
+- gỗ - 13
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: BA +1 công, đánh cung R là mạnh nhất.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Horse thần (BA) + Pháo thần (BK)
-Mẹo: pháo Hittite rất trâu, dùng để phá nhà và chòi.
+!Ra quân: Horse thần (BA) + Pháo thần (BK)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): tàu chiến +4 tầm giữ biển sớm rồi đánh đất.
 
 # CIV 7 Phoenician
-Mạnh: voi rẻ · nhiều gỗ · mạnh trên biển.
-Yếu: không có Horse, bẹt; công, giáp không max.
+Mạnh: chặt gỗ nhanh · voi thần, voi tên rẻ 25%.
+Yếu: không có quân nào là thế mạnh; voi thần giáp thấp.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 7 (xây 3 BS dần theo rừng)
+- hươu, voi - 11
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Gỗ nhanh: dồn thêm dân ăn thực để ép đời sớm.
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BA (nhà cung)
+Nâng cấp: Chặt gỗ 1 (BM)
+Chưa cần vàng: dồn dân ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây 7-8 ruộng (BF)
+- 3 dân sang vàng
+- xây thêm BA cho đủ 4-5 BA
+Luật: chỉ được có 1 quân: 1 dò (BL) hoặc 1 cung T (BA).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung A (BA) + Cung R (BA)
-Nâng cấp trước: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+!Ra quân: Cung R (5 BA)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+Chia dân:
+- ruộng (BF) - 8
+- vàng - 3
+- gỗ - 13
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: gỗ nhanh nên đánh được 5 BA cung R.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Voi điên (BL) + Voi tên (BA)
-Mẹo: voi rẻ, đời 4 dồn voi.
+!Ra quân: Voi thần (BL) + Voi tên (BA)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Tàu đá bắn nhanh: Trireme + Tàu đá → Juggernaught
 
 # CIV 8 Sumerian
-Mạnh: dân trâu · pháo bắn nhanh.
-Yếu: không có cung A, ngựa chém, bẹt.
+Mạnh: dân 40 máu · pháo thần bắn nhanh 50%.
+Yếu: không có cung A, ngựa chém, voi thần; Horse thần không nâng được.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 12
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Dân 40 máu: dò gặp sư tử ở Đời 1 vẫn sống.
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Pháo (BK) + Sọc đơn (BL)
+!Ra quân: Lạc đà + Sọc đơn (2 BL)
 Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+Chia dân:
+- vàng - 6
+- gỗ - 12
+- ruộng (BF) - 6
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: dân trâu, bị đập dân thì cho dân đánh trả.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Pháo thần (BK) + Đạp đôi (BL)
-Mẹo: dân Sumerian trâu, có thể đánh trả khi bị rush sớm.
+!Ra quân: Pháo thần (BK) + Đạp đôi (BL)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 9 Persian
-Mạnh: voi chạy nhanh, đời 4 rất mạnh.
-Yếu: không có Y, cung R, Bánh xe.
+Mạnh: dân săn nhanh +30% → lên Đời 3 nhanh nhất · voi thần chạy nhanh.
+Yếu: không có BY (Y), Bánh xe; ruộng kém; phụ thuộc vàng.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 22 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 10
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Săn nhanh: ưu tiên hươu, voi hơn ăn quả.
+!Đủ 22 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung A (BA) + Ngựa chém (BL)
-Nâng cấp trước: Áo cung 2 (BS) · Đầu máu (BC)
+!Ra quân: Ngựa chém + Lạc đà (2 BL)
+Nâng cấp trước: Áo ngựa 2 (BS) · Đầu máu (BC)
+Chia dân:
+- vàng - 6
+- gỗ - 11
+- ruộng (BF) - 5
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: lên đời sớm thì đánh ngay, đừng để trận kéo dài.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Voi điên (BL) + Voi tên (BA)
-Mẹo: voi Persian chạy nhanh, đời 4 dồn voi.
+!Ra quân: Voi thần (BL) + Horse thần (BA)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 10 Shang
-Mạnh: dân rẻ, kinh tế mạnh, nhiều loại quân.
-Yếu: không có quân nào thật mạnh, không có voi.
+Mạnh: dân rẻ (35 thực) → ép đời nhanh, kinh tế mạnh.
+Yếu: không có voi; không có Tên lửa, Bắn chặn.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 25 dân:
+- quả - 4 (2 dân xây BG sát bãi quả)
+- gỗ - 7 (xây 3 BS dần theo rừng)
+- hươu, voi - 14
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Dân rẻ: ăn voi, hươu trước; xây BS (gỗ) trước BG.
+!Đủ 25 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BA (nhà cung)
+Nâng cấp: Chặt gỗ 1 (BM)
+Chưa cần vàng: dồn dân ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây 7-8 ruộng (BF)
+- 3 dân sang vàng
+- xây thêm BA cho đủ 4-5 BA
+Luật: chỉ được có 1 quân: 1 dò (BL) hoặc 1 cung T (BA).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Cung R (BA) + Sọc đơn (BL)
-Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+!Ra quân: Cung R (4-5 BA)
+Nâng cấp trước: Chặt gỗ 2 (BM) · Đầu máu (BC)
+Chia dân:
+- ruộng (BF) - 8
+- vàng - 3
+- gỗ - 14
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: BC xây khi có 120 vàng để nâng Đầu máu.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Đạp đôi (BL) + Horse thần (BA)
-Mẹo: dân rẻ, xin dân liên tục để lên đời nhanh.
+!Ra quân: Đạp đôi (BL) + Horse (BA)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
-Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
+Hải quân yếu (không có Trireme): bỏ biển, đánh đất là chính.
 
 # CIV 11 Yamato
-Mạnh: ngựa và Horse rẻ, chạy nhanh.
-Yếu: không có cung R, voi, pháo to.
+Mạnh: ngựa, Horse, dò rẻ 25% · dân chạy nhanh.
+Yếu: phụ thuộc vàng; không có cung R, voi, đạp đôi.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 12
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Dân chạy nhanh: câu voi nhớ bấm S (dừng) kẻo voi mất bóng.
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Ngựa chém (BL) + Cung A (BA)
-Nâng cấp trước: Đầu máu (BC) · Áo ngựa 2 (BS)
+!Ra quân: Ngựa chém (2-3 BL)
+Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+Chia dân:
+- vàng - 6
+- gỗ - 12
+- ruộng (BF) - 6
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: ngựa rẻ, có thể xây 3 BL đánh dồn ngay đầu Đời 3.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Horse thần (BA) + Chém thần (BL)
-Mẹo: ngựa rẻ, đánh rồi chạy, giết dân địch.
+!Ra quân: Horse thần (BA) + Y thần (BY)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Tàu +30% máu: Trireme + Tàu đá → Juggernaught
 
 # CIV 12 Choson
-Mạnh: Z thần rất trâu · phù thủy rẻ.
-Yếu: không có cung R, voi, pháo to.
+Mạnh: phù thủy rẻ · Z thần rất trâu ở Đời 4.
+Yếu: yếu ở Random D3KT; không có lạc đà, cung R, Đầu máu.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 12
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Z (BB) + Phù thủy (BP)
-Nâng cấp trước: Công 2 (BS) · Logistic (BC)
+!Ra quân: Ngựa chém (2 BL) + Phù thủy (BP)
+Nâng cấp trước: Áo ngựa 2 (BS) · Huyền bí (BP)
+Chia dân:
+- vàng - 6
+- gỗ - 12
+- ruộng (BF) - 6
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: Z thần Choson là quân mạnh nhất, cố lên Đời 4.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Z thần (BB) + Bẹt thần (BK)
-Mẹo: Z thần Choson là quân mạnh nhất của dân này.
+!Ra quân: Z thần (BB) + Horse (BA)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 13 Roman
-Mạnh: nhà rẻ, chòi rẻ · Z chém nhanh.
-Yếu: ít cung, không có lạc đà, voi.
+Mạnh: nhà rẻ 15% · Z chém nhanh · đạp đôi full nâng cấp.
+Yếu: ít cung; không có lạc đà, voi; sọc thua lạc đà.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 12
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Nhà rẻ 15%: có thể xây 3 BE sớm.
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Sọc đơn (BL) + Ngựa chém (BL)
+!Ra quân: Ngựa chém (2 BL)
 Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+Chia dân:
+- vàng - 6
+- gỗ - 12
+- ruộng (BF) - 6
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: nhà rẻ, xây đủ 2 BL ra quân nhanh.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Đạp đôi (BL) + Z thần (BB)
-Mẹo: chòi Roman rẻ, xây chòi giữ mỏ vàng.
+!Ra quân: Đạp đôi (BL) + Z thần (BB)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 14 Carthaginian
-Mạnh: Y và voi rất trâu · mạnh trên biển.
-Yếu: không có cung R, pháo to; công, giáp không max.
+Mạnh: voi thần, Y thần +25% máu · đầu máu.
+Yếu: Đời 3 chỉ có lạc đà, cung A 1 áo; phụ thuộc vàng.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 12
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Y (BY) + Lạc đà (BL)
-Nâng cấp trước: Chiêng đồng (BS) · Đầu máu (BC)
+!Ra quân: Lạc đà (2 BL) + Y (BY)
+Nâng cấp trước: Áo ngựa 2 (BS) · Đầu máu (BC)
+Chia dân:
+- vàng - 6
+- gỗ - 12
+- ruộng (BF) - 6
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: xây BP để chống Greek, Persian.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Y thần (BY) + Voi điên (BL)
-Mẹo: Y và voi Carthaginian trâu hơn bình thường, đánh trực diện.
+!Ra quân: Voi thần (BL) + Y thần (BY)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme; tàu vận tải nhanh, đổ quân sang đảo địch
 
 # CIV 15 Palmyran
-Mạnh: dân làm việc nhanh · lạc đà chạy nhanh.
-Yếu: dân đắt (75 thịt); thiếu Công 3.
+Mạnh: dân làm nhanh 25%, +1 giáp · lạc đà nhanh 25%.
+Yếu: dân đắt (75 thực); map nghèo rất khó lên đời.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 20 dân:
+- quả - 5 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 9
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Dân đắt nhưng làm nhanh: ít dân hơn vẫn đủ lên đời.
+!Đủ 20 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 3-4 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Lạc đà (BL) + Cung R (BA)
+!Ra quân: Lạc đà (2 BL)
 Nâng cấp trước: Bánh xe (BM) · Đầu máu (BC)
+Chia dân:
+- vàng - 5
+- gỗ - 10
+- ruộng (BF) - 5
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: 5 ruộng là đủ, mỗi ruộng cho 2 dân làm chung.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Đạp đôi (BL) + Horse thần (BA)
-Mẹo: dân đắt nhưng làm nhanh, giữ dân an toàn.
+!Ra quân: Horse thần (BA) + Đạp đôi (BL)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 16 Macedonian
-Mạnh: Y chịu tên tốt · nhìn xa · pháo rẻ.
-Yếu: không có phù thủy, Bánh xe, cung R.
+Mạnh: Y +2 giáp chống tên · nhìn xa · pháo rẻ 50%.
+Yếu: không có phù thủy, Bánh xe, lạc đà; không bonus ép đời.
+## Đời 1:
+!Nhà chính (BN) xin dân liên tục, đừng để nghỉ
+2 dân đầu xây BE (nhà dân), rồi ra ăn quả
+Chia 24 dân:
+- quả - 6 (2 dân xây BG sát bãi quả)
+- gỗ - 6 (xây 2 BS dần theo rừng)
+- hươu, voi - 12
+Dân còn thiếu 2 chỗ (vd 14/16) thì cho 1 dân đi xây BE
+Nhìn xa: dễ thấy quả, hươu, voi quanh nhà.
+!Đủ 24 dân + 500 thực → bấm lên Đời 2
+Đang lên Đời 2: xây BB (nhà lính)
+Luật: Đời 1 không được đánh nhau, không xây thành, chòi.
+## Đời 2:
+!Lên xong: xây BM (chợ) + BL (nhà ngựa)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
+!Đủ 800 thực → bấm lên Đời 3 ngay
+Bấm Đời 3 xong:
+- xây thêm BL cho đủ 2 BL
+- dân hết đồ ăn thì làm ruộng (BF)
+Luật: chỉ được có 1 quân: 1 dò (BL).
+Dùng nó để dò map, KHÔNG được giết dân địch.
 ## Đời 3:
-!Y (BY) + Ngựa chém (BL)
+!Ra quân: Ngựa chém (2 BL) + Y (BY)
 Nâng cấp trước: Chiêng đồng, Công 2 (BS)
+Chia dân:
+- vàng - 6
+- gỗ - 12
+- ruộng (BF) - 6
+Xin thêm dân, nhớ xây BE
+Luật: lên xong Đời 3 mới được đánh và giết dân địch.
+Mẹo: gặp địch đánh nhiều cung (Egyptian, Phoenician) → xây BY, ra Y.
+Muốn lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
 ## Đời 4:
-!Y thần (BY) + Chém thần (BL)
-Mẹo: Y Macedonian chịu tên tốt, dồn Y đánh cung địch.
+!Ra quân: Y thần (BY) + Ngựa chém (BL)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
 ## Bản đồ nước:
 !Trireme + Tàu đá (không có Juggernaught)

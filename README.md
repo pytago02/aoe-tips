@@ -7,7 +7,7 @@ Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý 
 - Nên nâng cấp gì, ở nhà nào (BM, BC, BS, BP...). Nâng cấp đã nghiên cứu tự biến mất
 - **Đối thủ** là dân gì và cách đánh với họ
 - Mẹo riêng khi chơi **bản đồ nước** (đảo, ven biển, Địa Trung Hải...)
-- 3 cấp độ hướng dẫn: **Người mới** (ngắn gọn, ghi rõ nhà ra quân), **Cơ bản**, **Nâng cao** (thêm đời 2 và cách khắc chế)
+- Tips tiếng Việt theo luật **D3KT** (Đời 3 Không Thành) chuẩn Việt Nam, lấy từ bài chia sẻ của cộng đồng (ego-play, GameTV, aoe.vn, xArena...), 3 cấp độ: **Người mới** (chia dân từng bước, ghi rõ nhà ra quân), **Cơ bản** (bài ép đời, quân và nâng cấp từng đời), **Nâng cao** (mốc giờ ép đời, tranh đồ ăn, chiến thuật và khắc chế)
 - Nội dung tips bằng **tiếng Việt hoặc tiếng Anh**; bộ cài cũng có giao diện tiếng Anh
 - Nội dung lấy chủ yếu từ [ego-play.com](https://ego-play.com) và cây công nghệ của bản HD
 - Tự bật F4 và F11 của game khi vào trận

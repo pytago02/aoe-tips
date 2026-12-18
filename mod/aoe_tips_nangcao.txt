@@ -1,279 +1,550 @@
 // =====================================================================
-//  AoE-HD Tips — cấp độ NÂNG CAO: thêm đời 2 và khắc chế (UTF-8). Sửa thoải mái.
+//  AoE-HD Tips — cấp độ NÂNG CAO: ép đời, tranh đồ ăn, chiến thuật và khắc chế (UTF-8). Sửa thoải mái.
 //  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
-//  Tên nhà = B + phím xây: BN nhà chính, BM chợ, BC chính phủ, BP đền, BS kho, BB lính, BA cung, BL ngựa, BY học viện, BK công thành.
-//  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · F9 đổi góc
-//  Nguồn: ego-play.com (Assyrian, Egyptian, Greek, Shang, Minoan, Roman, Palmyran, Carthaginian, Macedonian) + cây công nghệ của bản HD.
+//  Tên nhà = B + phím xây: BE nhà dân, BG kho lương, BS kho chứa, BF ruộng, BB lính, BA cung, BL ngựa,
+//  BM chợ, BC chính phủ, BP đền, BY học viện, BK công thành, BN nhà chính.
+//  Luật D3KT (Đời 3 Không Thành): Hill Country, tài nguyên Default, Conquest, dân số 200.
+//  Cấm móng thành (tường) và chòi (tháp); bo nhà bằng nhà dân vẫn được. Chưa lên xong Đời 3 thì
+//  không được giết dân địch, chỉ được có 1 quân (1 dò hoặc 1 cung T); bấm Đời 3 rồi mới được bơm.
+//  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · Shift+F9 đổi cấp độ
+//  Nguồn: luật D3KT (ego-play.com, aoe.vn); chia dân, ép đời, cách đánh từng dân tộc theo bài cộng đồng
+//  ego-play.com, gametv.vn, aoe.vn (Shang), xarena.vn (Assyrian), vuvangiap.com (bài theo chimsedinang),
+//  mytour.vn (Yamato, Persian), fptshop.com.vn (Macedonian), taimienphi.vn (Egyptian).
 // =====================================================================
 
 # CIV 1 Egyptian
-Đặc điểm: Cung R & sọc đơn +33% máu · phù thủy +3 tầm · đào vàng nhanh.
-Điểm yếu: Không có ngựa chém, Horse, bẹt, pháo to · Y, Z không lên cấp cao · map sa mạc dễ thiếu gỗ.
+Đặc điểm: Cung R (93 máu), sọc đơn +33% máu · dân đào vàng nhanh · phù thủy +3 tầm.
+Điểm yếu: Không có ngựa chém, Horse, pháo to · voi không lên thần · gỗ hay ở xa nhà (map sa mạc).
+## Đời 1:
+!Ép đời đánh cung: 24 hoặc 27 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Cung T + quẩy đá giữ nhà, gom gỗ để lên đời 3 sớm
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BA ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh lạc đà (chém): 22-25 dân, 2 BL; vàng nhanh nên Đời 2 chỉ 3-4 dân vàng
+1 quân duy nhất: 1 dò (BL) hoặc 1 cung T (BA). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Chặt gỗ 1 (BM)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung R + Sọc đơn + Phù thủy
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo cung 2 (BS) · Huyền bí (BP)
-Cẩn thận: lạc đà khắc sọc đơn, cung R → phù thủy cải đạo lạc đà, cung R bắn từ xa.
+!Cung R (4-5 BA) + Phù thủy
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: Hittite, Palmyran là kèo khó nhất của Egyptian.
 ## Đời 4:
-!Đạp đôi + Voi tên + Phù thủy
-Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Tên lửa (BC) · Cuồng tín (BP)
-Cẩn thận: bẹt thần bắn voi tên, đạp đôi rất đau → đạp đôi lao thẳng vào bẹt.
+!Voi tên + Đạp đôi
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo cung 3 (BS) · Chặt gỗ 3 (BM)
+Cẩn thận: voi húc không lên thần → dùng voi tên, đạp đôi đánh chính.
 ## Bản đồ nước:
 !Trireme + Tàu đá (Catapult Trireme) → Juggernaught ở đời 4
 
 # CIV 2 Greek
-Đặc điểm: Y (xọc xiên) chạy nhanh +30% · tàu chiến nhanh +30%.
-Điểm yếu: BA chỉ có cung T (không cung A, cung R, Horse) · không lạc đà, voi, sọc đơn · thiếu Công 3.
+Đặc điểm: Y (xọc xiên) chạy nhanh +30% · Y thần, pháo, bẹt lên thần · tàu nhanh +30%.
+Điểm yếu: Đời 3 chỉ có ngựa chém (BL) hoặc Y (BY) · BA chỉ có cung T · không voi, cung A, cung R, Horse · yếu nhất ở Random D3KT.
+## Đời 1:
+!Ép đời đánh chém: 24-28 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Quẩy đá + cung T giữ nhà, lên đời 3 sớm để ra Y
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh Y: 2 dân xây BY sát nhà địch, Y chạy nhanh phá nhà
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Y + Ngựa chém + Pháo
+!Ngựa chém (2 BL) + Y
 Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
-Cẩn thận: cung và phù thủy khắc Y → ngựa chém đuổi cung, đập phù thủy.
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: solo Greek rất yếu → đánh team, đứng trong cánh.
 ## Đời 4:
-!Y thần + Bẹt thần + Pháo thần
+!Y thần (gặp sọc, cung A) · Song pháo thần (gặp voi, Horse thần)
 Nâng cấp: Vòng ngọc (tốc Y), Bánh răng (tầm pháo) (BC) · Chiêng sắt, Áo ngựa 3 (BS)
-Cẩn thận: Horse thần, voi tên bắn Y từ xa → bẹt thần bắn trả, chém vàng đuổi theo.
+Cẩn thận: địch ra voi thần, Horse thần → đổi sang song pháo thần.
 ## Bản đồ nước:
 !Tàu chạy nhanh +30%: Trireme + Tàu đá → Juggernaught
 
 # CIV 3 Babylonian
-Đặc điểm: Tường & chòi ×2 máu · đào đá nhanh · phù thủy hồi phép nhanh.
-Điểm yếu: Không có voi, bẹt, chém vàng · Y không lên cấp · thiếu Công 3, giáp 3 · không có Trireme.
+Đặc điểm: Phù thủy hồi phép nhanh · thành, chòi ×2 máu, đào đá +30% (vô dụng ở D3KT).
+Điểm yếu: Bỏ thành, chòi thì không có quân nào thật mạnh · Horse không lên thần · đạp đôi yếu · không có voi, Trireme.
+## Đời 1:
+!Ép đời đánh cung: 24-28 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Cung T + quẩy đá; xây chòi giữ mỏ vàng, đá
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BA ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh lạc đà: xây 2 BL thay cho BA
+1 quân duy nhất: 1 dò (BL) hoặc 1 cung T (BA). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Chặt gỗ 1 (BM)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung A + Cung R + Phù thủy
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2, Công 2 (BS) · Đầu máu (BC) · Huyền bí (BP)
+!Cung R (4-5 BA) + Phù thủy
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC) · Huyền bí (BP)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
 Cẩn thận: ngựa chém, lạc đà đuổi cung → phù thủy đứng sau cung, thêm lạc đà.
 ## Đời 4:
-!Z thần + Đạp đôi + Pháo thần
-Nâng cấp: Cuồng tín (BP) · Bánh răng (tầm pháo), Tên lửa (BC) · Chặt gỗ 3 (BM)
-Cẩn thận: thiếu Công 3, giáp 3 nên đánh lâu dễ thua → phù thủy cải đạo quân mạnh của địch.
+!Horse + Đạp đôi
+Nâng cấp: Tên lửa (BC) · Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Cuồng tín (BP)
+Cẩn thận: Horse không lên thần, đạp đôi yếu → cố thắng ở Đời 3.
 ## Bản đồ nước:
-Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
+Hải quân yếu (không có Trireme): bỏ biển, đánh đất là chính.
 
 # CIV 4 Assyrian
-Đặc điểm: Cung R, Horse bắn nhanh hơn khoảng 1/3 · dân chạy nhanh ~18% → dễ ép đời.
-Điểm yếu: Không có cung A, quẩy đá, voi, đạp đôi, Y mạnh · không Đầu máu, Tên lửa, giáp 3 → đời 4 yếu dần.
+Đặc điểm: Cung R, Horse bắn nhanh +33% · dân chạy nhanh → câu voi, ép đời tốt.
+Điểm yếu: Chỉ mạnh ở Đời 3 · không có Đầu máu, Tên lửa, Bắn chặn · không voi, đạp đôi, cung A.
+## Đời 1:
+!Ép đời đánh cung: 26-28 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Dân chạy nhanh: câu voi nhớ bấm S (dừng) kẻo voi mất bóng.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Ép đời: 2-3 dân xây BM + BA ngay, gom đủ 800 thịt để lên đời 3 sớm nhất
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BA ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh lạc đà (chỉ khi nhà xấu): BL, sau đó BA + Bánh xe để đổi sang cung R
+1 quân duy nhất: 1 dò (BL) hoặc 1 cung T (BA). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Chặt gỗ 1 (BM)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung R (4-5 BA) + Lạc đà
-Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Công 2, Áo cung 2 (BS)
-Cẩn thận: ép đối thủ ngay đời 3; Egyptian đã có Đầu máu là đối thủ khó nhất.
+!Cung R (4-5 BA)
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: solo chỉ thua cung R Egyptian (máu nhiều hơn).
 ## Đời 4:
 !Horse + Pháo to + Z thần
-Nâng cấp: Bắn chặn (BC) · Công 3 (BS) · Chặt gỗ 3 (BM)
-Cẩn thận: đời 4 Assyrian không mạnh → cố kết thúc trận ở đời 3; lên đời 4 thì xây BC + BK.
+Nâng cấp: Công 3 (BS) · Chặt gỗ 3 (BM)
+Cẩn thận: Đời 4 Assyrian yếu dần → đừng kéo dài trận.
 ## Bản đồ nước:
 !Trireme (không có Tàu đá); cung trên bờ hỗ trợ
 
 # CIV 5 Minoan
-Đặc điểm: Thuyền rẻ 30% · cung A +2 tầm · ruộng +60 thịt.
-Điểm yếu: Không có cung R, Horse, voi, sọc đơn · ngựa chém không lên cấp · phù thủy không có nâng cấp.
+Đặc điểm: Cung A +2 tầm (tối đa 7+5) · ruộng +60 thực · thuyền rẻ 30%.
+Điểm yếu: Không có cung R, Horse, voi tên, voi thần, đạp đôi · phụ thuộc vàng · cung A rất sợ pháo to.
+## Đời 1:
+!Ép đời đánh cung: 24 hoặc 27 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Quẩy đá khắc cung T; map nước: bến tàu + thuyền cá sớm (thuyền rẻ)
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BA ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh chém: 23-26 dân, Đời 2 BM nâng Đào vàng + 5 dân vàng, Đời 3 2 BL
+1 quân duy nhất: 1 dò (BL) hoặc 1 cung T (BA). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Chặt gỗ 1 (BM)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung A + Lạc đà + Y
-Nâng cấp: Áo cung 2, Công 2 (BS) · Chặt gỗ 2 (BM) · Đầu máu (BC)
-Cẩn thận: cung A chậm, chưa đủ giáp thì sợ ngựa chém, sọc đơn → lạc đà, Y đứng chắn.
+!Cung A (4-5 BA)
+Nâng cấp: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: cung A sợ ngựa chém khi nhà hở → bo kín nhà bằng nhà dân.
 ## Đời 4:
-!Y thần + Cung A + Pháo thần
-Nâng cấp: Áo cung 3, Chiêng sắt (BS) · Tên lửa, Vòng ngọc (tốc Y) (BC) · Chặt gỗ 3 (BM)
-Cẩn thận: không có kỵ binh mạnh ở đời 4 → Y thần, lạc đà giữ cho cung A.
+!Song pháo thần + Y thần + Cung A
+Nâng cấp: Áo cung 3 (BS) · Tên lửa, Bắn chặn (BC) · Chặt gỗ 3 (BM)
+Cẩn thận: cung A rất sợ pháo to → song pháo bắn pháo địch trước.
 ## Bản đồ nước:
 !Tàu rẻ 30%: Trireme + Tàu đá → Juggernaught, đánh nước rất mạnh
 
 # CIV 6 Hittite
-Đặc điểm: Cung +1 công · pháo ×2 máu · tàu chiến +4 tầm.
-Điểm yếu: Không có cung A, quẩy đá, bẹt, chém vàng, Z mạnh · phù thủy gần như không nâng cấp · không có Trireme.
+Đặc điểm: Quân BA +1 công (cung R có đầu máu chỉ thua Egyptian) · pháo +50% máu.
+Điểm yếu: Không có cung A, quẩy đá · không bonus kinh tế · phù thủy yếu · không có Trireme.
+## Đời 1:
+!Ép đời đánh cung: 24 hoặc 27 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Cung T (+1 công) đánh sớm, gom vàng để ra cung R
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BA ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh chém: 24-28 dân, Đời 2 BM nâng Đào vàng + 5 dân vàng, Đời 3 2 BL
+1 quân duy nhất: 1 dò (BL) hoặc 1 cung T (BA). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Chặt gỗ 1 (BM)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung R + Pháo + Ngựa chém
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo ngựa 2 (BS)
-Cẩn thận: ngựa chém địch lao vào pháo → luôn có cung R, ngựa chém đi kèm.
+!Cung R (4-5 BA)
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: ngựa chém địch lao vào cung → bo kín nhà, thêm 1 BL thủ nhà.
 ## Đời 4:
-!Horse thần + Voi tên + Pháo thần
-Nâng cấp: Chặt gỗ 3 (BM) · Tên lửa, Bánh răng (tầm pháo) (BC) · Áo cung 3 (BS)
-Cẩn thận: Y thần, phù thủy khắc voi → Horse thần bắn từ xa.
+!Horse thần + Pháo thần
+Nâng cấp: Tên lửa, Bắn chặn, Bánh răng (tầm pháo) (BC) · Áo cung 3 (BS) · Chặt gỗ 3 (BM)
+Cẩn thận: rất mạnh khi đánh team đứng trong cánh.
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): tàu chiến +4 tầm giữ biển sớm rồi đánh đất.
 
 # CIV 7 Phoenician
-Đặc điểm: Voi rẻ 25% · chặt gỗ nhanh · tàu đá bắn nhanh.
-Điểm yếu: Không có Horse, bẹt, pháo to, chém vàng · thiếu Công 3 và giáp 3.
+Đặc điểm: Chặt gỗ nhanh từ Đời 1 · voi thần, voi tên rẻ 25% · tàu đá bắn nhanh.
+Điểm yếu: Không có quân thế mạnh · voi thần giáp chỉ 2+4 · không pháo thần, Horse · song mã yếu.
+## Đời 1:
+!Ép đời đánh cung: 24 hoặc 27 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Gỗ nhanh: dồn thêm dân ăn thực để ép đời sớm.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Chặt gỗ nhanh: cung T + quẩy đá, lên đời 3 sớm
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BA ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh chém: 24-28 dân, Đời 2 BM nâng Đào vàng + 5 dân vàng, Đời 3 2 BL
+1 quân duy nhất: 1 dò (BL) hoặc 1 cung T (BA). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Chặt gỗ 1 (BM)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung A + Cung R + Phù thủy
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC)
-Cẩn thận: ngựa chém, lạc đà đuổi cung → thêm Y đứng chắn.
+!Cung R (5 BA)
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: ngựa chém, lạc đà đuổi cung → bo kín nhà, thêm 1 BL thủ nhà.
 ## Đời 4:
-!Voi điên + Voi tên + Y thần
-Nâng cấp: Chặt gỗ 3 (BM) · Tên lửa (BC) · Chiêng sắt (BS) · Cuồng tín (BP)
-Cẩn thận: phù thủy cải đạo voi → Y thần đi kèm để giết phù thủy.
+!Đạp đôi + Voi thần (rẻ) + Voi tên
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo cung 3 (BS) · Chặt gỗ 3 (BM)
+Cẩn thận: voi thần giáp thấp → đi kèm voi tên, đạp đôi.
 ## Bản đồ nước:
 !Tàu đá bắn nhanh: Trireme + Tàu đá → Juggernaught
 
 # CIV 8 Sumerian
-Đặc điểm: Dân +15 máu · pháo bắn nhanh · ruộng nhiều thịt.
-Điểm yếu: Không có cung A, ngựa chém, bẹt · thiếu Công 3, Chặt gỗ 3 · phù thủy yếu.
+Đặc điểm: Dân 40 máu (dân khác 25) · pháo thần bắn nhanh 50% · ruộng nhiều thực.
+Điểm yếu: Không có cung A, ngựa chém, voi thần, voi tên, bẹt · Horse thần không nâng cấp · thiếu Chặt gỗ 3.
+## Đời 1:
+!Ép đời đánh chém: 23-26 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Dân 40 máu: dò gặp sư tử ở Đời 1 vẫn sống.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Quẩy đá + rìu; dân trâu máu nên chịu được rush sớm
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh cung R: 24 hoặc 27 dân, 3 BS, Đời 3 4 BA (chỉ khi nhà kín)
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Pháo + Sọc đơn + Cung R
-Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2 (BS)
-Cẩn thận: ngựa chém địch lao vào pháo → sọc đơn đi kèm.
+!Lạc đà + Sọc đơn (2 BL)
+Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: gặp quân vàng (chém, lạc đà) → 1 BL thủ nhà + BP.
 ## Đời 4:
-!Pháo thần + Đạp đôi + Horse thần
-Nâng cấp: Bánh răng (tầm pháo), Tên lửa (BC) · Áo ngựa 3, Áo cung 3 (BS)
-Cẩn thận: Horse địch bắn pháo → đạp đôi đuổi theo.
+!Pháo thần + Đạp đôi + Horse
+Nâng cấp: Bánh răng (tầm pháo), Tên lửa, Bắn chặn (BC) · Công 3, Áo ngựa 3 (BS)
+Cẩn thận: Horse thần không nâng được → pháo thần, đạp đôi đánh chính.
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 9 Persian
-Đặc điểm: Voi chạy nhanh · săn nhanh · Trireme bắn nhanh.
-Điểm yếu: Không có BY (Y), cung R, sọc đơn, bẹt · không Bánh xe, Chặt gỗ 2-3 · làm ruộng yếu.
+Đặc điểm: Dân săn hươu, voi +30% → lên Đời 3 nhanh nhất · voi thần nhanh +30% · lạc đà +30%.
+Điểm yếu: Không có BY (Y), cung R, Bánh xe · ruộng -30% · chặt gỗ kém nhất · phụ thuộc vàng · rất sợ Macedonian.
+## Đời 1:
+!Ép đời đánh chém: 17-23 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Săn nhanh: ưu tiên hươu, voi hơn ăn quả.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Săn voi, hươu cho nhiều thịt → ép đời; cung T + quẩy đá giữ nhà
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh cung A: 24 hoặc 27 dân, Đời 3 4-5 BA
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung A + Ngựa chém + Lạc đà
-Nâng cấp: Áo cung 2, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
-Cẩn thận: không Bánh xe, Chặt gỗ 2 → dân chậm, cung ngắn tầm; đừng kéo dài đời 3.
+!Ngựa chém + Lạc đà (2 BL)
+Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: gặp quân vàng → 1 BL thủ nhà + BP; rất sợ Y Macedonian.
 ## Đời 4:
-!Voi điên + Voi tên + Chém thần
-Nâng cấp: Tên lửa (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
-Cẩn thận: phù thủy cải đạo voi → chém thần đi kèm giết phù thủy.
+!Voi thần + Horse thần
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
+Cẩn thận: phù thủy cải đạo voi → ngựa chém đi kèm giết phù thủy.
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 10 Shang
-Đặc điểm: Dân rẻ (35 thịt) → ép đời dễ · tường ×2 máu.
-Điểm yếu: Không có quân mạnh riêng · không voi, Y thần, Z thần, pháo thần · không Tên lửa, Bắn chặn · không có Trireme.
+Đặc điểm: Dân rẻ (35 thực) → ép đời nhanh (25+1 dân bấm Đời 3 ở 9:4x là chuẩn) · tường ×2 máu (vô dụng ở D3KT).
+Điểm yếu: Không có voi, Y thần, Z thần, pháo thần · không Tên lửa, Bắn chặn · không có Trireme.
+## Đời 1:
+!Ép đời đánh cung: 24 hoặc 27 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Dân rẻ: ăn voi, hươu trước; xây BS (gỗ) trước BG.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Ép đời: dân rẻ nên xin dân liên tục; săn voi, hươu gần nhà trước
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BA ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh chém: 21-27 dân, Đời 2 xin 1 dò, BM nâng Đào vàng + 5-6 dân vàng, Đời 3 2 BL lạc đà
+1 quân duy nhất: 1 dò (BL) hoặc 1 cung T (BA). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Chặt gỗ 1 (BM)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Cung R + Sọc đơn + Lạc đà
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo cung 2 (BS)
-Cẩn thận: ép đời sai là mất lợi thế; gặp dân ép đời mạnh (Assyrian, Roman, Persian) phải đánh sớm.
+!Cung R (4-5 BA)
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: đánh hỗn với địch có phù thủy → xây BP giữ phù thủy ở nhà.
 ## Đời 4:
-!Đạp đôi + Horse thần + Bẹt thần
-Nâng cấp: Chặt gỗ 3 (BM) · Công 3, Áo ngựa 3, Áo cung 3 (BS) · Cuồng tín (BP)
-Cẩn thận: thiếu Tên lửa, Bắn chặn → cung yếu hơn đối thủ; dùng đạp đôi đánh chính.
+!Đạp đôi + Horse
+Nâng cấp: Chặt gỗ 3 (BM) · Áo cung 3, Áo ngựa 3 (BS)
+Cẩn thận: thiếu Tên lửa, Bắn chặn → đạp đôi là quân chính Đời 4.
 ## Bản đồ nước:
-Hải quân yếu (không có Trireme): giữ bờ bằng tháp, đánh đất là chính.
+Hải quân yếu (không có Trireme): bỏ biển, đánh đất là chính.
 
 # CIV 11 Yamato
-Đặc điểm: Ngựa & Horse rẻ 25% · tàu +30% máu · dân chạy nhanh.
-Điểm yếu: Không có cung R, sọc đơn, voi, lạc đà, bẹt, pháo to · Z không lên cấp · phù thủy yếu.
+Đặc điểm: Ngựa chém, Horse, dò rẻ 25% (dò 75 thực) · dân chạy nhanh · tàu +30% máu.
+Điểm yếu: Phụ thuộc vàng · không có cung R, đạp đôi, voi · BK chỉ có pháo nhỏ · Đời 4 yếu trước song pháo thần.
+## Đời 1:
+!Ép đời đánh chém: 23-26 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Dân chạy nhanh: câu voi nhớ bấm S (dừng) kẻo voi mất bóng.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Ngựa dò (rẻ) quấy dân địch + quẩy đá
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh cung A: 24 hoặc 27 dân, Đời 3 4-5 BA
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Ngựa chém + Cung A
-Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2, Áo cung 2 (BS) · Chặt gỗ 2, Bánh xe (BM)
-Cẩn thận: Y và lạc đà khắc ngựa → cung A bắn Y, ngựa chém tránh lạc đà.
+!Ngựa chém (2-3 BL)
+Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: Y, lạc đà khắc ngựa → đánh dân, tránh đụng thẳng.
 ## Đời 4:
-!Horse thần + Chém thần + Y thần
-Nâng cấp: Chặt gỗ 3 (BM) · Công 3, Áo ngựa 3, Áo cung 3 (BS) · Tên lửa (BC)
-Cẩn thận: không có pháo mạnh → phá nhà bằng chém thần, Y thần.
+!Horse thần + Y thần
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
+Cẩn thận: Đời 4 Yamato yếu trước song pháo thần.
 ## Bản đồ nước:
 !Tàu +30% máu: Trireme + Tàu đá → Juggernaught
 
 # CIV 12 Choson
-Đặc điểm: Z thần (Legion) +80 máu · phù thủy rẻ 32% · chòi +2 tầm.
-Điểm yếu: Không có cung R, sọc đơn, voi, lạc đà, pháo to · không Đầu máu, Tên lửa, giáp 3.
+Đặc điểm: Phù thủy rẻ (85 vàng) · Z thần +80 máu · chòi +2 tầm (vô dụng ở D3KT).
+Điểm yếu: Yếu ở Random D3KT · không có lạc đà, cung R, Đầu máu, Tên lửa · Horse không lên thần.
+## Đời 1:
+!Ép đời đánh chém: 24-28 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Rìu + quẩy đá; chòi bắn xa giữ đất
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh phù thủy: 1 BL thủ nhà + BP (phù thủy rẻ, chỉ 85 vàng)
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Z + Phù thủy + Cung A
-Nâng cấp: Công 2, Chiêng đồng (BS) · Logistic (BC) · Huyền bí, Thiên văn (BP)
-Cẩn thận: cung bắn Z rất đau → ngựa chém, phù thủy đi kèm.
+!Ngựa chém (2 BL) + Phù thủy
+Nâng cấp: Công 2, Áo ngựa 2 (BS) · Huyền bí, Thiên văn (BP) · Bánh xe (BM)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: gặp cung R + nhà kín mà lên đời muộn thì rất dễ thua.
 ## Đời 4:
-!Z thần + Chém thần + Bẹt thần
-Nâng cấp: Công 3 (BS) · Cuồng tín (BP) · Chặt gỗ 3 (BM)
-Cẩn thận: Horse địch bắn rồi chạy → bẹt thần bắn trả.
+!Z thần + Horse
+Nâng cấp: Logistic (BC) · Công 3 (BS) · Cuồng tín (BP) · Bắn chặn (BC)
+Cẩn thận: Horse không lên thần → Z thần đánh chính.
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 13 Roman
-Đặc điểm: Nhà rẻ 15%, chòi rẻ 50% · Z (kiếm) chém nhanh.
-Điểm yếu: Ít cung (không cung R, Horse, cung A 2 áo) · không lạc đà, voi · không Tên lửa · chòi chỉ cấp 2.
+Đặc điểm: Nhà rẻ 15% · Z (BB) chém nhanh, lên thần · đạp đôi full nâng cấp · chòi rẻ (vô dụng ở D3KT).
+Điểm yếu: Không có cung R, Horse, lạc đà, voi · cung A chỉ 1 áo · không Tên lửa · sọc thua lạc đà rất nặng.
+## Đời 1:
+!Ép đời đánh chém: 22-25 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Nhà rẻ 15%: có thể xây 3 BE sớm.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Nhà rẻ → ép dân, ép đời; xây chòi rẻ giữ đất
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh sọc đơn: 24 hoặc 27 dân, Đời 3 4-5 BL
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Sọc đơn + Ngựa chém + Y
-Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2, Áo ngựa 2 (BS)
-Cẩn thận: lạc đà khắc sọc đơn, ngựa chém → thêm Y, Z đánh lạc đà.
+!Ngựa chém (2 BL) + Sọc đơn
+Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: sọc đơn gặp lạc đà rất thua → đổi sang ngựa chém, Z.
 ## Đời 4:
-!Đạp đôi + Z thần + Pháo thần
+!Đạp đôi + Z thần + Song pháo thần
 Nâng cấp: Logistic, Bắn chặn, Bánh răng (tầm pháo) (BC) · Công 3, Áo ngựa 3 (BS)
-Cẩn thận: Horse thần địch bắn Z rồi chạy → bẹt thần, pháo thần bắn trả.
+Cẩn thận: Horse địch bắn Z rồi chạy → song pháo thần bắn trả.
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 14 Carthaginian
-Đặc điểm: Voi & Y +25% máu · tàu chở nhanh · thuyền lửa mạnh.
-Điểm yếu: Không có cung R, sọc đơn, pháo to · thiếu Công 3, giáp 3 · gần như toàn quân vàng.
+Đặc điểm: Voi thần (750 máu), Y thần +25% máu · tàu chở nhanh · thuyền lửa mạnh.
+Điểm yếu: Không có cung R, sọc đơn, pháo thần · cung A chỉ 1 áo · hết vàng là chỉ còn cung T.
+## Đời 1:
+!Ép đời đánh chém: 24-28 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Quẩy đá khắc cung T, giữ nhà để lên đời 3
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh cung A: 24 hoặc 27 dân, Đời 3 4 BA, 3 dân vàng
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Y + Lạc đà + Cung A
-Nâng cấp: Chiêng đồng, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Chặt gỗ 2, Bánh xe (BM)
-Cẩn thận: cung bắn Y → lạc đà đuổi cung.
+!Lạc đà (2 BL) + Y
+Nâng cấp: Công 2, Áo ngựa 2, Chiêng đồng (BS) · Đầu máu (BC) · Bánh xe (BM)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: gặp quân vàng → 1 BL thủ nhà + BP; Y đánh nhà địch.
 ## Đời 4:
-!Y thần + Voi điên + Bẹt thần
-Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt (BS) · Chặt gỗ 3 (BM)
-Cẩn thận: thiếu Công 3, giáp 3 → đừng đánh kéo dài; phù thủy cải đạo voi → Y thần đi kèm.
+!Voi thần + Y thần + Bẹt thần
+Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt (BS)
+Cẩn thận: hết vàng là hết quân → giữ dân vàng thật kỹ.
 ## Bản đồ nước:
 !Trireme; tàu vận tải nhanh, đổ quân sang đảo địch
 
 # CIV 15 Palmyran
-Đặc điểm: Dân làm nhanh 25%, +1 giáp (nhưng giá 75 thịt) · lạc đà chạy nhanh 25%.
-Điểm yếu: Dân đắt, mất dân là thiệt nặng · thiếu Công 3, Chặt gỗ 3 · không có Y thần, Z thần, chém thần.
+Đặc điểm: Dân làm nhanh 25%, +1 giáp (giá 75 thực) · 1 ruộng cho 2 dân · lạc đà nhanh 25%.
+Điểm yếu: Dân đắt, mất dân là thiệt nặng · map nghèo rất khó lên đời · thiếu Công 3, Chặt gỗ 3.
+## Đời 1:
+!Ép đời đánh chém: 16-22 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Dân đắt nhưng làm nhanh: ít dân hơn vẫn đủ lên đời.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Dân khai thác nhanh → ép đời; cung T + quẩy đá giữ nhà
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh cung R: 22 hoặc 25 dân, 3 BS, Đời 3 4-5 BA + 7-8 ruộng
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Lạc đà + Cung R
-Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2, Áo ngựa 2 (BS)
-Cẩn thận: dân đắt nên đừng để mất dân; lạc đà nhanh đi đập dân địch.
+!Lạc đà (2 BL)
+Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: dân khó xin lại → thủ nhà thật chắc, 1 BL + BP ở nhà.
 ## Đời 4:
-!Đạp đôi + Voi điên + Horse thần
-Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo ngựa 3, Áo cung 3 (BS) · Cuồng tín (BP)
-Cẩn thận: thiếu Công 3 → quân cận chiến không max; dùng Horse thần, pháo thần đánh từ xa.
+!Horse thần + Đạp đôi
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo ngựa 3, Áo cung 3 (BS)
+Cẩn thận: thiếu Công 3 → Horse thần bắn từ xa là chính.
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 16 Macedonian
-Đặc điểm: Y +2 giáp chống tên · quân nhìn xa +2 · khó bị phù thủy cải đạo · pháo, bẹt rẻ 50%.
-Điểm yếu: Không có BP (phù thủy), Bánh xe, Đầu máu, Chặt gỗ 3 · không cung R, lạc đà, pháo to.
+Đặc điểm: Y +2 giáp chống tên · nhìn xa +2 · khó bị cải đạo · pháo, bẹt rẻ 50%.
+Điểm yếu: Không có BP (phù thủy), Bánh xe, Đầu máu · không lạc đà, cung R, sọc đơn · BK chỉ có pháo nhỏ.
+## Đời 1:
+!Ép đời đánh chém: 23-26 dân
+Bài chuẩn: quả 6 + quả phụ 6 + hươu 5 + 2 voi → bấm Đời 3 còn dư 300-400 thực
+Bài xấu (quả 6, hươu 4, 1 voi): vừa đủ ép đời → thêm dân gỗ, làm ruộng sớm
+Dân thứ 8 chậm 20 giây là Đời 3 trễ sang 10:3x; nhà chính không được nghỉ
+Hươu, voi để lâu sẽ thối: đừng giết nhiều con cùng lúc
+Nhìn xa: dễ thấy quả, hươu, voi quanh nhà.
+Tranh đồ ăn: ken BE chặn đường, đập móng, câu trộm voi, chạy vào bầy hươu địch
+Đời 1 chỉ được đập móng, ken nhà BE; không đánh dân
 ## Đời 2:
-!Quẩy đá + rìu; nhìn xa nên dò bản đồ, tìm đồ ăn nhanh
-Nâng cấp: Chặt gỗ 1 (BM) · Công 1 (BS)
+!BM + BL ngay khi lên xong, bấm Đời 3 khoảng 9:4x-10:0x
+Nhà kín (bo nhà) → đánh cung; nhà hở → đánh chém
+Hướng khác: Đánh cung A: 24-27 dân, 7-8 ruộng sớm, Đời 3 4-5 BA
+1 quân duy nhất: 1 dò (BL). Dùng để dò, phá hươu, đập móng
+Đừng bấm đúp khi xin quân: có 2 con là xử thua
+Bo bãi vàng: một mặt nhà cứng, một mặt BE (không dùng móng thành)
+Nâng cấp: Đào vàng (BM) · Công 1 (BS)
+2vs2: bấm Đời 3 rồi mới được bơm tài nguyên
 ## Đời 3:
-!Y + Ngựa chém + Pháo
-Nâng cấp: Chặt gỗ 2 (BM) · Công 2, Chiêng đồng, Áo ngựa 2 (BS)
-Cẩn thận: không Bánh xe nên dân chậm → giữ kinh tế, dùng Y chống cung tốt.
+!Ngựa chém (2 BL) + Y
+Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Chặt gỗ 2 (BM)
+Công nếu lên đời trước địch; giáp nếu bị đánh chém sớm
+Lên xong Đời 3 mới được đập dân; bị đập dân ở Đời 1-2 thì được đánh trả
+Cẩn thận: không có lạc đà → dùng Y chống ngựa, chống cung.
 ## Đời 4:
-!Y thần + Chém thần + Bẹt
+!Y thần + Cung A + Voi thần
 Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt, Công 3 (BS)
-Cẩn thận: không có phù thủy để hồi máu, cải đạo → đánh nhanh, đừng kéo dài.
+Cẩn thận: Y thần giáp cao là khắc tinh của cung; không có phù thủy để hồi máu.
 ## Bản đồ nước:
 !Trireme + Tàu đá (không có Juggernaught)

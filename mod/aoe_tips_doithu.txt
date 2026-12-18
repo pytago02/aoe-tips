@@ -1,50 +1,51 @@
-// AoE-HD Tips — cách đối phó từng dân tộc khi họ là đối thủ (UTF-8). Mỗi dân tộc 1 dòng.
+// AoE-HD Tips — cách đối phó từng dân tộc khi họ là đối thủ, theo luật D3KT (UTF-8). Mỗi dân tộc 1 dòng.
 // "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số.
+// Nguồn: bài cách chơi từng dân tộc của cộng đồng (vuvangiap.com, mytour.vn, fptshop.com.vn, taimienphi.vn).
 
 # CIV 1 Egyptian
-đánh xe & phù thủy → lạc đà, Y khắc xe; ngựa chém giết phù.
+cung R, sọc đơn +33% máu, phù thủy +3 tầm → lạc đà đánh sọc đơn, ngựa chém giết phù; Hittite, Palmyran là kèo khắc.
 
 # CIV 2 Greek
-đánh Y → cung & cẩu đá bắn từ xa, đừng đánh giáp lá cà.
+Đời 3 chỉ có ngựa chém, Y, không có cung → lạc đà đánh ngựa; cung, pháo bắn Y từ xa.
 
 # CIV 3 Babylonian
-tháp, tường trâu & phù thủy → cẩu đá phá thủ, ngựa giết phù.
+mất bonus thành, chòi ở D3KT; cung R + phù thủy → ngựa chém lao vào giết phù.
 
 # CIV 4 Assyrian
-cung bắn nhanh → Y, BB giáp tốt; cẩu đá bắn cụm cung.
+cung R bắn nhanh, mạnh nhất Đời 3 nhưng Đời 4 yếu → giữ nhà, kéo trận sang Đời 4.
 
 # CIV 5 Minoan
-cung A tầm xa, tàu mạnh → ngựa chém lao thẳng vào cung.
+cung A tầm xa → pháo to bắn cung A; nhà hở thì ngựa chém lao thẳng vào cung.
 
 # CIV 6 Hittite
-cẩu đá & cung mạnh → ngựa chém đuổi cẩu đá.
+cung R +1 công & pháo trâu → ngựa chém đuổi pháo; đánh dân vàng của họ.
 
 # CIV 7 Phoenician
-voi rẻ → phù thủy cải đạo voi, Y đỡ voi.
+không có quân thế mạnh, Đời 4 voi rẻ → đánh mạnh, kết thúc ở Đời 3.
 
 # CIV 8 Sumerian
-cẩu đá & xe → ngựa chém phá cẩu đá, lạc đà đánh xe.
+dân 40 máu, pháo thần bắn nhanh → ngựa chém phá pháo, lạc đà đánh sọc đơn.
 
 # CIV 9 Persian
-voi → phù thủy cải đạo voi; Y, BB đánh voi.
+lên Đời 3 rất sớm, không có Y → Y (BY) khắc ngựa; đánh dân vàng vì họ phụ thuộc vàng.
 
 # CIV 10 Shang
-dân đông, ngựa & cung → ép sớm, tháp giữ nhà.
+dân rẻ, ép đời nhanh (9:4x) → ép đời kịp, câu trộm voi; Đời 4 họ không có voi, cung yếu.
 
 # CIV 11 Yamato
-ngựa & horse rẻ → Y, lạc đà; tháp giữ dân.
+ngựa, dò rẻ, dò phá hươu sớm → Y, lạc đà; Đời 4 song pháo thần khắc họ.
 
 # CIV 12 Choson
-BB thần trâu → cung bắn từ xa, cẩu đá.
+yếu ở D3KT, Đời 4 Z thần trâu → đánh mạnh ở Đời 3; cung bắn Z, ngựa chém giết phù.
 
 # CIV 13 Roman
-BB & tháp rẻ → cung bắn BB, cẩu đá phá tháp.
+sọc đơn, ngựa chém → lạc đà (sọc thua lạc đà rất nặng); cung bắn Z.
 
 # CIV 14 Carthaginian
-voi & Y trâu → cung, cẩu đá; phù thủy cải đạo voi.
+voi, Y +25% máu nhưng hết vàng chỉ còn cung T → đánh dân vàng; cung, pháo bắn từ xa.
 
 # CIV 15 Palmyran
-lạc đà & dân mạnh → Y, cung bắn lạc đà; ép sớm.
+dân đắt (75 thực) → đập dân ở Đời 3 là thiệt nặng nhất cho họ; Y, cung bắn lạc đà.
 
 # CIV 16 Macedonian
-Y chịu tên, khó cải đạo → cẩu đá & BB thần.
+Y chịu tên, không phù thủy, không lạc đà → pháo & Z thần; Persian rất sợ họ.
