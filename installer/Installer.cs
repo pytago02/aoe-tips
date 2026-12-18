@@ -96,7 +96,7 @@ static class Program
 
 static class Mod
 {
-    public const string Version = "1.4";
+    public const string Version = "1.4.1";
     public const string Repo = "pytago02/aoe-tips";
 
     public static bool IsGameDir(string d)

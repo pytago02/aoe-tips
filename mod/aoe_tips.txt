@@ -1,70 +1,41 @@
 // =====================================================================
-//  AoE-HD Tips — cấp độ CƠ BẢN: bài ép đời D3KT + quân, nâng cấp từng đời (UTF-8). Sửa thoải mái.
+//  AoE-HD Tips — cấp độ CƠ BẢN: quân, nâng cấp, chia dân ở Đời 3 và Đời 4 (UTF-8). Sửa thoải mái.
 //  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
 //  Tên nhà = B + phím xây: BE nhà dân, BG kho lương, BS kho chứa, BF ruộng, BB lính, BA cung, BL ngựa,
 //  BM chợ, BC chính phủ, BP đền, BY học viện, BK công thành, BN nhà chính.
 //  Luật D3KT (Đời 3 Không Thành): Hill Country, tài nguyên Default, Conquest, dân số 200.
 //  Cấm móng thành (tường) và chòi (tháp); bo nhà bằng nhà dân vẫn được. Chưa lên xong Đời 3 thì
-//  không được giết dân địch, chỉ được có 1 quân (1 dò hoặc 1 cung T); bấm Đời 3 rồi mới được bơm.
+//  không được giết dân địch, coi như Đời 1-2 chỉ lo kinh tế; bấm Đời 3 rồi mới được bơm.
 //  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · Shift+F9 đổi cấp độ
 //  Nguồn: luật D3KT (ego-play.com, aoe.vn); chia dân, ép đời, cách đánh từng dân tộc theo bài cộng đồng
 //  ego-play.com, gametv.vn, aoe.vn (Shang), xarena.vn (Assyrian), vuvangiap.com (bài theo chimsedinang),
 //  mytour.vn (Yamato, Persian), fptshop.com.vn (Macedonian), taimienphi.vn (Egyptian).
+//  Quân và nâng cấp đã đối chiếu với cây công nghệ trong data\empires.dat của bản HD.
 // =====================================================================
 
 # CIV 1 Egyptian
 Đặc điểm: Cung R (93 máu), sọc đơn +33% máu · dân đào vàng nhanh · phù thủy +3 tầm.
-Điểm yếu: Không có ngựa chém, Horse, pháo to · voi không lên thần · gỗ hay ở xa nhà (map sa mạc).
-## Đời 1:
-!Ép đời đánh cung: 24 hoặc 27 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 7 (xây 3 BS dần theo rừng)
-- hươu, voi - 11
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BA → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Chặt gỗ 1 (BM)
-Chưa cần vàng: dồn dân ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL) hoặc 1 cung T (BA)
-Bấm Đời 3 xong:
-- xây 7-8 ruộng (BF)
-- 3 dân sang vàng
-- xây thêm BA cho đủ 4-5 BA
+Điểm yếu: Không có ngựa chém, Horse, pháo to, bẹt · voi không lên thần · gỗ hay ở xa nhà (map sa mạc).
 ## Đời 3:
 !Cung R (4-5 BA) + Phù thủy
 Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Nâng Bánh xe đầu tiên: có Bánh xe mới ra được cung R
 Chia dân:
 - ruộng (BF) - 8
 - vàng - 3
 - gỗ - 13
 ## Đời 4:
 !Voi tên + Đạp đôi
-Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo cung 3 (BS) · Chặt gỗ 3 (BM)
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Công 3, Áo cung 3, Áo ngựa 3 (BS) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 !Trireme + Tàu đá (Catapult Trireme) → Juggernaught ở đời 4
 
 # CIV 2 Greek
 Đặc điểm: Y (xọc xiên) chạy nhanh +30% · Y thần, pháo, bẹt lên thần · tàu nhanh +30%.
-Điểm yếu: Đời 3 chỉ có ngựa chém (BL) hoặc Y (BY) · BA chỉ có cung T · không voi, cung A, cung R, Horse · yếu nhất ở Random D3KT.
-## Đời 1:
-!Ép đời đánh chém: 24-28 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 12
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
+Điểm yếu: Đời 3 chỉ có ngựa chém (BL) hoặc Y (BY) · BA chỉ có cung T · không voi, lạc đà, Horse · thiếu Công 3.
 ## Đời 3:
 !Ngựa chém (2 BL) + Y
-Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Nâng cấp: Công 1, Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
 Chia dân:
 - vàng - 6
 - gỗ - 12
@@ -77,88 +48,41 @@ Nâng cấp: Vòng ngọc (tốc Y), Bánh răng (tầm pháo) (BC) · Chiêng s
 
 # CIV 3 Babylonian
 Đặc điểm: Phù thủy hồi phép nhanh · thành, chòi ×2 máu, đào đá +30% (vô dụng ở D3KT).
-Điểm yếu: Bỏ thành, chòi thì không có quân nào thật mạnh · Horse không lên thần · đạp đôi yếu · không có voi, Trireme.
-## Đời 1:
-!Ép đời đánh cung: 24-28 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 7 (xây 3 BS dần theo rừng)
-- hươu, voi - 11
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BA → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Chặt gỗ 1 (BM)
-Chưa cần vàng: dồn dân ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL) hoặc 1 cung T (BA)
-Bấm Đời 3 xong:
-- xây 7-8 ruộng (BF)
-- 3 dân sang vàng
-- xây thêm BA cho đủ 4-5 BA
+Điểm yếu: Không có voi, bẹt, chém vàng · Horse không lên thần · thiếu Công 3, giáp 3 · không có Trireme.
 ## Đời 3:
 !Cung R (4-5 BA) + Phù thủy
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC) · Huyền bí (BP)
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Áo cung 2 (BS) · Đầu máu (BC) · Huyền bí (BP)
+Nâng Bánh xe đầu tiên: có Bánh xe mới ra được cung R
 Chia dân:
 - ruộng (BF) - 8
 - vàng - 3
 - gỗ - 13
 ## Đời 4:
-!Horse + Đạp đôi
-Nâng cấp: Tên lửa (BC) · Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Cuồng tín (BP)
+!Z thần + Đạp đôi + Horse
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Chặt gỗ 3 (BM) · Cuồng tín (BP)
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): bỏ biển, đánh đất là chính.
 
 # CIV 4 Assyrian
 Đặc điểm: Cung R, Horse bắn nhanh +33% · dân chạy nhanh → câu voi, ép đời tốt.
-Điểm yếu: Chỉ mạnh ở Đời 3 · không có Đầu máu, Tên lửa, Bắn chặn · không voi, đạp đôi, cung A.
-## Đời 1:
-!Ép đời đánh cung: 26-28 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 7 (xây 3 BS dần theo rừng)
-- hươu, voi - 13
-Dân chạy nhanh: câu voi nhớ bấm S (dừng) kẻo voi mất bóng.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BA → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Chặt gỗ 1 (BM)
-Chưa cần vàng: dồn dân ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL) hoặc 1 cung T (BA)
-Bấm Đời 3 xong:
-- xây 7-8 ruộng (BF)
-- 3 dân sang vàng
-- xây thêm BA cho đủ 4-5 BA
+Điểm yếu: Chỉ mạnh ở Đời 3 · không có Đầu máu, Tên lửa, giáp 3 · không voi, đạp đôi, cung A.
 ## Đời 3:
 !Cung R (4-5 BA)
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS)
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Áo cung 2 (BS)
+Nâng Bánh xe đầu tiên: có Bánh xe mới ra được cung R
 Chia dân:
 - ruộng (BF) - 8
 - vàng - 3
 - gỗ - 15
 ## Đời 4:
 !Horse + Pháo to + Z thần
-Nâng cấp: Công 3 (BS) · Chặt gỗ 3 (BM)
+Nâng cấp: Bắn chặn (BC) · Công 3 (BS) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 !Trireme (không có Tàu đá); cung trên bờ hỗ trợ
 
 # CIV 5 Minoan
 Đặc điểm: Cung A +2 tầm (tối đa 7+5) · ruộng +60 thực · thuyền rẻ 30%.
 Điểm yếu: Không có cung R, Horse, voi tên, voi thần, đạp đôi · phụ thuộc vàng · cung A rất sợ pháo to.
-## Đời 1:
-!Ép đời đánh cung: 24 hoặc 27 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 7 (xây 3 BS dần theo rừng)
-- hươu, voi - 11
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BA → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Chặt gỗ 1 (BM)
-Chưa cần vàng: dồn dân ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL) hoặc 1 cung T (BA)
-Bấm Đời 3 xong:
-- xây 7-8 ruộng (BF)
-- 3 dân sang vàng
-- xây thêm BA cho đủ 4-5 BA
 ## Đời 3:
 !Cung A (4-5 BA)
 Nâng cấp: Chặt gỗ 2 (BM) · Áo cung 2 (BS)
@@ -173,27 +97,12 @@ Nâng cấp: Áo cung 3 (BS) · Tên lửa, Bắn chặn (BC) · Chặt gỗ 3 (
 !Tàu rẻ 30%: Trireme + Tàu đá → Juggernaught, đánh nước rất mạnh
 
 # CIV 6 Hittite
-Đặc điểm: Quân BA +1 công (cung R có đầu máu chỉ thua Egyptian) · pháo +50% máu.
-Điểm yếu: Không có cung A, quẩy đá · không bonus kinh tế · phù thủy yếu · không có Trireme.
-## Đời 1:
-!Ép đời đánh cung: 24 hoặc 27 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 7 (xây 3 BS dần theo rừng)
-- hươu, voi - 11
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BA → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Chặt gỗ 1 (BM)
-Chưa cần vàng: dồn dân ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL) hoặc 1 cung T (BA)
-Bấm Đời 3 xong:
-- xây 7-8 ruộng (BF)
-- 3 dân sang vàng
-- xây thêm BA cho đủ 4-5 BA
+Đặc điểm: Quân BA +1 công (cung R có Đầu máu chỉ thua Egyptian) · pháo ×2 máu.
+Điểm yếu: Không có cung A, bẹt, chém vàng · không bonus kinh tế · phù thủy yếu · không có Trireme.
 ## Đời 3:
 !Cung R (4-5 BA)
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Nâng Bánh xe đầu tiên: có Bánh xe mới ra được cung R
 Chia dân:
 - ruộng (BF) - 8
 - vàng - 3
@@ -205,188 +114,94 @@ Nâng cấp: Tên lửa, Bắn chặn, Bánh răng (tầm pháo) (BC) · Áo cun
 Hải quân yếu (không có Trireme): tàu chiến +4 tầm giữ biển sớm rồi đánh đất.
 
 # CIV 7 Phoenician
-Đặc điểm: Chặt gỗ nhanh từ Đời 1 · voi thần, voi tên rẻ 25% · tàu đá bắn nhanh.
-Điểm yếu: Không có quân thế mạnh · voi thần giáp chỉ 2+4 · không pháo thần, Horse · song mã yếu.
-## Đời 1:
-!Ép đời đánh cung: 24 hoặc 27 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 7 (xây 3 BS dần theo rừng)
-- hươu, voi - 11
-Gỗ nhanh: dồn thêm dân ăn thực để ép đời sớm.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BA → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Chặt gỗ 1 (BM)
-Chưa cần vàng: dồn dân ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL) hoặc 1 cung T (BA)
-Bấm Đời 3 xong:
-- xây 7-8 ruộng (BF)
-- 3 dân sang vàng
-- xây thêm BA cho đủ 4-5 BA
+Đặc điểm: Chặt gỗ nhanh · voi thần, voi tên rẻ 25% · tàu đá bắn nhanh.
+Điểm yếu: Không có Horse, pháo to, bẹt, chém vàng · thiếu Công 3, giáp 3 nên voi thần giáp thấp.
 ## Đời 3:
 !Cung R (5 BA)
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Nâng Bánh xe đầu tiên: có Bánh xe mới ra được cung R
 Chia dân:
 - ruộng (BF) - 8
 - vàng - 3
 - gỗ - 13
 ## Đời 4:
 !Đạp đôi + Voi thần (rẻ) + Voi tên
-Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo cung 3 (BS) · Chặt gỗ 3 (BM)
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Chiêng sắt (BS) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 !Tàu đá bắn nhanh: Trireme + Tàu đá → Juggernaught
 
 # CIV 8 Sumerian
-Đặc điểm: Dân 40 máu (dân khác 25) · pháo thần bắn nhanh 50% · ruộng nhiều thực.
-Điểm yếu: Không có cung A, ngựa chém, voi thần, voi tên, bẹt · Horse thần không nâng cấp · thiếu Chặt gỗ 3.
-## Đời 1:
-!Ép đời đánh chém: 23-26 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 12
-Dân 40 máu: dò gặp sư tử ở Đời 1 vẫn sống.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
+Đặc điểm: Dân 40 máu (dân khác 25) · pháo bắn nhanh · ruộng nhiều thực.
+Điểm yếu: Không có cung A, ngựa chém, voi thần, voi tên, bẹt · thiếu Công 3, Chặt gỗ 3 · phù thủy yếu.
 ## Đời 3:
 !Lạc đà + Sọc đơn (2 BL)
-Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Nâng cấp: Công 1, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Có Bánh xe mới ra được sọc đơn
 Chia dân:
 - vàng - 6
 - gỗ - 12
 - ruộng (BF) - 6
 ## Đời 4:
-!Pháo thần + Đạp đôi + Horse
-Nâng cấp: Bánh răng (tầm pháo), Tên lửa, Bắn chặn (BC) · Công 3, Áo ngựa 3 (BS)
+!Pháo thần + Đạp đôi + Horse thần
+Nâng cấp: Bánh răng (tầm pháo), Tên lửa, Bắn chặn (BC) · Áo ngựa 3, Áo cung 3 (BS)
 ## Bản đồ nước:
 !Trireme giữ biển (không có Tàu đá)
 
 # CIV 9 Persian
-Đặc điểm: Dân săn hươu, voi +30% → lên Đời 3 nhanh nhất · voi thần nhanh +30% · lạc đà +30%.
-Điểm yếu: Không có BY (Y), cung R, Bánh xe · ruộng -30% · chặt gỗ kém nhất · phụ thuộc vàng · rất sợ Macedonian.
-## Đời 1:
-!Ép đời đánh chém: 17-23 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 10
-Săn nhanh: ưu tiên hươu, voi hơn ăn quả.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
+Đặc điểm: Dân săn hươu, voi nhanh → lên Đời 3 sớm · voi chạy nhanh.
+Điểm yếu: Không có BY (Y), cung R, sọc đơn, bẹt · không Bánh xe, Chặt gỗ 2-3, Bắn chặn · ruộng yếu · phụ thuộc vàng.
 ## Đời 3:
 !Ngựa chém + Lạc đà (2 BL)
-Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
+Nâng cấp: Công 1, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
 Chia dân:
 - vàng - 6
 - gỗ - 11
 - ruộng (BF) - 5
 ## Đời 4:
 !Voi thần + Horse thần
-Nâng cấp: Tên lửa, Bắn chặn (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
+Nâng cấp: Tên lửa (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
 ## Bản đồ nước:
 !Trireme + Tàu đá → Juggernaught
 
 # CIV 10 Shang
-Đặc điểm: Dân rẻ (35 thực) → ép đời nhanh (25+1 dân bấm Đời 3 ở 9:4x là chuẩn) · tường ×2 máu (vô dụng ở D3KT).
+Đặc điểm: Dân rẻ (35 thực) → ép đời nhanh, kinh tế mạnh · tường ×2 máu (vô dụng ở D3KT).
 Điểm yếu: Không có voi, Y thần, Z thần, pháo thần · không Tên lửa, Bắn chặn · không có Trireme.
-## Đời 1:
-!Ép đời đánh cung: 24 hoặc 27 dân
-Chia dân:
-- quả - 4 (2 dân xây BG sát bãi quả)
-- gỗ - 7 (xây 3 BS dần theo rừng)
-- hươu, voi - 14
-Dân rẻ: ăn voi, hươu trước; xây BS (gỗ) trước BG.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BA → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Chặt gỗ 1 (BM)
-Chưa cần vàng: dồn dân ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL) hoặc 1 cung T (BA)
-Bấm Đời 3 xong:
-- xây 7-8 ruộng (BF)
-- 3 dân sang vàng
-- xây thêm BA cho đủ 4-5 BA
 ## Đời 3:
 !Cung R (4-5 BA)
-Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2 (BS)
+Nâng Bánh xe đầu tiên: có Bánh xe mới ra được cung R
 Chia dân:
 - ruộng (BF) - 8
 - vàng - 3
 - gỗ - 14
 ## Đời 4:
-!Đạp đôi + Horse
-Nâng cấp: Chặt gỗ 3 (BM) · Áo cung 3, Áo ngựa 3 (BS)
+!Đạp đôi + Horse thần
+Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Chặt gỗ 3 (BM)
 ## Bản đồ nước:
 Hải quân yếu (không có Trireme): bỏ biển, đánh đất là chính.
 
 # CIV 11 Yamato
-Đặc điểm: Ngựa chém, Horse, dò rẻ 25% (dò 75 thực) · dân chạy nhanh · tàu +30% máu.
-Điểm yếu: Phụ thuộc vàng · không có cung R, đạp đôi, voi · BK chỉ có pháo nhỏ · Đời 4 yếu trước song pháo thần.
-## Đời 1:
-!Ép đời đánh chém: 23-26 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 12
-Dân chạy nhanh: câu voi nhớ bấm S (dừng) kẻo voi mất bóng.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
+Đặc điểm: Ngựa chém, Horse rẻ 25% · dân chạy nhanh · tàu +30% máu.
+Điểm yếu: Phụ thuộc vàng · không có cung R, sọc đơn, lạc đà, voi · BK chỉ có pháo nhỏ · Đời 4 yếu trước song pháo thần.
 ## Đời 3:
 !Ngựa chém (2-3 BL)
-Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Nâng cấp: Công 1, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
 Chia dân:
 - vàng - 6
 - gỗ - 12
 - ruộng (BF) - 6
 ## Đời 4:
-!Horse thần + Y thần
+!Horse thần + Chém thần + Y thần
 Nâng cấp: Tên lửa, Bắn chặn (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
 ## Bản đồ nước:
 !Tàu +30% máu: Trireme + Tàu đá → Juggernaught
 
 # CIV 12 Choson
 Đặc điểm: Phù thủy rẻ (85 vàng) · Z thần +80 máu · chòi +2 tầm (vô dụng ở D3KT).
-Điểm yếu: Yếu ở Random D3KT · không có lạc đà, cung R, Đầu máu, Tên lửa · Horse không lên thần.
-## Đời 1:
-!Ép đời đánh chém: 24-28 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 12
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
+Điểm yếu: Yếu ở Random D3KT · không có lạc đà, cung R, voi, pháo to · không Đầu máu, Tên lửa, giáp 3 · Horse không lên thần.
 ## Đời 3:
 !Ngựa chém (2 BL) + Phù thủy
-Nâng cấp: Công 2, Áo ngựa 2 (BS) · Huyền bí, Thiên văn (BP) · Bánh xe (BM)
+Nâng cấp: Công 1, Công 2, Áo ngựa 2 (BS) · Huyền bí, Thiên văn (BP) · Bánh xe (BM)
 Chia dân:
 - vàng - 6
 - gỗ - 12
@@ -400,25 +215,10 @@ Nâng cấp: Logistic (BC) · Công 3 (BS) · Cuồng tín (BP) · Bắn chặn 
 # CIV 13 Roman
 Đặc điểm: Nhà rẻ 15% · Z (BB) chém nhanh, lên thần · đạp đôi full nâng cấp · chòi rẻ (vô dụng ở D3KT).
 Điểm yếu: Không có cung R, Horse, lạc đà, voi · cung A chỉ 1 áo · không Tên lửa · sọc thua lạc đà rất nặng.
-## Đời 1:
-!Ép đời đánh chém: 22-25 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 12
-Nhà rẻ 15%: có thể xây 3 BE sớm.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
 ## Đời 3:
 !Ngựa chém (2 BL) + Sọc đơn
-Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Nâng cấp: Công 1, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Có Bánh xe mới ra được sọc đơn
 Chia dân:
 - vàng - 6
 - gỗ - 12
@@ -431,25 +231,10 @@ Nâng cấp: Logistic, Bắn chặn, Bánh răng (tầm pháo) (BC) · Công 3, 
 
 # CIV 14 Carthaginian
 Đặc điểm: Voi thần (750 máu), Y thần +25% máu · tàu chở nhanh · thuyền lửa mạnh.
-Điểm yếu: Không có cung R, sọc đơn, pháo thần · cung A chỉ 1 áo · hết vàng là chỉ còn cung T.
-## Đời 1:
-!Ép đời đánh chém: 24-28 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 12
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
+Điểm yếu: Không có cung R, sọc đơn, pháo to · cung A chỉ 1 áo · thiếu Công 3, giáp 3 · hết vàng là chỉ còn cung T.
 ## Đời 3:
 !Lạc đà (2 BL) + Y
-Nâng cấp: Công 2, Áo ngựa 2, Chiêng đồng (BS) · Đầu máu (BC) · Bánh xe (BM)
+Nâng cấp: Công 1, Công 2, Áo ngựa 2, Chiêng đồng (BS) · Đầu máu (BC) · Bánh xe (BM)
 Chia dân:
 - vàng - 6
 - gỗ - 12
@@ -461,27 +246,11 @@ Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng s�
 !Trireme; tàu vận tải nhanh, đổ quân sang đảo địch
 
 # CIV 15 Palmyran
-Đặc điểm: Dân làm nhanh 25%, +1 giáp (giá 75 thực) · 1 ruộng cho 2 dân · lạc đà nhanh 25%.
-Điểm yếu: Dân đắt, mất dân là thiệt nặng · map nghèo rất khó lên đời · thiếu Công 3, Chặt gỗ 3.
-## Đời 1:
-!Ép đời đánh chém: 16-22 dân
-Chia dân:
-- quả - 5 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 9
-Dân đắt nhưng làm nhanh: ít dân hơn vẫn đủ lên đời.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 3-4 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
+Đặc điểm: Dân làm nhanh, +1 giáp (nhưng giá 75 thực) · lạc đà chạy nhanh 25%.
+Điểm yếu: Dân đắt, mất dân là thiệt nặng · thiếu Công 3, Chặt gỗ 3 · không có Y thần, Z thần, chém thần.
 ## Đời 3:
 !Lạc đà (2 BL)
-Nâng cấp: Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Nâng cấp: Công 1, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
 Chia dân:
 - vàng - 5
 - gỗ - 10
@@ -495,31 +264,15 @@ Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo ngựa 3, Áo cung 3 (BS)
 # CIV 16 Macedonian
 Đặc điểm: Y +2 giáp chống tên · nhìn xa +2 · khó bị cải đạo · pháo, bẹt rẻ 50%.
 Điểm yếu: Không có BP (phù thủy), Bánh xe, Đầu máu · không lạc đà, cung R, sọc đơn · BK chỉ có pháo nhỏ.
-## Đời 1:
-!Ép đời đánh chém: 23-26 dân
-Chia dân:
-- quả - 6 (2 dân xây BG sát bãi quả)
-- gỗ - 6 (xây 2 BS dần theo rừng)
-- hươu, voi - 12
-Nhìn xa: dễ thấy quả, hươu, voi quanh nhà.
-Đang lên Đời 2: xây BB
-## Đời 2:
-!BM + BL → 800 thực, bấm Đời 3 khoảng 9:4x-10:0x
-Nâng cấp: Đào vàng (BM) · Công 1 (BS)
-Chuyển 5 dân sang vàng, còn lại ăn thực, gỗ
-Chỉ 1 quân: 1 dò (BL)
-Bấm Đời 3 xong:
-- xây thêm BL cho đủ 2 BL
-- dân hết đồ ăn thì làm ruộng (BF)
 ## Đời 3:
 !Ngựa chém (2 BL) + Y
-Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Chặt gỗ 2 (BM)
+Nâng cấp: Công 1, Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Chặt gỗ 2 (BM)
 Chia dân:
 - vàng - 6
 - gỗ - 12
 - ruộng (BF) - 6
 ## Đời 4:
-!Y thần + Cung A + Voi thần
+!Y thần + Chém thần + Cung A
 Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt, Công 3 (BS)
 ## Bản đồ nước:
 !Trireme + Tàu đá (không có Juggernaught)

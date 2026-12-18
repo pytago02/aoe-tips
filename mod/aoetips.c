@@ -815,6 +815,34 @@ static uint8_t col_index(uint32_t bgr)
     return idx;
 }
 
+// Game đổi bảng màu sau khi chữ đã vẽ (lúc vừa vào trận): mã màu cũ trỏ sang màu khác -> phải vẽ lại.
+// Chỉ báo khi màu chữ lệch rõ, vì game có thể đổi vài màu liên tục (nước động).
+static int col_dist(const PALETTEENTRY *e, uint32_t c)
+{
+    int dr = e->peRed - (int)((c >> 16) & 0xFF), dg = e->peGreen - (int)((c >> 8) & 0xFF), db = e->peBlue - (int)(c & 0xFF);
+    return dr * dr * 3 + dg * dg * 4 + db * db * 2;
+}
+static int palette_stale(void)
+{
+    static DWORD last;
+    DWORD now = GetTickCount();
+    if (g_sbpp != 8 || !g_palOk || now - last < 100) return 0;
+    last = now;
+    void *pal = NULL; PALETTEENTRY pe[256];
+    void **vt = *(void ***)g_primary;
+    if (((GetPalette_t)vt[20])(g_primary, &pal) != 0 || !pal) return 0;
+    void **pvt = *(void ***)pal;
+    int ok = ((PalGetEntries_t)pvt[4])(pal, 0, 0, 256, pe) == 0;
+    ((Release_t)pvt[2])(pal);
+    if (!ok || !memcmp(pe, g_lastPal, sizeof pe)) return 0;
+    for (int i = 0; i < g_ncols; i++) {
+        uint32_t c = g_cols[i];
+        int best = nearest(pe, (c >> 16) & 0xFF, (c >> 8) & 0xFF, c & 0xFF);
+        if (col_dist(&pe[g_palIdx[i]], c) > col_dist(&pe[best], c) + 9 * 16 * 16) return 1;
+    }
+    return 0;
+}
+
 // Vẽ overlay: lưu vùng nền rồi ghi pixel overlay
 static inline void put_px(uint8_t *row, int x, uint32_t p, int bpp)
 {
@@ -990,6 +1018,7 @@ static HRESULT WINAPI h_Blt(void *s, RECT *dr, void *src, RECT *sr, DWORD fl, vo
     EnterCriticalSection(&g_cs);
     c_blt++; stats_tick();
     HRESULT r;
+    if (g_shown && palette_stale()) { InterlockedExchange(&g_dirty, 1); logf_("bang mau doi -> to mau lai"); }
     // đường chính: chữ đi cùng khung hình trong 1 lần blt -> không có khung hình thiếu chữ
     if (g_shown && !g_dirty && src && *(void ***)src == g_svt && should_show() && !g_dirty && stamp_src(dr, src, sr)) {
         r = o_Blt(s, dr, src, sr, fl, fx);

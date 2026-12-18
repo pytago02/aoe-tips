@@ -24,16 +24,16 @@ cung R +1 công & pháo trâu → ngựa chém đuổi pháo; đánh dân vàng 
 không có quân thế mạnh, Đời 4 voi rẻ → đánh mạnh, kết thúc ở Đời 3.
 
 # CIV 8 Sumerian
-dân 40 máu, pháo thần bắn nhanh → ngựa chém phá pháo, lạc đà đánh sọc đơn.
+dân 40 máu, pháo bắn nhanh → ngựa chém phá pháo, lạc đà đánh sọc đơn.
 
 # CIV 9 Persian
-lên Đời 3 rất sớm, không có Y → Y (BY) khắc ngựa; đánh dân vàng vì họ phụ thuộc vàng.
+lên Đời 3 sớm, không có Y → Y, lạc đà khắc ngựa; đập dân vàng; phù thủy cải đạo voi ở Đời 4.
 
 # CIV 10 Shang
-dân rẻ, ép đời nhanh (9:4x) → ép đời kịp, câu trộm voi; Đời 4 họ không có voi, cung yếu.
+dân rẻ, lên đời nhanh → cố lên đời kịp, đập dân ngay đầu Đời 3; Đời 4 họ không có voi, cung yếu.
 
 # CIV 11 Yamato
-ngựa, dò rẻ, dò phá hươu sớm → Y, lạc đà; Đời 4 song pháo thần khắc họ.
+ngựa rẻ, đánh dồn đầu Đời 3 → Y, lạc đà; Đời 4 song pháo thần khắc họ.
 
 # CIV 12 Choson
 yếu ở D3KT, Đời 4 Z thần trâu → đánh mạnh ở Đời 3; cung bắn Z, ngựa chém giết phù.
@@ -48,4 +48,4 @@ voi, Y +25% máu nhưng hết vàng chỉ còn cung T → đánh dân vàng; cun
 dân đắt (75 thực) → đập dân ở Đời 3 là thiệt nặng nhất cho họ; Y, cung bắn lạc đà.
 
 # CIV 16 Macedonian
-Y chịu tên, không phù thủy, không lạc đà → pháo & Z thần; Persian rất sợ họ.
+Y chịu tên, khó cải đạo, không có lạc đà, phù thủy → pháo, Z thần; đừng dồn cung bắn Y.
