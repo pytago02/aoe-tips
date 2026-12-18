@@ -1,4 +1,4 @@
-// Tab TÙY CHỈNH + TÍNH NĂNG của bộ cài: đọc/ghi aoe_tips.ini, xem trước tips (giả lập trong trận).
+﻿// Tab TÙY CHỈNH + TÍNH NĂNG của bộ cài: đọc/ghi aoe_tips.ini, xem trước tips (giả lập trong trận).
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -49,7 +49,7 @@ class Cfg
     public int Corner = 1, Font = 0, Bold = 0, Outline = 1, Level = 1, Visible = 1, Width = 36,
                MarginX = 8, MarginY = 0, AutoHide = 0, ShowTraits = 1, ShowUpg = 1, AutoF4 = 1, AutoF11 = 1;
     // tính năng v1.2
-    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, MapTips = 1, Lang = 0,
+    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, MapTips = 1, FixRClick = 1, Lang = 0,
                KeyHome = 6, KeyToggle = 7, KeyCiv = 8, KeyCorner = 9;
     public string FontName = "Arial";
     public Color CTitle = Color.FromArgb(255, 220, 80), CTrait = Color.FromArgb(120, 210, 255),
@@ -123,6 +123,7 @@ class Cfg
                 case "enemy_info": c.EnemyInfo = n != 0 ? 1 : 0; break;
                 case "hide_done_upgrades": c.HideDone = n != 0 ? 1 : 0; break;
                 case "map_tips": c.MapTips = n != 0 ? 1 : 0; break;
+                case "fix_rclick": c.FixRClick = n != 0 ? 1 : 0; break;
                 case "lang": c.Lang = v.ToLowerInvariant() == "en" ? 1 : 0; hasLang = true; break;
                 case "key_home": c.KeyHome = Key(v, c.KeyHome); break;
                 case "key_toggle": c.KeyToggle = Key(v, c.KeyToggle); break;
@@ -147,6 +148,7 @@ class Cfg
         W("only_current_age", OnlyAge); W("enemy_info", EnemyInfo); W("hide_done_upgrades", HideDone); W("map_tips", MapTips);
         W("lang", Lang == 1 ? "en" : "vi");
         W("key_home", "F" + KeyHome); W("key_toggle", "F" + KeyToggle); W("key_civ", "F" + KeyCiv); W("key_corner", "F" + KeyCorner);
+        W("fix_rclick", FixRClick);
         File.WriteAllText(Path.Combine(gameDir, "aoe_tips.ini"), sb.ToString(), new UTF8Encoding(false));
     }
 
@@ -494,7 +496,7 @@ class SettingsPage : Panel
     bool winAspect, aspectLoaded;
     Switch tAspect;
     DropDown[] cbKey = new DropDown[4];
-    Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tHideDone, tEnemy, tMap;
+    Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tHideDone, tEnemy, tMap, tRClick;
     Swatch[] sw = new Swatch[5];
     PreviewBox preview;
     InfoBar msg;
@@ -568,6 +570,10 @@ class SettingsPage : Panel
         tMap = new Switch(); feat.Add(new Row(W, "\uE909", UI.S("Mẹo bản đồ nước", "Water-map tips"),
             UI.S("Mục 'Bản đồ nước' khi chơi bản đồ đảo, ven biển...", "The 'Water map' section on island, coastal... maps"), tMap), 4);
 
+        feat.Add(new Section(UI.S("Sửa lỗi game", "Game fixes"), W), 18);
+        tRClick = new Switch(); feat.Add(new Row(W, "\uE962", UI.S("Sửa lỗi mất click chuột phải", "Fix missed right-clicks"),
+            UI.S("Click nhanh hoặc vừa rê chuột vừa click (đi quân, cắm cờ) không còn mất lệnh", "Fast clicks or clicks while moving the mouse (move, rally point) no longer get dropped"), tRClick), 6);
+
         feat.Add(new Section(UI.S("Ngôn ngữ", "Language"), W), 18);
         cbLang = new DropDown(140); feat.Add(new Row(W, "\uE8C1", UI.S("Ngôn ngữ của tips", "Tips language"), null, cbLang), 6);
 
@@ -625,7 +631,7 @@ class SettingsPage : Panel
         EventHandler ch = delegate { if (!loading) Read(); };
         foreach (var c in new[] { cbFont, cbSize, cbCorner, cbHide, cbWidth, cbLang }) c.SelectedIndexChanged += ch;
         foreach (var c in cbKey) c.SelectedIndexChanged += ch;
-        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tHideDone, tEnemy, tMap }) t.Changed += ch;
+        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tOnlyAge, tHideDone, tEnemy, tMap, tRClick }) t.Changed += ch;
         foreach (var s in sw) s.Changed += delegate { if (!loading) { Read(); loading = true; cbPalette.SelectedIndex = PalIndex(); loading = false; } };
         cbPalette.SelectedIndexChanged += delegate {
             if (loading || cbPalette.SelectedIndex >= Cfg.PaletteName.Length) return;
@@ -702,7 +708,7 @@ class SettingsPage : Panel
         tF4.On = cfg.AutoF4 != 0; tF11.On = cfg.AutoF11 != 0;
         sw[0].Color = cfg.CTitle; sw[1].Color = cfg.CTrait; sw[2].Color = cfg.CHead; sw[3].Color = cfg.CUnit; sw[4].Color = cfg.CText;
         cbPalette.SelectedIndex = PalIndex();
-        tOnlyAge.On = cfg.OnlyAge != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0;
+        tOnlyAge.On = cfg.OnlyAge != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0; tRClick.On = cfg.FixRClick != 0;
         cbLang.SelectedIndex = cfg.Lang;
         cbWin.SelectedIndex = winMode; tAspect.On = winAspect;
         int[] keys = { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
@@ -721,7 +727,7 @@ class SettingsPage : Panel
         cfg.Bold = tBold.On ? 1 : 0; cfg.Outline = tOutline.On ? 1 : 0; cfg.ShowTraits = tTraits.On ? 1 : 0; cfg.ShowUpg = tUpg.On ? 1 : 0;
         cfg.AutoF4 = tF4.On ? 1 : 0; cfg.AutoF11 = tF11.On ? 1 : 0;
         cfg.CTitle = sw[0].Color; cfg.CTrait = sw[1].Color; cfg.CHead = sw[2].Color; cfg.CUnit = sw[3].Color; cfg.CText = sw[4].Color;
-        cfg.OnlyAge = tOnlyAge.On ? 1 : 0; cfg.HideDone = tHideDone.On ? 1 : 0; cfg.EnemyInfo = tEnemy.On ? 1 : 0; cfg.MapTips = tMap.On ? 1 : 0;
+        cfg.OnlyAge = tOnlyAge.On ? 1 : 0; cfg.HideDone = tHideDone.On ? 1 : 0; cfg.EnemyInfo = tEnemy.On ? 1 : 0; cfg.MapTips = tMap.On ? 1 : 0; cfg.FixRClick = tRClick.On ? 1 : 0;
         cfg.Lang = Math.Max(0, cbLang.SelectedIndex);
         cfg.KeyHome = Cfg.KeyOpts[Math.Max(0, cbKey[0].SelectedIndex)]; cfg.KeyToggle = Cfg.KeyOpts[Math.Max(0, cbKey[1].SelectedIndex)];
         cfg.KeyCiv = Cfg.KeyOpts[Math.Max(0, cbKey[2].SelectedIndex)]; cfg.KeyCorner = Cfg.KeyOpts[Math.Max(0, cbKey[3].SelectedIndex)];

@@ -96,7 +96,7 @@ static class Program
 
 static class Mod
 {
-    public const string Version = "1.3";
+    public const string Version = "1.4";
     public const string Repo = "pytago02/aoe-tips";
 
     public static bool IsGameDir(string d)
@@ -680,6 +680,7 @@ class MainForm : Form
         K2("Nâng cấp", "Upgrades", "Nâng cấp đã nghiên cứu tự biến mất khỏi danh sách", "Researched upgrades drop off the list");
         K2("Đối thủ", "Enemies", "Dân tộc của đối thủ và cách đánh với họ", "Enemy civilizations and how to beat them");
         K2("Bản đồ nước", "Water map", "Mẹo đánh thuyền khi chơi bản đồ đảo, ven biển, Địa Trung Hải...", "Naval tips on island, coastal, Mediterranean... maps");
+        K2("Click phải", "Right-click", "Sửa lỗi click phải (đi quân, cắm cờ) bị mất lệnh khi click nhanh hoặc vừa rê chuột vừa click", "Fixes right-clicks (move, rally point) being dropped when clicking fast or while moving the mouse");
         K2("Ngôn ngữ", "Language", "Nội dung tips bằng tiếng Việt hoặc tiếng Anh", "Tips text in Vietnamese or English");
         K2("Phím tắt", "Hotkeys", "Chọn phím riêng cho từng việc (F1, F2, F6–F9, F12)", "Choose your own key for each action (F1, F2, F6–F9, F12)");
         T("Khung Xem trước cho thấy ngay tips sẽ trông thế nào. Bấm Lưu cài đặt để áp dụng; nếu game đang mở, mod tự áp dụng trong khoảng 1 giây.",
@@ -695,7 +696,7 @@ class MainForm : Form
         Gap();
         H("Lưu ý", "Notes");
         T("   • Mod chỉ dùng cho bản AoE-HD của XArena. Với bản game khác, tips có thể không hiện.", "   • The mod is made for the XArena AoE-HD build. With other versions the tips may not show.");
-        T("   • Mod chỉ hiển thị thông tin, không can thiệp vào lối chơi.", "   • The mod only displays information; it does not change gameplay.");
+        T("   • Mod chỉ hiển thị thông tin, không can thiệp vào lối chơi (riêng bản sửa lỗi click phải chỉ giúp game nhận đủ cú click, tắt được ở trang Tính năng).", "   • The mod only displays information; it does not change gameplay (the right-click fix only makes the game receive every click, and can be turned off on the Features page).");
         T("   • Một số phần mềm diệt virus có thể cảnh báo vì mod thay file data\\dsound.dll của game. Nếu bị chặn, hãy cho phép file này.",
           "   • Some antivirus programs may warn because the mod replaces the game's data\\dsound.dll. If it is blocked, allow this file.");
         T("   • Nếu tips không hiện hoặc bị lỗi, gửi file aoe_tips.log (trong thư mục game) cho người đã đưa mod cho bạn.",

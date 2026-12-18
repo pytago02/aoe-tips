@@ -245,6 +245,7 @@ static volatile DWORD g_levelFlash;      // hiện tên cấp độ ở dòng ti
 static int g_onlyAge = 1;          // chỉ hiện mục của đời đang chơi (hoặc đời sắp tới)
 static int g_enemyInfo = 1;        // hiện dân tộc đối thủ + cách đối phó
 static int g_hideDone = 1;         // ẩn nâng cấp đã nghiên cứu
+static int g_fixRClick = 1;        // click phải nhanh không bị Windows nuốt thành double-click
 static int g_mapTips = 1;          // mục "Bản đồ nước": bật = hiện khi bản đồ có nhiều nước, tắt = không hiện
 static int g_lang;                 // 0 tiếng Việt, 1 English
 static int g_keyHome = VK_F6, g_keyToggle = VK_F7, g_keyCiv = VK_F8, g_keyCorner = VK_F9;
@@ -402,6 +403,7 @@ static void load_cfg(void)
         else if (!strcmp(k, "enemy_info")) g_enemyInfo = n != 0;
         else if (!strcmp(k, "hide_done_upgrades")) g_hideDone = n != 0;
         else if (!strcmp(k, "map_tips")) g_mapTips = n != 0;
+        else if (!strcmp(k, "fix_rclick")) g_fixRClick = n != 0;
         else if (!strcmp(k, "lang")) g_lang = !_stricmp(v, "en");
         else if (!strcmp(k, "key_home")) g_keyHome = parse_key(v, g_keyHome);
         else if (!strcmp(k, "key_toggle")) g_keyToggle = parse_key(v, g_keyToggle);
@@ -429,9 +431,9 @@ static void save_cfg(void)
     put_color(f, "color_title", g_cTitle); put_color(f, "color_trait", g_cTrait); put_color(f, "color_head", g_cHead);
     put_color(f, "color_unit", g_cUnit); put_color(f, "color_text", g_cText);
     fprintf(f, "only_current_age=%d\r\nenemy_info=%d\r\nhide_done_upgrades=%d\r\n"
-               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\n",
+               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\nfix_rclick=%d\r\n",
             g_onlyAge, g_enemyInfo, g_hideDone, g_mapTips, g_lang ? "en" : "vi",
-            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1);
+            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1, g_fixRClick);
     fclose(f);
 }
 
@@ -1166,6 +1168,56 @@ static int hook_iat(void)
 }
 
 /* ====================================================================== */
+/*  Sửa lỗi mất click chuột phải khi click nhanh / vừa rê vừa click       */
+/* ====================================================================== */
+//  Hai nguyên nhân, vá cả hai trong bộ nhớ (file game không đổi):
+//  1. Game ra lệnh đi / cắm cờ lúc NHẢ chuột phải (0x51ca10, bản đồ chính), và chỉ khi trạng thái
+//     nút [view+0xec] là 1/2. Nếu lúc giữ nút chuột lệch > 10px (0x454990), game coi là "kéo"
+//     (trạng thái 3) và bỏ lệnh => rê chuột nhanh trong lúc click là mất lệnh.
+//     Vá 0x51cade: "cmp al,1; je; cmp al,2; je" -> "dec al; cmp al,2; jbe" (nhận 1, 2, 3).
+//     Kéo chuột phải khi KHÔNG chọn quân vẫn như cũ (nhánh [view+0x168] xử lý trước đó).
+//  2. Cửa sổ có CS_DBLCLKS: click phải lần 2 trong thời gian double-click bị Windows đổi thành
+//     WM_RBUTTONDBLCLK, bộ phân phối chuột (0x453f00) đưa sang handler double-click thay vì
+//     "nhấn chuột". Vá ô 0x206 của bảng nhảy 0x45427c sang nhánh WM_RBUTTONDOWN.
+//  Double-click chuột trái (chọn cùng loại) giữ nguyên.
+typedef struct { uintptr_t addr; int len; const uint8_t *orig, *fix; } BytePatch;
+static const uint8_t RC1_ORIG[] = {0x3c, 0x01, 0x74, 0x0f, 0x3c, 0x02, 0x74, 0x0b};
+static const uint8_t RC1_FIX[]  = {0xfe, 0xc8, 0x3c, 0x02, 0x76, 0x0d, 0x90, 0x90};
+static const uint8_t RC2_ORIG[] = {0x6d, 0x41, 0x45, 0x00}; // 0x45416d: push 2; call [vt+0x7c]
+static const uint8_t RC2_FIX[]  = {0x23, 0x41, 0x45, 0x00}; // 0x454123: push 2; call [vt+0x70]
+static const BytePatch RCLICK[] = {
+    {0x51cade, sizeof RC1_ORIG, RC1_ORIG, RC1_FIX},
+    {0x45427c + 6 * 4, sizeof RC2_ORIG, RC2_ORIG, RC2_FIX},
+};
+static void apply_rclick_fix(void)
+{
+    static int applied = -1;
+    if (applied == g_fixRClick) return;
+    for (size_t i = 0; i < sizeof RCLICK / sizeof RCLICK[0]; i++) {
+        const BytePatch *bp = &RCLICK[i];
+        uint8_t cur[16];
+        if (!rd(bp->addr, cur, bp->len)) continue;
+        int isOrig = !memcmp(cur, bp->orig, bp->len), isFix = !memcmp(cur, bp->fix, bp->len);
+        if (!isOrig && !isFix) { // không phải bản EMPIRESX HD đã biết: không đụng vào
+            if (applied == -1) logf_("fix_rclick: bo qua %08x (byte khong khop)", (unsigned)bp->addr);
+            continue;
+        }
+        const uint8_t *want = g_fixRClick ? bp->fix : bp->orig;
+        if (memcmp(cur, want, bp->len)) {
+            DWORD old;
+            if (VirtualProtect((void *)bp->addr, bp->len, PAGE_EXECUTE_READWRITE, &old)) {
+                if (bp->len == 4) InterlockedExchange((volatile LONG *)bp->addr, *(const LONG *)want);
+                else memcpy((void *)bp->addr, want, bp->len);
+                VirtualProtect((void *)bp->addr, bp->len, old, &old);
+                FlushInstructionCache(GetCurrentProcess(), (void *)bp->addr, bp->len);
+            }
+        }
+        logf_("fix_rclick=%d @%08x", g_fixRClick, (unsigned)bp->addr);
+    }
+    applied = g_fixRClick;
+}
+
+/* ====================================================================== */
 /*  7. Phím tắt F6–F9 (game không dùng các phím này khi bấm đơn)           */
 /* ====================================================================== */
 //  F7 ẩn/hiện · F8 xem dân tộc kế · Shift+F8 dân tộc trước · F6 về dân của bạn · F9 đổi góc
@@ -1239,6 +1291,7 @@ static DWORD WINAPI key_thread(void *arg)
                     EnterCriticalSection(&g_cs);
                     load_cfg(); load_tips();
                     LeaveCriticalSection(&g_cs);
+                    apply_rclick_fix();
                     logf_("nap lai cau hinh: level=%d font=%d '%ls'", g_level, g_font, g_fontName);
                     request_redraw();
                 }
@@ -1336,6 +1389,7 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)
         InitializeCriticalSection(&g_cs);
         load_cfg();
         load_tips();
+        apply_rclick_fix();
         int ok = hook_iat();
         logf_("AoE Tips mod v4 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
         CloseHandle(CreateThread(NULL, 0, key_thread, NULL, 0, NULL));

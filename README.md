@@ -11,6 +11,7 @@ Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý 
 - Nội dung tips bằng **tiếng Việt hoặc tiếng Anh**; bộ cài cũng có giao diện tiếng Anh
 - Nội dung lấy chủ yếu từ [ego-play.com](https://ego-play.com) và cây công nghệ của bản HD
 - Tự bật F4 và F11 của game khi vào trận
+- **Sửa lỗi mất click chuột phải**: click phải nhanh liên tục, hoặc vừa rê chuột vừa click (đi quân, cắm cờ), không còn bị game bỏ lệnh
 - Chọn **chế độ cửa sổ** cho game: cửa sổ vừa màn hình hoặc toàn màn hình không viền, phóng to hình game mà **không đổi độ phân giải của máy**
 - Tùy chỉnh font, cỡ chữ, màu, vị trí, phím tắt, tự ẩn sau N phút, có khung xem trước. Mỗi tính năng đều bật/tắt được. Lưu khi game đang mở thì mod áp dụng ngay.
 
@@ -58,6 +59,7 @@ Trang **Tính năng** (mỗi mục đều bật/tắt được):
 | Ẩn nâng cấp đã làm | Mod đọc cây công nghệ trong game, nâng cấp đã nghiên cứu thì bỏ khỏi dòng nâng cấp |
 | Thông tin đối thủ | Tên, dân tộc của từng đối thủ và cách đánh với dân đó |
 | Mẹo bản đồ nước | Mục "Bản đồ nước" chỉ hiện khi bản đồ có nhiều nước |
+| Sửa lỗi mất click chuột phải | Click phải nhanh hoặc vừa rê chuột vừa click vẫn ra lệnh đủ (xem [Sửa lỗi click chuột phải](#sửa-lỗi-click-chuột-phải)) |
 | Ngôn ngữ của tips | Tiếng Việt hoặc English |
 | Phím tắt | Chọn phím cho từng việc trong F1, F2, F6–F9, F12 |
 
@@ -88,6 +90,29 @@ Phím Shift dùng chung với phím Đổi góc và phím Dân khác, kể cả 
 Mod đọc cài đặt từ `aoe_tips.ini` trong thư mục game, và tự nạp lại khi file này hoặc file tips thay đổi.
 
 Trong file tips, mục `## Đời N:` / `## Age N:` được lọc theo đời hiện tại, mục `## Bản đồ nước:` / `## Water map:` chỉ hiện trên bản đồ nước, và dòng bắt đầu bằng `Nâng cấp` / `Upgrades` được lọc bỏ nâng cấp đã nghiên cứu.
+
+## Sửa lỗi click chuột phải
+
+**Hiện tượng.** Khi chọn quân rồi click phải để đi quân hoặc cắm cờ, click nhanh liên tục thì nhiều lần game không nhận lệnh, nhất là khi vừa rê chuột vừa click. Đặt chuột một chỗ rồi click, hoặc click chậm, thì không sao.
+
+**Nguyên nhân.** Lỗi nằm trong `EMPIRESX.EXE`, có hai phần:
+
+1. **Game ra lệnh lúc nhả chuột, và bỏ lệnh nếu chuột lệch quá 10 pixel.** Lệnh đi/cắm cờ được ra lúc *nhả* chuột phải (hàm `0x51ca10` của bản đồ chính), không phải lúc nhấn. Trong lúc giữ nút, nếu chuột đi quá 10 pixel so với chỗ nhấn (hàm `0x454990`), game chuyển trạng thái nút (`[view+0xec]`) sang 3, nghĩa là đang "kéo chuột phải". Lúc nhả, game chỉ ra lệnh khi trạng thái là 1 hoặc 2, nên lệnh bị bỏ. Khi vừa rê vừa click, chỉ cần giữ nút khoảng 0,1 giây là chuột đã đi quá 10 pixel. Đây là nguyên nhân chính.
+2. **Windows gộp hai click nhanh thành double-click.** Cửa sổ game đăng ký kiểu `CS_DBLCLKS`, nên click phải lần hai trong thời gian double-click (mặc định 0,5 giây) và gần chỗ click trước bị Windows đổi thành `WM_RBUTTONDBLCLK`. Bộ phân phối chuột của game (`0x453f00`) đưa thông điệp này sang hàm xử lý double-click thay vì hàm "nhấn chuột", nên cú click đó không được tính.
+
+Đứng yên mà click nhanh thì lần click bị mất cũng ra lệnh tới đúng chỗ đó, nên không nhìn thấy khác biệt. Vừa rê vừa click thì mỗi lệnh trỏ tới một chỗ khác, mất lệnh là thấy ngay.
+
+**Cách xử lý.** Lúc game chạy, mod vá hai chỗ trong bộ nhớ. File `EMPIRESX.EXE` trên ổ đĩa không bị sửa.
+
+| Chỗ vá | Gốc | Sau khi vá | Tác dụng |
+|---|---|---|---|
+| `0x51cade` (nhả chuột phải ở bản đồ chính) | `cmp al,1 / je / cmp al,2 / je` | `dec al / cmp al,2 / jbe` | Nhận cả trạng thái 3: đang chọn quân mà chuột lệch lúc giữ nút thì lệnh vẫn ra tại chỗ nhả chuột |
+| `0x45427c + 6*4` (bảng nhảy của bộ phân phối chuột, ô `WM_RBUTTONDBLCLK`) | `0x45416d` (xử lý double-click) | `0x454123` (xử lý nhấn chuột) | Double-click chuột phải được tính như một click phải thường |
+
+- Trước khi vá, mod so sánh từng byte với bản gốc. Nếu không khớp (không phải bản AoE-HD của XArena), mod bỏ qua và ghi vào `aoe_tips.log`.
+- Kéo chuột phải khi không chọn quân vẫn như cũ. Double-click chuột **trái** (chọn tất cả quân cùng loại) không đổi.
+- Bật/tắt ở trang **Tính năng** của bộ cài, hoặc bằng `fix_rclick=1` / `0` trong `aoe_tips.ini`. Mặc định là bật. Đổi khi game đang mở thì mod áp dụng trong khoảng 1 giây.
+- Khi bản vá chạy, `aoe_tips.log` có các dòng `fix_rclick=1 @0051cade` và `fix_rclick=1 @00454294`.
 
 ## Biên dịch
 
