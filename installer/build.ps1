@@ -8,7 +8,10 @@ $tips = 'aoe_tips.txt', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nangcao.txt', 'aoe_ti
 $res = @('/resource:aoetips_mod.dll,aoetips_mod.dll')
 foreach ($f in $tips) { Copy-Item "..\mod\$f" $f -Force; $res += "/resource:$f,$f" }
 $csc = 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe'
-$man = 'app.manifest'; $out = 'AoE-Tips-Mod-Setup.exe'
+# ten file kem phien ban, lay tu Mod.Version trong Installer.cs
+$ver = [regex]::Match([IO.File]::ReadAllText("$PSScriptRoot\Installer.cs"), 'const string Version = "([0-9.]+)"').Groups[1].Value
+if (-not $ver) { throw 'Khong tim thay Version trong Installer.cs' }
+$man = 'app.manifest'; $out = "AoE-Tips-Mod-Setup-v$ver.exe"
 if ($Preview) { (Get-Content app.manifest -Raw).Replace('requireAdministrator', 'asInvoker') | Set-Content preview.manifest; $man = 'preview.manifest'; $out = 'preview.exe' }
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 /win32icon:icon.ico @res `
     /r:System.Windows.Forms.dll /r:System.Drawing.dll "/win32manifest:$man" "/out:$out" Installer.cs Settings.cs Fluent.cs

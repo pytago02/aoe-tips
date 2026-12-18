@@ -19,13 +19,13 @@ Tips chỉ hiện trong trận.
 
 ## Tải về
 
-[![Tải AoE-Tips-Mod-Setup.exe](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-AoE--Tips--Mod--Setup.exe-dea94c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pytago02/aoe-tips/releases/latest/download/AoE-Tips-Mod-Setup.exe)
+[![Tải AoE-Tips-Mod-Setup-v1.4.1.exe](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-AoE--Tips--Mod--Setup--v1.4.1.exe-dea94c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pytago02/aoe-tips/releases/download/v1.4.1/AoE-Tips-Mod-Setup-v1.4.1.exe)
 
-**[⬇ Tải AoE-Tips-Mod-Setup.exe (bản mới nhất)](https://github.com/pytago02/aoe-tips/releases/latest/download/AoE-Tips-Mod-Setup.exe)**. Các bản cũ có ở trang [Releases](https://github.com/pytago02/aoe-tips/releases).
+**[⬇ Tải AoE-Tips-Mod-Setup-v1.4.1.exe (bản mới nhất)](https://github.com/pytago02/aoe-tips/releases/download/v1.4.1/AoE-Tips-Mod-Setup-v1.4.1.exe)**. Các bản cũ có ở trang [Releases](https://github.com/pytago02/aoe-tips/releases).
 
 ## Cài đặt
 
-1. Chạy `AoE-Tips-Mod-Setup.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
+1. Chạy `AoE-Tips-Mod-Setup-v1.4.1.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
    Nếu SmartScreen chặn, bấm **More info**, rồi **Run anyway** (file chưa có chữ ký số).
 2. Kiểm tra ô *Thư mục game*. Bộ cài tự tìm thư mục (qua registry, game đang chạy và các đường dẫn XArena thường gặp); nếu sai, bấm **Chọn...** và chọn thư mục AoE-HD (thư mục có `EMPIRESX.EXE`). Chọn nhầm thư mục `data`, `XArena` hay file `EMPIRESX.EXE` cũng được, bộ cài tự chuyển về đúng thư mục game.
 3. Bấm **CÀI MOD**, rồi mở game và vào trận.
