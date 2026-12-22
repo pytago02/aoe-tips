@@ -119,7 +119,7 @@ static int in_match(void)
     return 0;
 }
 
-static int my_civ(void) // 0 nếu không đọc được
+static int my_civ(void) // 0 nếu KHÔNG đọc được
 {
 #ifdef TIPS_TEST
     return 4;
@@ -150,7 +150,7 @@ static uint32_t my_player(void)
     uint32_t players = rd32(world + 0x40, &ok);
     return ok && players ? rd32(players + cur * 4, &ok) : 0;
 }
-static int cur_age(void) // 1..4, 0 nếu không đọc được
+static int cur_age(void) // 1..4, 0 nếu KHÔNG đọc được
 {
 #ifdef TIPS_TEST
     return 3;
@@ -161,7 +161,7 @@ static int cur_age(void) // 1..4, 0 nếu không đọc được
     int a = (int)(f + 0.5f);
     return a >= 1 && a <= 4 ? a : 0;
 }
-static int map_type(void) // 0..8, -1 nếu không rõ
+static int map_type(void) // 0..8, -1 nếu KHÔNG rõ
 {
 #ifdef TIPS_TEST
     return 1;
@@ -232,10 +232,10 @@ static int g_corner = 1, g_font, g_visible = 1, g_autoF11 = 1, g_autoF4 = 1;
 static wchar_t g_fontName[64] = L"Arial";
 static int g_bold;                 // 1 = chữ đậm toàn bộ
 static int g_outline = 1;          // viền đen quanh chữ
-static int g_level = 1;            // 0 người mới · 1 cơ bản · 2 nâng cao
+static int g_level = 1;            // 0 chi tiết · 1 trung bình · 2 tóm tắt
 static int g_widthCh = 36;         // độ rộng khung (tính theo cỡ chữ)
 static int g_marginX = 8, g_marginY = 0;
-static int g_autoHideMin;          // tự ẩn sau N phút trong trận (0 = không)
+static int g_autoHideMin;          // tự ẩn sau N phút trong trận (0 = KHÔNG)
 static int g_showTraits = 1, g_showUpg = 1;
 static COLORREF g_cTitle = RGB(255, 220, 80), g_cTrait = RGB(120, 210, 255),
                 g_cHead = RGB(255, 220, 80), g_cUnit = RGB(120, 255, 120), g_cText = RGB(255, 255, 255);
@@ -245,14 +245,20 @@ static volatile DWORD g_levelFlash;      // hiện tên cấp độ ở dòng ti
 static int g_onlyAge = 1;          // chỉ hiện mục của đời đang chơi (hoặc đời sắp tới)
 static int g_enemyInfo = 1;        // hiện dân tộc đối thủ + cách đối phó
 static int g_hideDone = 1;         // ẩn nâng cấp đã nghiên cứu
-static int g_fixRClick = 1;        // click phải nhanh không bị Windows nuốt thành double-click
-static int g_mapTips = 1;          // mục "Bản đồ nước": bật = hiện khi bản đồ có nhiều nước, tắt = không hiện
+static int g_fixRClick = 1;        // click phải nhanh KHÔNG bị Windows nuốt thành double-click
+static int g_mapTips = 1;          // mục "Bản đồ nước": bật = hiện khi bản đồ có nhiều nước, tắt = KHÔNG hiện
 static int g_lang;                 // 0 tiếng Việt, 1 English
+static int g_d3kt = 1;             // 1 = hướng dẫn theo luật D3KT (Đời 3 Không Thành), 0 = luật tự do
 static int g_keyHome = VK_F6, g_keyToggle = VK_F7, g_keyCiv = VK_F8, g_keyCorner = VK_F9;
-static const wchar_t *LEVEL_NAME[2][3] = {{L"Người mới", L"Cơ bản", L"Nâng cao"}, {L"Beginner", L"Standard", L"Advanced"}};
-static const wchar_t *LEVEL_FILE[2][3] = {{L"aoe_tips_nguoimoi.txt", L"aoe_tips.txt", L"aoe_tips_nangcao.txt"},
-                                          {L"aoe_tips_en_beginner.txt", L"aoe_tips_en.txt", L"aoe_tips_en_advanced.txt"}};
-static const wchar_t *FOE_FILE[2] = {L"aoe_tips_doithu.txt", L"aoe_tips_en_enemy.txt"};
+static const wchar_t *LEVEL_NAME[2][3] = {{L"Chi tiết", L"Trung bình", L"Tóm tắt"}, {L"Detailed", L"Standard", L"Brief"}};
+// [ngôn ngữ][0 luật D3KT, 1 luật tự do][mức]
+static const wchar_t *LEVEL_FILE[2][2][3] = {
+    {{L"aoe_tips_chitiet.txt", L"aoe_tips.txt", L"aoe_tips_tomtat.txt"},
+     {L"aoe_tips_tudo_chitiet.txt", L"aoe_tips_tudo.txt", L"aoe_tips_tudo_tomtat.txt"}},
+    {{L"aoe_tips_en_detailed.txt", L"aoe_tips_en.txt", L"aoe_tips_en_brief.txt"},
+     {L"aoe_tips_en_open_detailed.txt", L"aoe_tips_en_open.txt", L"aoe_tips_en_open_brief.txt"}}};
+static const wchar_t *FOE_FILE[2][2] = {{L"aoe_tips_doithu.txt", L"aoe_tips_tudo_doithu.txt"},
+                                       {L"aoe_tips_en_enemy.txt", L"aoe_tips_en_open_enemy.txt"}};
 #define TR(vi, en) (g_lang ? (en) : (vi))
 static int g_manual;        // 0 = tự nhận dân tộc; >0 = id dân tộc đang xem thủ công
 static int g_shownCiv;      // dân tộc đang vẽ
@@ -282,7 +288,7 @@ static Page *find_in(Page *arr, int n, int id)
 }
 static Page *find_civ(int id) { return find_in(g_civs, g_ncivs, id); }
 
-// đọc 1 file tips vào arr; trả về 0 nếu không mở được
+// đọc 1 file tips vào arr; trả về 0 nếu KHÔNG mở được
 static int load_pageset(const wchar_t *name, Page *arr, int *n)
 {
     free_pageset(arr, n);
@@ -323,12 +329,14 @@ static int load_pageset(const wchar_t *name, Page *arr, int *n)
 static void load_tips(void)
 {
     g_loadErr[0] = 0;
-    int lv = g_level < 0 || g_level > 2 ? 1 : g_level, lg = g_lang ? 1 : 0;
-    if (!load_pageset(LEVEL_FILE[lg][lv], g_civs, &g_ncivs) &&      // thiếu file cấp độ này
-        !load_pageset(LEVEL_FILE[lg][1], g_civs, &g_ncivs) &&       // -> bản cơ bản cùng ngôn ngữ
+    int lv = g_level < 0 || g_level > 2 ? 1 : g_level, lg = g_lang ? 1 : 0, ru = g_d3kt ? 0 : 1;
+    if (!load_pageset(LEVEL_FILE[lg][ru][lv], g_civs, &g_ncivs) &&  // thiếu file mức này
+        !load_pageset(LEVEL_FILE[lg][ru][1], g_civs, &g_ncivs) &&   // -> bản trung bình cùng ngôn ngữ, cùng luật
+        !load_pageset(LEVEL_FILE[lg][0][1], g_civs, &g_ncivs) &&    // -> bản trung bình luật D3KT
         !load_pageset(L"aoe_tips.txt", g_civs, &g_ncivs))           // -> bản tiếng Việt
         strcpy(g_loadErr, "Khong tim thay aoe_tips.txt trong thu muc game");
-    if (!load_pageset(FOE_FILE[lg], g_foes, &g_nfoes)) load_pageset(FOE_FILE[0], g_foes, &g_nfoes);
+    if (!load_pageset(FOE_FILE[lg][ru], g_foes, &g_nfoes) && !load_pageset(FOE_FILE[lg][0], g_foes, &g_nfoes))
+        load_pageset(FOE_FILE[0][0], g_foes, &g_nfoes);
 }
 
 static COLORREF parse_color(const char *v, COLORREF def)
@@ -405,6 +413,7 @@ static void load_cfg(void)
         else if (!strcmp(k, "map_tips")) g_mapTips = n != 0;
         else if (!strcmp(k, "fix_rclick")) g_fixRClick = n != 0;
         else if (!strcmp(k, "lang")) g_lang = !_stricmp(v, "en");
+        else if (!strcmp(k, "d3kt")) g_d3kt = n != 0;
         else if (!strcmp(k, "key_home")) g_keyHome = parse_key(v, g_keyHome);
         else if (!strcmp(k, "key_toggle")) g_keyToggle = parse_key(v, g_keyToggle);
         else if (!strcmp(k, "key_civ")) g_keyCiv = parse_key(v, g_keyCiv);
@@ -431,9 +440,9 @@ static void save_cfg(void)
     put_color(f, "color_title", g_cTitle); put_color(f, "color_trait", g_cTrait); put_color(f, "color_head", g_cHead);
     put_color(f, "color_unit", g_cUnit); put_color(f, "color_text", g_cText);
     fprintf(f, "only_current_age=%d\r\nenemy_info=%d\r\nhide_done_upgrades=%d\r\n"
-               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\nfix_rclick=%d\r\n",
+               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\nfix_rclick=%d\r\nd3kt=%d\r\n",
             g_onlyAge, g_enemyInfo, g_hideDone, g_mapTips, g_lang ? "en" : "vi",
-            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1, g_fixRClick);
+            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1, g_fixRClick, g_d3kt);
     fclose(f);
 }
 
@@ -535,7 +544,7 @@ static int strip_done(const wchar_t *src, wchar_t *out, int outn)
     return kept > 0;
 }
 
-// số đời trong tên mục: "Đời 3:" / "Age 3:" -> 3; 0 nếu không phải mục theo đời
+// số đời trong tên mục: "Đời 3:" / "Age 3:" -> 3; 0 nếu KHÔNG phải mục theo đời
 static int section_age(const wchar_t *name)
 {
     if (!wcsncmp(name, L"Đời ", 4)) return _wtoi(name + 4);
@@ -566,12 +575,13 @@ static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
         wchar_t *b = dyn(); swprintf(b, 1024, TR(L"%ls   [xem thủ công · %ls: về dân của bạn]", L"%ls   [manual · %ls: back to your civ]"), c->title, key_name(g_keyHome));
         ADD(b, g_cTitle, 1);
     } else if (g_levelFlash && GetTickCount() < g_levelFlash) {
-        wchar_t *b = dyn(); swprintf(b, 1024, TR(L"%ls   [Hướng dẫn: %ls · Shift+%ls đổi]", L"%ls   [Level: %ls · Shift+%ls to change]"),
-                                     c->title, LEVEL_NAME[g_lang ? 1 : 0][g_level % 3], key_name(g_keyCorner));
+        wchar_t *b = dyn(); swprintf(b, 1024, TR(L"%ls   [Hướng dẫn: %ls · %ls · Shift+%ls đổi]", L"%ls   [Level: %ls · %ls · Shift+%ls to change]"),
+                                     c->title, LEVEL_NAME[g_lang ? 1 : 0][g_level % 3],
+                                     g_d3kt ? L"D3KT" : TR(L"luật tự do", L"open rules"), key_name(g_keyCorner));
         ADD(b, g_cTitle, 1);
     } else ADD(c->title, g_cTitle, 1);
 
-    int age = g_manual ? 0 : cur_age();      // xem dân khác thì không lọc theo đời
+    int age = g_manual ? 0 : cur_age();      // xem dân khác thì KHÔNG lọc theo đời
     if (g_showTraits) for (int i = 0; i < c->general.n; i++) ADD(c->general.text[i], g_cTrait, g_bold);
 
     // chọn mục theo đời: mục của đời hiện tại, nếu chưa tới thì mục sắp tới gần nhất
@@ -585,7 +595,7 @@ static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
         }
         target = best ? best : maxA;
     }
-    int water = g_mapTips && is_water_map(map_type()); // tắt = không bao giờ hiện mục nước
+    int water = g_mapTips && is_water_map(map_type()); // tắt = KHÔNG bao giờ hiện mục nước
     for (int j = 0; j < c->nsub; j++) {
         int a = section_age(c->subName[j]);
         if (target && a && a != target) continue;
@@ -846,7 +856,7 @@ static int palette_stale(void)
 // Vẽ overlay: lưu vùng nền rồi ghi pixel overlay
 static inline void put_px(uint8_t *row, int x, uint32_t p, int bpp)
 {
-    if ((p >> 24) != 1) return; // chỉ vẽ pixel chữ (không nền)
+    if ((p >> 24) != 1) return; // chỉ vẽ pixel chữ (KHÔNG nền)
     uint32_t c = p & 0xFFFFFF;
     if (bpp == 8) row[x] = col_index(c);
     else if (bpp == 32) ((uint32_t *)row)[x] = c;
@@ -897,7 +907,7 @@ static void draw_overlay(void)
 }
 
 // Game vừa vẽ vào vùng (x,y,w,h) của primary: cập nhật nền đã lưu cho phần giao
-// với overlay và vẽ lại chữ ngay tại đó — không gỡ overlay nên không chớp.
+// với overlay và vẽ lại chữ ngay tại đó — KHÔNG gỡ overlay nên KHÔNG chớp.
 static void refresh_area(int x, int y, int w, int h)
 {
     int x0 = x > g_sx ? x : g_sx, y0 = y > g_sy ? y : g_sy;
@@ -1019,7 +1029,7 @@ static HRESULT WINAPI h_Blt(void *s, RECT *dr, void *src, RECT *sr, DWORD fl, vo
     c_blt++; stats_tick();
     HRESULT r;
     if (g_shown && palette_stale()) { InterlockedExchange(&g_dirty, 1); logf_("bang mau doi -> to mau lai"); }
-    // đường chính: chữ đi cùng khung hình trong 1 lần blt -> không có khung hình thiếu chữ
+    // đường chính: chữ đi cùng khung hình trong 1 lần blt -> KHÔNG khung hình thiếu chữ
     if (g_shown && !g_dirty && src && *(void ***)src == g_svt && should_show() && !g_dirty && stamp_src(dr, src, sr)) {
         r = o_Blt(s, dr, src, sr, fl, fx);
         unstamp_src();
@@ -1199,7 +1209,7 @@ static int hook_iat(void)
 /* ====================================================================== */
 /*  Sửa lỗi mất click chuột phải khi click nhanh / vừa rê vừa click       */
 /* ====================================================================== */
-//  Hai nguyên nhân, vá cả hai trong bộ nhớ (file game không đổi):
+//  Hai nguyên nhân, vá cả hai trong bộ nhớ (file game KHÔNG đổi):
 //  1. Game ra lệnh đi / cắm cờ lúc NHẢ chuột phải (0x51ca10, bản đồ chính), và chỉ khi trạng thái
 //     nút [view+0xec] là 1/2. Nếu lúc giữ nút chuột lệch > 10px (0x454990), game coi là "kéo"
 //     (trạng thái 3) và bỏ lệnh => rê chuột nhanh trong lúc click là mất lệnh.
@@ -1227,7 +1237,7 @@ static void apply_rclick_fix(void)
         uint8_t cur[16];
         if (!rd(bp->addr, cur, bp->len)) continue;
         int isOrig = !memcmp(cur, bp->orig, bp->len), isFix = !memcmp(cur, bp->fix, bp->len);
-        if (!isOrig && !isFix) { // không phải bản EMPIRESX HD đã biết: không đụng vào
+        if (!isOrig && !isFix) { // KHÔNG phải bản EMPIRESX HD đã biết: KHÔNG đụng vào
             if (applied == -1) logf_("fix_rclick: bo qua %08x (byte khong khop)", (unsigned)bp->addr);
             continue;
         }
@@ -1247,7 +1257,7 @@ static void apply_rclick_fix(void)
 }
 
 /* ====================================================================== */
-/*  7. Phím tắt F6–F9 (game không dùng các phím này khi bấm đơn)           */
+/*  7. Phím tắt F6–F9 (game KHÔNG dùng các phím này khi bấm đơn)           */
 /* ====================================================================== */
 //  F7 ẩn/hiện · F8 xem dân tộc kế · Shift+F8 dân tộc trước · F6 về dân của bạn · F9 đổi góc
 static void request_redraw(void)
@@ -1271,7 +1281,7 @@ static int next_civ_id(int from, int dir)
 /* Tự bật F4 và F11 của game khi vào trận (theo mã xử lý phím của Game Screen):
    F4 : byte [[panel+0x5b4]+0x11c], khác 0 = đang bật
    F11: dword [[panel+0x514]+0x100], khác 0 = đang bật */
-static int key_state(uint32_t panel, UINT vk) // -1 nếu không đọc được
+static int key_state(uint32_t panel, UINT vk) // -1 nếu KHÔNG đọc được
 {
     int ok = 1;
     uint32_t o = rd32(panel + (vk == VK_F4 ? 0x5b4 : 0x514), &ok);
@@ -1309,12 +1319,12 @@ static DWORD WINAPI key_thread(void *arg)
     for (;;) {
         Sleep(30);
         int im = in_match();
-        // tự nạp lại khi aoe_tips.ini hoặc file tips bị sửa (bộ cài / Notepad), không cần mở lại game
+        // tự nạp lại khi aoe_tips.ini hoặc file tips bị sửa (bộ cài / Notepad), KHÔNG cần mở lại game
         if (GetTickCount() - lastCheck > 1000u) {
             lastCheck = GetTickCount();
             ULONGLONG si = file_stamp(L"aoe_tips.ini"), st = 0;
-            for (int i = 0; i < 6; i++) st = st * 31 + file_stamp(LEVEL_FILE[i / 3][i % 3]);
-            st = st * 31 + file_stamp(FOE_FILE[0]); st = st * 31 + file_stamp(FOE_FILE[1]);
+            for (int i = 0; i < 12; i++) st = st * 31 + file_stamp(LEVEL_FILE[i / 6][i / 3 % 2][i % 3]);
+            for (int i = 0; i < 4; i++) st = st * 31 + file_stamp(FOE_FILE[i / 2][i % 2]);
             if (si != stIni || st != stTips) {
                 if (stIni || stTips) {
                     EnterCriticalSection(&g_cs);
@@ -1336,7 +1346,8 @@ static DWORD WINAPI key_thread(void *arg)
                 int ok = 1; uint32_t panel = rd32(ADDR_CUR_PANEL, &ok), vt = ok && panel ? rd32(panel, &ok) : 0;
                 uint32_t nm = panel ? rd32(panel + 0x1c, &ok) : 0; char name[32] = {0};
                 if (nm) rd(nm, name, 31);
-                logf_("in_match=%d panel=%08x vt=%08x name='%s' civ=%d", im, panel, vt, name, my_civ());
+                logf_("in_match=%d panel=%08x vt=%08x name='%s' civ=%d map=%d water=%d", im, panel, vt, name, my_civ(),
+                      map_type(), is_water_map(map_type()));
             }
             request_redraw();
         }
@@ -1348,7 +1359,7 @@ static DWORD WINAPI key_thread(void *arg)
             int ok = 1; uint32_t panel = rd32(ADDR_CUR_PANEL, &ok);
             if (ok && panel && panel != f11Panel) { f11Panel = panel; f11Since = GetTickCount(); f11Tries = 0; f4Tries = 0; }
             // đợi trận ổn định 1.5s rồi bật; thử tối đa 3 lần, mỗi lần cách 1s.
-            // Chỉ làm ngay đầu trận, nên nếu bạn tự tắt thì mod không bật lại.
+            // Chỉ làm ngay đầu trận, nên nếu bạn tự tắt thì mod KHÔNG bật lại.
             const UINT vks[2] = {VK_F4, VK_F11};
             int *tries[2] = {&f4Tries, &f11Tries};
             int en[2] = {g_autoF4, g_autoF11};
@@ -1394,7 +1405,7 @@ static DWORD WINAPI key_thread(void *arg)
                     break;
                 }
                 save_cfg();
-                stIni = file_stamp(L"aoe_tips.ini"); // tự ghi thì không cần nạp lại
+                stIni = file_stamp(L"aoe_tips.ini"); // tự ghi thì KHÔNG cần nạp lại
                 LeaveCriticalSection(&g_cs);
                 request_redraw();
             }

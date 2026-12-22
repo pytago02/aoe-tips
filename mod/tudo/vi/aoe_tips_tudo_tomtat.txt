@@ -1,0 +1,166 @@
+// =====================================================================
+//  AoE-HD Tips — mức TÓM TẮT, LUẬT TỰ DO (KHÔNG theo D3KT): mạnh/yếu một dòng, Đời 3 và Đời 4 đánh
+//  quân gì (UTF-8). Sửa thoải mái. Cùng nội dung với aoe_tips_en_open_brief.txt.
+//  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
+//  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · Shift+F9 đổi mức hướng dẫn
+// =====================================================================
+
+# CIV 1 Egyptian
+Mạnh: sọc đơn, cung R trâu, phù thủy xa
+Yếu: KHÔNG ngựa chém, Horse, pháo to
+## Đời 3:
+!Cung R + Sọc đơn + Phù thủy
+## Đời 4:
+!Đạp đôi + Voi tên + Phù thủy
+## Bản đồ nước:
+!Trireme + Tàu đá
+
+# CIV 2 Greek
+Mạnh: Y nhanh, tàu nhanh
+Yếu: cung yếu, KHÔNG lạc đà, voi
+## Đời 3:
+!Y + Ngựa chém + Pháo nhỏ
+## Đời 4:
+!Y thần + Song pháo thần + Pháo thần
+## Bản đồ nước:
+!Tàu nhanh: Trireme + Tàu đá
+
+# CIV 3 Babylonian
+Mạnh: thành, chòi trâu; phù thủy hồi nhanh
+Yếu: KHÔNG voi, KHÔNG Công 3, áo 3
+## Đời 3:
+!Cung A + Cung R + Phù thủy
+## Đời 4:
+!Z thần + Đạp đôi + Pháo thần
+## Bản đồ nước:
+KHÔNG Trireme: giữ bờ bằng chòi
+
+# CIV 4 Assyrian
+Mạnh: cung bắn nhanh, dân nhanh
+Yếu: Đời 4 yếu
+## Đời 3:
+!Cung R (4-5 BA) + Lạc đà
+## Đời 4:
+!Horse + Pháo to + Z thần
+## Bản đồ nước:
+!Trireme, cung trên bờ
+
+# CIV 5 Minoan
+Mạnh: cung A +2 tầm, tàu rẻ
+Yếu: KHÔNG cung R, voi; ngựa yếu
+## Đời 3:
+!Cung A + Lạc đà + Y
+## Đời 4:
+!Y thần + Cung A + Pháo thần
+## Bản đồ nước:
+!Tàu rẻ: Trireme + Tàu đá
+
+# CIV 6 Hittite
+Mạnh: cung +1 công, pháo trâu
+Yếu: KHÔNG cung A, bẹt, chém vàng
+## Đời 3:
+!Cung R + Pháo nhỏ + Ngựa chém
+## Đời 4:
+!Horse thần + Voi tên + Pháo thần
+## Bản đồ nước:
+KHÔNG Trireme: đánh đất
+
+# CIV 7 Phoenician
+Mạnh: voi rẻ, chặt gỗ nhanh
+Yếu: KHÔNG Horse, pháo to, Công 3
+## Đời 3:
+!Cung A + Cung R + Phù thủy
+## Đời 4:
+!Voi thần + Voi tên + Y thần
+## Bản đồ nước:
+!Trireme + Tàu đá bắn nhanh
+
+# CIV 8 Sumerian
+Mạnh: dân trâu, pháo bắn nhanh
+Yếu: KHÔNG ngựa chém, phù thủy yếu
+## Đời 3:
+!Pháo nhỏ + Sọc đơn + Cung R
+## Đời 4:
+!Pháo thần + Đạp đôi + Horse thần
+## Bản đồ nước:
+!Trireme giữ biển
+
+# CIV 9 Persian
+Mạnh: voi nhanh, săn nhanh
+Yếu: KHÔNG Y, cung R, Bánh xe
+## Đời 3:
+!Cung A + Ngựa chém + Lạc đà
+## Đời 4:
+!Voi thần + Voi tên + Chém thần
+## Bản đồ nước:
+!Trireme + Tàu đá
+
+# CIV 10 Shang
+Mạnh: dân rẻ, lên đời nhanh
+Yếu: KHÔNG voi, KHÔNG quân thế mạnh
+## Đời 3:
+!Cung R + Sọc đơn + Lạc đà
+## Đời 4:
+!Đạp đôi + Horse thần + Song pháo thần
+## Bản đồ nước:
+KHÔNG Trireme: giữ bờ bằng chòi
+
+# CIV 11 Yamato
+Mạnh: ngựa chém, Horse rẻ
+Yếu: KHÔNG cung R, voi, pháo to
+## Đời 3:
+!Ngựa chém + Cung A
+## Đời 4:
+!Horse thần + Chém thần + Y thần
+## Bản đồ nước:
+!Tàu trâu: Trireme + Tàu đá
+
+# CIV 12 Choson
+Mạnh: Z thần trâu, phù thủy rẻ
+Yếu: KHÔNG cung R, voi, lạc đà
+## Đời 3:
+!Z + Phù thủy + Cung A
+## Đời 4:
+!Z thần + Chém thần + Song pháo thần
+## Bản đồ nước:
+!Trireme giữ biển
+
+# CIV 13 Roman
+Mạnh: nhà rẻ, chòi rẻ, Z chém nhanh
+Yếu: ít cung, KHÔNG lạc đà, voi
+## Đời 3:
+!Sọc đơn + Ngựa chém + Y
+## Đời 4:
+!Đạp đôi + Z thần + Pháo thần
+## Bản đồ nước:
+!Trireme + Tàu đá
+
+# CIV 14 Carthaginian
+Mạnh: voi, Y trâu
+Yếu: KHÔNG cung R, toàn quân vàng
+## Đời 3:
+!Y + Lạc đà + Cung A
+## Đời 4:
+!Y thần + Voi thần + Song pháo thần
+## Bản đồ nước:
+!Trireme, tàu chở nhanh
+
+# CIV 15 Palmyran
+Mạnh: dân làm nhanh, lạc đà nhanh
+Yếu: dân đắt, KHÔNG Công 3
+## Đời 3:
+!Lạc đà + Cung R
+## Đời 4:
+!Đạp đôi + Voi thần + Horse thần
+## Bản đồ nước:
+!Trireme giữ biển
+
+# CIV 16 Macedonian
+Mạnh: Y chịu tên, pháo rẻ
+Yếu: KHÔNG phù thủy, cung R, lạc đà
+## Đời 3:
+!Y + Ngựa chém + Pháo nhỏ
+## Đời 4:
+!Y thần + Chém thần + Bẹt
+## Bản đồ nước:
+!Trireme + Tàu đá

@@ -1,0 +1,51 @@
+// AoE-HD Tips — cách đối phó từng dân tộc khi họ là đối thủ, LUẬT TỰ DO (KHÔNG theo D3KT) (UTF-8). Mỗi dân tộc 1 dòng.
+// Cùng nội dung với aoe_tips_en_open_enemy.txt.
+// "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số.
+
+# CIV 1 Egyptian
+sọc đơn, phù thủy → lạc đà, Y đánh sọc đơn; ngựa chém giết phù thủy.
+
+# CIV 2 Greek
+Y → cung, pháo nhỏ bắn từ xa, tránh đánh cận chiến.
+
+# CIV 3 Babylonian
+thành, chòi trâu và phù thủy → pháo nhỏ phá thủ, ngựa chém giết phù thủy.
+
+# CIV 4 Assyrian
+cung bắn nhanh → Y, Z giáp cao; pháo nhỏ bắn đám cung.
+
+# CIV 5 Minoan
+cung A tầm xa, hải quân mạnh → ngựa chém lao vào cung.
+
+# CIV 6 Hittite
+pháo nhỏ trâu, cung mạnh → ngựa chém săn pháo.
+
+# CIV 7 Phoenician
+voi rẻ → phù thủy cải đạo voi, Y chịu đòn.
+
+# CIV 8 Sumerian
+pháo nhỏ, sọc đơn → ngựa chém đánh pháo, lạc đà đánh sọc đơn.
+
+# CIV 9 Persian
+voi → phù thủy cải đạo; Y, Z đánh voi.
+
+# CIV 10 Shang
+dân đông, ngựa và cung → ép sớm, xây chòi giữ nhà.
+
+# CIV 11 Yamato
+ngựa chém, Horse rẻ → Y, lạc đà; chòi bảo vệ dân.
+
+# CIV 12 Choson
+Z thần trâu → cung bắn từ xa, pháo nhỏ.
+
+# CIV 13 Roman
+Z và chòi rẻ → cung đánh Z, pháo nhỏ phá chòi.
+
+# CIV 14 Carthaginian
+voi, Y trâu → cung, pháo nhỏ; phù thủy cải đạo voi.
+
+# CIV 15 Palmyran
+lạc đà và dân trâu → Y, cung đánh lạc đà; ép sớm.
+
+# CIV 16 Macedonian
+Y chịu tên, khó cải đạo → pháo nhỏ và Z thần.
