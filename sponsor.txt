@@ -1,0 +1,4 @@
+# Quảng cáo trong bộ cài AoE Tips Mod (bộ cài tải file này từ nhánh main trên GitHub, xem installer/Sponsor.cs và installer/AdBar.cs)
+# Dải quảng cáo AdsJumbo (trả tiền theo lượt hiển thị) ở cạnh dưới cửa sổ bộ cài. Xoá dòng này để tắt.
+adsjumbo_app=z3jibh9g57mx
+adsjumbo_size=320x50
