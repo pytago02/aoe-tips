@@ -86,7 +86,7 @@ static void logf_(const char *fmt, ...)
 //  vtable 0x54b7f0       = "Game Screen" (đang trong trận)
 //  [0x585e88]            = đối tượng game; game+0x3f4 = world
 //  world+0x3c (short)    = số người chơi; world+0x40 = mảng người chơi; world+0x7c (short) = người chơi hiện tại
-//  player+0x109 (byte)   = dân tộc (1 Ai Cập ... 16 Macedonia)
+//  player+0x109 (byte)   = dân tộc (1 Egyptian ... 16 Macedonian)
 //  player+0x44 (char*)   = tên; player+0x50 (float*) = thuộc tính, [6] = đời hiện tại (1 Đá .. 4 Sắt)
 //  player+0x84 (byte*)   = quan hệ với từng người chơi: 0 đồng minh, 1 trung lập, 3 kẻ địch
 //  player+0x224          = bảng công nghệ: [+0] mảng 8 byte/công nghệ (word +4 = trạng thái, 3 = đã xong), [+4] word số lượng
@@ -249,6 +249,8 @@ static int g_fixRClick = 1;        // click phải nhanh KHÔNG bị Windows nu�
 static int g_mapTips = 1;          // mục "Bản đồ nước": bật = hiện khi bản đồ có nhiều nước, tắt = KHÔNG hiện
 static int g_lang;                 // 0 tiếng Việt, 1 English
 static int g_d3kt = 1;             // 1 = hướng dẫn theo luật D3KT (Đời 3 Không Thành), 0 = luật tự do
+static int g_stats = 1;            // ghi thống kê trận vào thư mục stats
+static int g_statsOverlay = 1;     // trong trận: mốc của bạn + tổng kết cuối trận
 static int g_keyHome = VK_F6, g_keyToggle = VK_F7, g_keyCiv = VK_F8, g_keyCorner = VK_F9;
 static const wchar_t *LEVEL_NAME[2][3] = {{L"Chi tiết", L"Trung bình", L"Tóm tắt"}, {L"Detailed", L"Standard", L"Brief"}};
 // [ngôn ngữ][0 luật D3KT, 1 luật tự do][mức]
@@ -414,6 +416,8 @@ static void load_cfg(void)
         else if (!strcmp(k, "fix_rclick")) g_fixRClick = n != 0;
         else if (!strcmp(k, "lang")) g_lang = !_stricmp(v, "en");
         else if (!strcmp(k, "d3kt")) g_d3kt = n != 0;
+        else if (!strcmp(k, "stats")) g_stats = n != 0;
+        else if (!strcmp(k, "stats_overlay")) g_statsOverlay = n != 0;
         else if (!strcmp(k, "key_home")) g_keyHome = parse_key(v, g_keyHome);
         else if (!strcmp(k, "key_toggle")) g_keyToggle = parse_key(v, g_keyToggle);
         else if (!strcmp(k, "key_civ")) g_keyCiv = parse_key(v, g_keyCiv);
@@ -440,9 +444,11 @@ static void save_cfg(void)
     put_color(f, "color_title", g_cTitle); put_color(f, "color_trait", g_cTrait); put_color(f, "color_head", g_cHead);
     put_color(f, "color_unit", g_cUnit); put_color(f, "color_text", g_cText);
     fprintf(f, "only_current_age=%d\r\nenemy_info=%d\r\nhide_done_upgrades=%d\r\n"
-               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\nfix_rclick=%d\r\nd3kt=%d\r\n",
+               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\nfix_rclick=%d\r\nd3kt=%d\r\n"
+               "stats=%d\r\nstats_overlay=%d\r\n",
             g_onlyAge, g_enemyInfo, g_hideDone, g_mapTips, g_lang ? "en" : "vi",
-            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1, g_fixRClick, g_d3kt);
+            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1, g_fixRClick, g_d3kt,
+            g_stats, g_statsOverlay);
     fclose(f);
 }
 
@@ -453,6 +459,250 @@ static ULONGLONG file_stamp(const wchar_t *name)
     swprintf(p, MAX_PATH, L"%ls\\%ls", g_gameDir, name);
     if (!GetFileAttributesExW(p, GetFileExInfoStandard, &a)) return 0;
     return ((ULONGLONG)a.ftLastWriteTime.dwHighDateTime << 32) | (a.ftLastWriteTime.dwLowDateTime ^ a.nFileSizeLow);
+}
+
+/* ====================================================================== */
+/*  4b. Thống kê trận: ghi số liệu ra <thư mục game>\stats\*.txt           */
+/* ====================================================================== */
+//  Chỉ ĐỌC bộ nhớ game, mỗi 2 giây (giờ trong game) lấy 1 mẫu; ghi file mỗi phút và lúc rời trận.
+//  world+4 = giờ trận (ms, dừng khi tạm dừng); player+0x80 = kết quả (0 đang chơi, 1 thắng -> viccheck.slp, khác = thua)
+//  Thuộc tính người chơi (float): 0 thực, 1 gỗ, 2 đá, 3 vàng, 4 chỗ trống nhà, 6 đời, 11 dân, 19 tổng quân,
+//  20 giết được, 21 số công nghệ, 22 % bản đồ đã khám phá. Mẫu [raw] ghi đủ 48 ô để đối chiếu.
+#define ST_STEP   2       // giây giữa 2 mẫu
+#define ST_MAXS   4000    // ~2 giờ 13 phút
+#define ST_NATTR  48
+#define ST_MAXEV  800
+#define ST_MAXRAW 300
+#define ST_MAXTECH 256
+static const int ST_COLS[] = {0, 1, 2, 3, 4, 6, 11, 19, 20, 21, 22};
+#define ST_NCOL (int)(sizeof ST_COLS / sizeof ST_COLS[0])
+typedef struct {
+    int active, finished, outFlushed;
+    uint32_t world;
+    int lastT, lastRawT, lastFlushT;
+    SYSTEMTIME start;
+    int civ, map, d3kt, players, result;
+    char name[64];
+    Enemy en[8]; int nen;
+    int ageAt[5];                                   // giây lên xong đời 2..4 (-1 = chưa)
+    int prevAge;
+    int avg[5];                                     // trung bình lên đời của 10 trận trước cùng luật (-1 = chưa đủ)
+    int housedFrom, housedTotal, housedCount, maxPop;
+    int16_t techSt[ST_MAXTECH]; int ntech;          // trạng thái công nghệ lần trước
+    int nev; struct { int t, id, st; } ev[ST_MAXEV]; // công nghệ đổi trạng thái
+    int ns; struct { int t; float v[ST_NCOL]; } s[ST_MAXS];
+    int nraw; struct { int t; float v[ST_NATTR]; } raw[ST_MAXRAW];
+    wchar_t path[MAX_PATH];
+} StatRec;
+static StatRec g_rec;
+
+static int game_ms(uint32_t *world_out)
+{
+    int ok = 1;
+    uint32_t game = rd32(ADDR_GAME, &ok), world = ok && game ? rd32(game + 0x3f4, &ok) : 0;
+    uint32_t ms = world ? rd32(world + 4, &ok) : 0;
+    if (world_out) *world_out = world;
+    return ok && world ? (int)ms : -1;
+}
+static int read_attrs(float *v, int n)
+{
+    int ok = 1; uint32_t pl = my_player(), attr = pl ? rd32(pl + 0x50, &ok) : 0;
+    memset(v, 0, n * sizeof *v);
+    return ok && attr && rd(attr, v, n * sizeof *v);
+}
+static int my_result(void) // 0 đang chơi, 1 thắng, 2 thua, -1 KHÔNG đọc được
+{
+    uint8_t b = 0; uint32_t pl = my_player();
+    if (!pl || !rd(pl + 0x80, &b, 1)) return -1;
+    return b == 0 ? 0 : b == 1 ? 1 : 2;
+}
+static void put_utf8(FILE *f, const wchar_t *w)
+{
+    char b[256]; WideCharToMultiByte(CP_UTF8, 0, w, -1, b, sizeof b, NULL, NULL); fputs(b, f);
+}
+
+static void rec_flush(int inMatch)
+{
+    StatRec *r = &g_rec;
+    if (!r->active || r->lastT < 60) return; // trận dưới 1 phút: bỏ
+    wchar_t dir[MAX_PATH], tmp[MAX_PATH];
+    swprintf(dir, MAX_PATH, L"%ls\\stats", g_gameDir);
+    CreateDirectoryW(dir, NULL);
+    if (!r->path[0])
+        swprintf(r->path, MAX_PATH, L"%ls\\%04d%02d%02d_%02d%02d%02d.txt", dir, r->start.wYear, r->start.wMonth,
+                 r->start.wDay, r->start.wHour, r->start.wMinute, r->start.wSecond);
+    swprintf(tmp, MAX_PATH, L"%ls.tmp", r->path);
+    FILE *f = _wfopen(tmp, L"wb");
+    if (!f) return;
+    static const char *RES[] = {"playing", "won", "lost"};
+    const char *res = r->finished ? (r->result == 1 ? "won" : r->result == 2 ? "lost" : "unknown")
+                                  : inMatch ? RES[r->result >= 0 && r->result <= 2 ? r->result : 0] : "unknown";
+    fprintf(f, "; AoE Tips - thong ke tran (UTF-8)\r\nversion=1\r\n");
+    fprintf(f, "start=%04d-%02d-%02d %02d:%02d:%02d\r\n", r->start.wYear, r->start.wMonth, r->start.wDay,
+            r->start.wHour, r->start.wMinute, r->start.wSecond);
+    fprintf(f, "civ=%d\r\nplayer=%s\r\nmap=%d\r\nd3kt=%d\r\nplayers=%d\r\nresult=%s\r\nduration=%d\r\n",
+            r->civ, r->name, r->map, r->d3kt, r->players, res, r->lastT);
+    for (int a = 2; a <= 4; a++) fprintf(f, "age%d=%d\r\n", a, r->ageAt[a]);
+    for (int i = 0; i < r->nen; i++) { fprintf(f, "enemy=%d,", r->en[i].civ); put_utf8(f, r->en[i].name); fputs("\r\n", f); }
+    fputs("[tech]\r\nt,id,state\r\n", f);
+    for (int i = 0; i < r->nev; i++) fprintf(f, "%d,%d,%d\r\n", r->ev[i].t, r->ev[i].id, r->ev[i].st);
+    fputs("[samples]\r\nt", f);
+    for (int c = 0; c < ST_NCOL; c++) fprintf(f, ",a%d", ST_COLS[c]);
+    fputs("\r\n", f);
+    for (int i = 0; i < r->ns; i++) {
+        fprintf(f, "%d", r->s[i].t);
+        for (int c = 0; c < ST_NCOL; c++) fprintf(f, ",%g", r->s[i].v[c]);
+        fputs("\r\n", f);
+    }
+    fputs("[raw]\r\n", f);
+    for (int i = 0; i < r->nraw; i++) {
+        fprintf(f, "%d", r->raw[i].t);
+        for (int c = 0; c < ST_NATTR; c++) fprintf(f, ",%g", r->raw[i].v[c]);
+        fputs("\r\n", f);
+    }
+    fclose(f);
+    MoveFileExW(tmp, r->path, MOVEFILE_REPLACE_EXISTING);
+}
+
+// trung bình mốc lên đời từ các file trận đã ghi (10 trận gần nhất cùng luật, cần ít nhất 3 trận có mốc đó)
+static int cmp_wstr(const void *a, const void *b) { return wcscmp((const wchar_t *)a, (const wchar_t *)b); }
+static void load_avgs(int d3kt, int *avg)
+{
+    static wchar_t names[600][32];
+    int nn = 0;
+    wchar_t pat[MAX_PATH]; WIN32_FIND_DATAW fd;
+    for (int a = 0; a < 5; a++) avg[a] = -1;
+    swprintf(pat, MAX_PATH, L"%ls\\stats\\*.txt", g_gameDir);
+    HANDLE h = FindFirstFileW(pat, &fd);
+    if (h == INVALID_HANDLE_VALUE) return;
+    do { if (nn < 600 && wcslen(fd.cFileName) < 32) wcscpy(names[nn++], fd.cFileName); } while (FindNextFileW(h, &fd));
+    FindClose(h);
+    qsort(names, nn, sizeof names[0], cmp_wstr);
+    int sum[5] = {0}, cnt[5] = {0}, used = 0;
+    for (int i = nn - 1; i >= 0 && used < 10; i--) {
+        wchar_t fp[MAX_PATH]; swprintf(fp, MAX_PATH, L"%ls\\stats\\%ls", g_gameDir, names[i]);
+        FILE *f = _wfopen(fp, L"rb");
+        if (!f) continue;
+        char line[128]; int d = 1, ag[5] = {-1, -1, -1, -1, -1};
+        while (fgets(line, sizeof line, f) && line[0] != '[') {
+            if (!strncmp(line, "d3kt=", 5)) d = atoi(line + 5);
+            else if (!strncmp(line, "age", 3) && line[3] >= '2' && line[3] <= '4' && line[4] == '=') ag[line[3] - '0'] = atoi(line + 5);
+        }
+        fclose(f);
+        if ((d != 0) != (d3kt != 0)) continue;
+        used++;
+        for (int a = 2; a <= 4; a++) if (ag[a] > 0) { sum[a] += ag[a]; cnt[a]++; }
+    }
+    for (int a = 2; a <= 4; a++) if (cnt[a] >= 3) avg[a] = sum[a] / cnt[a];
+}
+
+static void rec_begin(uint32_t world, int t)
+{
+    StatRec *r = &g_rec;
+    memset(r, 0, sizeof *r);
+    r->active = 1; r->world = world; r->lastT = t; r->lastRawT = -1000; r->lastFlushT = t;
+    GetLocalTime(&r->start);
+    if (t > 5) { // vào giữa trận (nạp game đã lưu): lùi giờ bắt đầu cho khớp
+        FILETIME ft; SystemTimeToFileTime(&r->start, &ft);
+        ULARGE_INTEGER u = {{ft.dwLowDateTime, ft.dwHighDateTime}}; u.QuadPart -= (ULONGLONG)t * 10000000ull;
+        ft.dwLowDateTime = u.LowPart; ft.dwHighDateTime = u.HighPart; FileTimeToSystemTime(&ft, &r->start);
+    }
+    r->civ = my_civ(); r->map = map_type(); r->d3kt = g_d3kt;
+    r->ageAt[2] = r->ageAt[3] = r->ageAt[4] = -1;
+    r->prevAge = cur_age();
+    r->housedFrom = -1;
+    load_avgs(r->d3kt, r->avg);
+    int ok = 1; uint32_t pl = my_player(), np = pl ? rd32(pl + 0x44, &ok) : 0;
+    if (np && rd(np, r->name, 63)) {
+        r->name[63] = 0; wchar_t w[64]; MultiByteToWideChar(CP_ACP, 0, r->name, -1, w, 64);
+        WideCharToMultiByte(CP_UTF8, 0, w, -1, r->name, sizeof r->name, NULL, NULL);
+        for (char *c = r->name; *c; c++) if (*c == '\r' || *c == '\n') *c = ' ';
+    }
+    int16_t cnt = 0; uint32_t game = rd32(ADDR_GAME, &ok);
+    if (game && rd(world + 0x3c, &cnt, 2)) r->players = cnt - 1; // trừ Gaia
+    r->nen = enemies(r->en, 8);
+    // trạng thái công nghệ ban đầu (KHÔNG ghi sự kiện)
+    uint32_t tt = pl ? rd32(pl + 0x224, &ok) : 0, arr = tt ? rd32(tt, &ok) : 0;
+    int16_t n = 0;
+    if (arr && rd(tt + 4, &n, 2) && n > 0) {
+        r->ntech = n > ST_MAXTECH ? ST_MAXTECH : n;
+        for (int i = 0; i < r->ntech; i++) { r->techSt[i] = -1; rd(arr + i * 8 + 4, &r->techSt[i], 2); }
+    }
+    logf_("thong ke: tran moi t=%d civ=%d map=%d players=%d enemies=%d", t, r->civ, r->map, r->players, r->nen);
+}
+
+static void rec_sample(int t)
+{
+    StatRec *r = &g_rec;
+    float a[ST_NATTR];
+    if (!read_attrs(a, ST_NATTR)) return;
+    if (r->ns < ST_MAXS) {
+        r->s[r->ns].t = t;
+        for (int c = 0; c < ST_NCOL; c++) r->s[r->ns].v[c] = a[ST_COLS[c]];
+        r->ns++;
+    }
+    if (t - r->lastRawT >= 30 && r->nraw < ST_MAXRAW) {
+        r->lastRawT = t; r->raw[r->nraw].t = t; memcpy(r->raw[r->nraw].v, a, sizeof a); r->nraw++;
+    }
+    int age = (int)(a[6] + 0.5f);
+    if (age >= 2 && age <= 4 && age > r->prevAge) {
+        for (int k = r->prevAge + 1; k <= age; k++) if (k >= 2 && r->ageAt[k] < 0) r->ageAt[k] = t;
+        logf_("thong ke: len doi %d luc %d:%02d", age, t / 60, t % 60);
+    }
+    if (age >= 1 && age <= 4) r->prevAge = age;
+    // bị chặn nhà: hết chỗ trống nhưng chưa đạt giới hạn 50 dân
+    int housed = a[4] <= 0 && a[11] > 0 && a[11] < 50;
+    if (housed && r->housedFrom < 0) { r->housedFrom = t; r->housedCount++; }
+    if (!housed && r->housedFrom >= 0) { r->housedTotal += t - r->housedFrom; r->housedFrom = -1; }
+    if ((int)a[11] > r->maxPop) r->maxPop = (int)a[11];
+    // công nghệ đổi trạng thái (bấm nghiên cứu / xong)
+    int ok = 1; uint32_t pl = my_player(), tt = pl ? rd32(pl + 0x224, &ok) : 0, arr = tt ? rd32(tt, &ok) : 0;
+    for (int i = 0; arr && i < r->ntech; i++) {
+        int16_t st = -1;
+        if (!rd(arr + i * 8 + 4, &st, 2) || st == r->techSt[i]) continue;
+        r->techSt[i] = st;
+        if (r->nev < ST_MAXEV) { r->ev[r->nev].t = t; r->ev[r->nev].id = i; r->ev[r->nev].st = st; r->nev++; }
+    }
+    int res = my_result();
+    if (res >= 0) r->result = res;
+    if (r->nen == 0) r->nen = enemies(r->en, 8); // quan hệ ngoại giao có thể đặt sau vài giây
+}
+
+// Gọi liên tục từ key_thread. im = đang ở màn hình trận.
+static void rec_tick(int im)
+{
+    if (!g_stats) { g_rec.active = 0; return; }
+    StatRec *r = &g_rec;
+    if (!im) {
+        if (r->active && !r->outFlushed) { // rời màn hình trận (tổng kết, menu, thoát): ghi 1 lần
+            r->outFlushed = 1;
+            int res = my_result();
+            if (res > 0) { r->result = res; r->finished = 1; }
+            rec_flush(0);
+            logf_("thong ke: roi tran t=%d ket qua=%d, %d mau", r->lastT, r->result, r->ns);
+        }
+        return;
+    }
+    uint32_t world = 0; int ms = game_ms(&world);
+    if (ms < 0 || !world) return;
+    int t = ms / 1000;
+    if (!r->active || world != r->world || t < r->lastT - 10) { // trận mới (hoặc world dùng lại địa chỉ cũ)
+        if (r->active && !r->outFlushed) rec_flush(0);
+        rec_begin(world, t);
+        rec_sample(t);
+        return;
+    }
+    r->outFlushed = 0;
+    if (r->finished) { // quay lại trận sau khi xem tổng kết: ghi tiếp
+        int res = my_result();
+        if (res == 0) r->finished = 0;
+    }
+    if (t >= r->lastT + ST_STEP) {
+        r->lastT = t;
+        rec_sample(t);
+        if (r->result > 0 && !r->finished) { r->finished = 1; g_hiddenThisMatch = 0; rec_flush(1); logf_("thong ke: ket qua=%d luc %d", r->result, t); }
+        if (t - r->lastFlushT >= 60) { r->lastFlushT = t; rec_flush(1); }
+    }
 }
 
 /* ====================================================================== */
@@ -557,6 +807,11 @@ static wchar_t g_dyn[48][1024]; // chuỗi dựng động cho 1 lần build
 static int g_ndyn;
 static wchar_t *dyn(void) { return g_ndyn < 48 ? g_dyn[g_ndyn++] : g_dyn[47]; }
 
+// mốc lên đời: mục tiêu (giây) theo luật [d3kt][đời]
+static const int AGE_TARGET[2][5] = {{0, 0, 570, 1020, 1680}, {0, 0, 540, 900, 1800}};
+static void fmt_t(wchar_t *b, int s) { if (s < 0) wcscpy(b, L"—"); else swprintf(b, 16, L"%d:%02d", s / 60, s % 60); }
+static int stats_on(void) { return g_stats && g_statsOverlay && g_rec.active && !g_manual; }
+
 static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
 {
     (void)buf; (void)bufn;
@@ -568,6 +823,46 @@ static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
         wchar_t *b = dyn();
         swprintf(b, 1024, TR(L"Chưa có tips cho dân tộc #%d (%ls: xem dân tộc khác)", L"No tips for civilization #%d (%ls: other civs)"), g_shownCiv, key_name(g_keyCiv));
         ADD(b, C_GREY, 0);
+        return n;
+    }
+    // hết trận (thắng/thua): bảng tổng kết thay cho tips
+    if (stats_on() && g_rec.finished && g_rec.result > 0) {
+        StatRec *r = &g_rec;
+        wchar_t *b = dyn(), t2[16], t3[16], t4[16], th[16];
+        swprintf(b, 1024, TR(L"Tổng kết trận · %ls", L"Match summary · %ls"), r->result == 1 ? TR(L"Thắng", L"Victory") : TR(L"Thua", L"Defeat"));
+        ADD(b, g_cTitle, 1);
+        fmt_t(t2, r->ageAt[2]); fmt_t(t3, r->ageAt[3]); fmt_t(t4, r->ageAt[4]);
+        b = dyn(); swprintf(b, 1024, TR(L"Đời 2 %ls · Đời 3 %ls · Đời 4 %ls · trận dài %d:%02d", L"Age 2 %ls · Age 3 %ls · Age 4 %ls · length %d:%02d"),
+                            t2, t3, t4, r->lastT / 60, r->lastT % 60);
+        ADD(b, g_cText, g_bold);
+        int hs = r->housedTotal + (r->housedFrom >= 0 ? r->lastT - r->housedFrom : 0);
+        fmt_t(th, hs);
+        b = dyn(); swprintf(b, 1024, TR(L"Dân tối đa %d · bị chặn nhà %ls (%d lần)", L"Peak pop %d · housed %ls (%d times)"), r->maxPop, th, r->housedCount);
+        ADD(b, g_cText, g_bold);
+        int nGood = 0, nBad = 0;
+        const int *tg = AGE_TARGET[r->d3kt != 0];
+        for (int a = 2; a <= 4; a++) {
+            int t = r->ageAt[a], av = r->avg[a];
+            if (t < 0) continue;
+            wchar_t ts[16], ds[16]; fmt_t(ts, t);
+            b = dyn();
+            if (av > 0) {
+                fmt_t(ds, t <= av ? av - t : t - av);
+                swprintf(b, 1024, t <= av ? TR(L"Đời %d lúc %ls, nhanh hơn trung bình %ls", L"Age %d at %ls, %ls faster than your average")
+                                          : TR(L"Đời %d lúc %ls, chậm hơn trung bình %ls", L"Age %d at %ls, %ls slower than your average"), a, ts, ds);
+            } else {
+                fmt_t(ds, tg[a]);
+                swprintf(b, 1024, TR(L"Đời %d lúc %ls (mục tiêu %ls)", L"Age %d at %ls (target %ls)"), a, ts, ds);
+            }
+            int good = av > 0 ? t <= av : t <= tg[a];
+            ADD(b, good ? C_GREEN : C_RED, g_bold);
+            if (good) nGood++; else nBad++;
+        }
+        if (hs >= 30) { b = dyn(); swprintf(b, 1024, TR(L"Cần cải thiện: bị chặn nhà %ls, xây nhà sớm hơn", L"To improve: housed for %ls, build houses earlier"), th); ADD(b, C_RED, g_bold); }
+        else if (r->lastT > 600) ADD(TR(L"Làm tốt: hầu như KHÔNG bị chặn nhà", L"Well done: almost never housed"), C_GREEN, g_bold);
+        b = dyn(); swprintf(b, 1024, TR(L"Xem đủ ở trang Thống kê của bộ cài · %ls: ẩn", L"Full details on the installer's Statistics page · %ls: hide"), key_name(g_keyToggle));
+        ADD(b, C_GREY, 0);
+        (void)nGood; (void)nBad;
         return n;
     }
     // tiêu đề
@@ -623,6 +918,39 @@ static int build_lines(OLine *L, int max, wchar_t *buf, int bufn)
             }
             if (t[0] == L'!') ADD(t + 1, g_cUnit, 1); else ADD(t, g_cText, g_bold);
         }
+    }
+
+    // mốc của bạn: đời vừa lên so với trung bình, mục tiêu đời kế
+    if (stats_on() && g_rec.lastT > 0) {
+        StatRec *r = &g_rec;
+        const int *tg = AGE_TARGET[r->d3kt != 0];
+        int last = 0;
+        for (int a = 2; a <= 4; a++) if (r->ageAt[a] >= 0) last = a;
+        int nxt = r->prevAge >= 1 && r->prevAge < 4 ? r->prevAge + 1 : 0;
+        int shown = 0;
+        if (last) {
+            wchar_t *b = dyn(), ts[16], ds[16]; int t = r->ageAt[last], av = r->avg[last];
+            fmt_t(ts, t);
+            if (av > 0) {
+                fmt_t(ds, t <= av ? av - t : t - av);
+                swprintf(b, 1024, t <= av ? TR(L"Mốc: Đời %d lúc %ls · nhanh hơn TB %ls", L"You: Age %d at %ls · %ls faster than avg")
+                                          : TR(L"Mốc: Đời %d lúc %ls · chậm hơn TB %ls", L"You: Age %d at %ls · %ls slower than avg"), last, ts, ds);
+                ADD(b, t <= av ? C_GREEN : C_RED, g_bold);
+            } else {
+                fmt_t(ds, tg[last]);
+                swprintf(b, 1024, TR(L"Mốc: Đời %d lúc %ls (mục tiêu %ls)", L"You: Age %d at %ls (target %ls)"), last, ts, ds);
+                ADD(b, t <= tg[last] ? C_GREEN : C_RED, g_bold);
+            }
+            shown = 1;
+        }
+        if (nxt >= 2) {
+            wchar_t *b = dyn(), ts[16], as[16]; fmt_t(ts, tg[nxt]); fmt_t(as, r->avg[nxt]);
+            if (r->avg[nxt] > 0) swprintf(b, 1024, TR(L"Đời %d: mục tiêu %ls · trung bình của bạn %ls", L"Age %d: target %ls · your average %ls"), nxt, ts, as);
+            else swprintf(b, 1024, TR(L"Đời %d: mục tiêu %ls", L"Age %d: target %ls"), nxt, ts);
+            ADD(b, C_GREY, g_bold);
+            shown = 1;
+        }
+        (void)shown;
     }
 
     // đối thủ
@@ -1319,6 +1647,7 @@ static DWORD WINAPI key_thread(void *arg)
     for (;;) {
         Sleep(30);
         int im = in_match();
+        rec_tick(im);
         // tự nạp lại khi aoe_tips.ini hoặc file tips bị sửa (bộ cài / Notepad), KHÔNG cần mở lại game
         if (GetTickCount() - lastCheck > 1000u) {
             lastCheck = GetTickCount();
@@ -1377,6 +1706,9 @@ static DWORD WINAPI key_thread(void *arg)
             unsigned h = 2166136261u;
 #define MIX(v) (h = (h ^ (unsigned)(v)) * 16777619u)
             MIX(cur_age()); MIX(g_mapTips ? is_water_map(map_type()) : 0);
+            if (g_stats && g_statsOverlay) {
+                MIX(g_rec.finished * 8 + g_rec.result); MIX(g_rec.ageAt[2] + g_rec.ageAt[3] * 7 + g_rec.ageAt[4] * 13);
+            }
             if (g_hideDone) for (size_t u = 0; u < sizeof UPG / sizeof UPG[0]; u++) MIX(tech_done(UPG[u].id));
             if (g_enemyInfo) { Enemy e[8]; int ne = enemies(e, 8); MIX(ne); for (int q = 0; q < ne; q++) MIX(e[q].civ); }
 #undef MIX
@@ -1431,7 +1763,7 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)
         load_tips();
         apply_rclick_fix();
         int ok = hook_iat();
-        logf_("AoE Tips mod v4 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
+        logf_("AoE Tips mod v1.5 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
         CloseHandle(CreateThread(NULL, 0, key_thread, NULL, 0, NULL));
     }
     return TRUE;

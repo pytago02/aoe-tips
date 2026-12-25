@@ -19,6 +19,7 @@ static class UI
 static class Prefs
 {
     public static bool CheckUpdate = true;
+    public static int WinW, WinH; public static bool WinMax;   // kích thước cửa sổ bộ cài lần trước (pixel)
     static string File_ { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AoETipsMod", "installer.ini"); } }
     public static void Load()
     {
@@ -31,6 +32,9 @@ static class Prefs
                 string k = raw.Substring(0, eq).Trim(), v = raw.Substring(eq + 1).Trim();
                 if (k == "ui_lang") UI.En = v == "en";
                 else if (k == "check_update") CheckUpdate = v != "0";
+                else if (k == "win_w") int.TryParse(v, out WinW);
+                else if (k == "win_h") int.TryParse(v, out WinH);
+                else if (k == "win_max") WinMax = v == "1";
             }
         } catch { }
     }
@@ -38,7 +42,8 @@ static class Prefs
     {
         try {
             Directory.CreateDirectory(Path.GetDirectoryName(File_));
-            File.WriteAllText(File_, "ui_lang=" + (UI.En ? "en" : "vi") + "\r\ncheck_update=" + (CheckUpdate ? 1 : 0) + "\r\n");
+            File.WriteAllText(File_, "ui_lang=" + (UI.En ? "en" : "vi") + "\r\ncheck_update=" + (CheckUpdate ? 1 : 0) + "\r\n"
+                + "win_w=" + WinW + "\r\nwin_h=" + WinH + "\r\nwin_max=" + (WinMax ? 1 : 0) + "\r\n");
         } catch { }
     }
 }
@@ -49,7 +54,7 @@ class Cfg
     public int Corner = 1, Font = 0, Bold = 0, Outline = 1, Level = 1, Visible = 1, Width = 36,
                MarginX = 8, MarginY = 0, AutoHide = 0, ShowTraits = 1, ShowUpg = 1, AutoF4 = 1, AutoF11 = 1;
     // tính năng v1.2
-    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, MapTips = 1, FixRClick = 1, Lang = 0, D3kt = 1,
+    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, MapTips = 1, FixRClick = 1, Lang = 0, D3kt = 1, Stats = 1, StatsOverlay = 1,
                KeyHome = 6, KeyToggle = 7, KeyCiv = 8, KeyCorner = 9;
     public string FontName = "Arial";
     public Color CTitle = Color.FromArgb(255, 220, 80), CTrait = Color.FromArgb(120, 210, 255),
@@ -134,6 +139,8 @@ class Cfg
                 case "map_tips": c.MapTips = n != 0 ? 1 : 0; break;
                 case "fix_rclick": c.FixRClick = n != 0 ? 1 : 0; break;
                 case "d3kt": c.D3kt = n != 0 ? 1 : 0; break;
+                case "stats": c.Stats = n != 0 ? 1 : 0; break;
+                case "stats_overlay": c.StatsOverlay = n != 0 ? 1 : 0; break;
                 case "lang": c.Lang = v.ToLowerInvariant() == "en" ? 1 : 0; hasLang = true; break;
                 case "key_home": c.KeyHome = Key(v, c.KeyHome); break;
                 case "key_toggle": c.KeyToggle = Key(v, c.KeyToggle); break;
@@ -158,7 +165,7 @@ class Cfg
         W("only_current_age", OnlyAge); W("enemy_info", EnemyInfo); W("hide_done_upgrades", HideDone); W("map_tips", MapTips);
         W("lang", Lang == 1 ? "en" : "vi");
         W("key_home", "F" + KeyHome); W("key_toggle", "F" + KeyToggle); W("key_civ", "F" + KeyCiv); W("key_corner", "F" + KeyCorner);
-        W("fix_rclick", FixRClick); W("d3kt", D3kt);
+        W("fix_rclick", FixRClick); W("d3kt", D3kt); W("stats", Stats); W("stats_overlay", StatsOverlay);
         File.WriteAllText(Path.Combine(gameDir, "aoe_tips.ini"), sb.ToString(), new UTF8Encoding(false));
     }
 
@@ -410,6 +417,11 @@ class PreviewBox : Control
                 else L.Add(new Ln { T = t, C = Cfg.CText, B = bold });
             }
         }
+        if (Cfg.Stats != 0 && Cfg.StatsOverlay != 0) {   // mốc của bạn (số liệu giả lập)
+            L.Add(new Ln { T = TR("Mốc: Đời 3 lúc 15:40 · nhanh hơn TB 0:57", "You: Age 3 at 15:40 · 0:57 faster than avg"), C = Color.FromArgb(120, 255, 120), B = bold });
+            L.Add(new Ln { T = TR("Đời 4: mục tiêu ", "Age 4: target ") + (Cfg.D3kt != 0 ? "30:00" : "28:00") + TR(" · trung bình của bạn 31:20", " · your average 31:20"),
+                C = Color.FromArgb(190, 190, 190), B = bold });
+        }
         if (Cfg.EnemyInfo != 0 && Foes != null) {
             TipsCiv foe = null;
             int want = Civ.Id == 9 ? 2 : 9;   // giả lập đối thủ: Persian (hoặc Greek)
@@ -507,7 +519,7 @@ class SettingsPage : Panel
     bool winAspect, aspectLoaded;
     Switch tAspect;
     DropDown[] cbKey = new DropDown[4];
-    Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick;
+    Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick, tStats, tStatsOv;
     Swatch[] sw = new Swatch[5];
     PreviewBox preview;
     InfoBar msg;
@@ -530,7 +542,7 @@ class SettingsPage : Panel
         Controls.Add(title);
 
         // ---------- TÙY CHỈNH
-        look = new ScrollHost { Bounds = new Rectangle(P, Top, LW, size.Height - Top) };
+        look = new ScrollHost { Bounds = new Rectangle(P, Top, LW, size.Height - Top), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left };
         Controls.Add(look);
         int W = look.Inner;
         levels = new RadioList(W - 56 - 18, Cfg.LevelName, UI.En
@@ -569,7 +581,7 @@ class SettingsPage : Panel
         tF11 = new Switch(); look.Add(new Row(W, "\uE7FC", UI.S("Tự bật F11 khi vào trận", "Turn on F11 in a match"), null, tF11), 4);
 
         // ---------- TÍNH NĂNG
-        feat = new ScrollHost { Bounds = new Rectangle(P, Top, LW, size.Height - Top) };
+        feat = new ScrollHost { Bounds = new Rectangle(P, Top, LW, size.Height - Top), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left };
         Controls.Add(feat);
         feat.Add(new Section(UI.S("Trong trận", "In the match"), W), 0);
         tD3kt = new Switch(); feat.Add(new Row(W, "\uE8A5", UI.S("Hướng dẫn theo luật D3KT", "Guide for D3KT rules"),
@@ -582,6 +594,12 @@ class SettingsPage : Panel
             UI.S("Dân tộc của đối thủ và cách đánh với họ", "Your enemies' civilizations and how to beat them"), tEnemy), 4);
         tMap = new Switch(); feat.Add(new Row(W, "\uE909", UI.S("Mẹo bản đồ nước", "Water-map tips"),
             UI.S("Mục 'Bản đồ nước' khi chơi bản đồ đảo, ven biển...", "The 'Water map' section on island, coastal... maps"), tMap), 4);
+
+        feat.Add(new Section(UI.S("Thống kê", "Statistics"), W), 18);
+        tStats = new Switch(); feat.Add(new Row(W, "\uE9D2", UI.S("Ghi số liệu mỗi trận", "Record every match"),
+            UI.S("Mốc lên đời, dân số, nhà, tài nguyên... lưu trong thư mục stats của game; xem ở trang Thống kê", "Age-up times, population, housing, resources... saved in the game's stats folder; see the Statistics page"), tStats), 6);
+        tStatsOv = new Switch(); feat.Add(new Row(W, "\uE7B3", UI.S("Mốc của bạn trong trận", "Your milestones in the match"),
+            UI.S("Trong tips: lên đời nhanh/chậm hơn trung bình, mục tiêu đời kế; hết trận hiện bảng tổng kết", "In the tips: age-ups vs your average, the next age's target; a summary when the match ends"), tStatsOv), 4);
 
         feat.Add(new Section(UI.S("Sửa lỗi game", "Game fixes"), W), 18);
         tRClick = new Switch(); feat.Add(new Row(W, "\uE962", UI.S("Sửa lỗi mất click chuột phải", "Fix missed right-clicks"),
@@ -606,22 +624,23 @@ class SettingsPage : Panel
         // ---------- cột phải: xem trước (chung)
         int R = P + LW + 12, RW = size.Width - R - P;
         Controls.Add(new Label { Text = UI.S("Xem trước", "Preview"), Location = new Point(R, Top + 6), AutoSize = true, Font = Theme.F(10.5f, true), ForeColor = Theme.Text, BackColor = Theme.Bg });
-        cbCiv = new DropDown(180) { Location = new Point(R + RW - 180, Top) };
+        cbCiv = new DropDown(180) { Location = new Point(R + RW - 180, Top), Anchor = AnchorStyles.Top | AnchorStyles.Right };
         Controls.Add(cbCiv);
-        preview = new PreviewBox { Bounds = new Rectangle(R, Top + 42, RW, 300), Cfg = cfg, BackColor = Theme.Bg };
+        preview = new PreviewBox { Bounds = new Rectangle(R, Top + 42, RW, 300), Cfg = cfg, BackColor = Theme.Bg, Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right };
         Controls.Add(preview);
-        btnSave = new Btn(UI.S("Lưu cài đặt", "Save settings"), true) { Bounds = new Rectangle(R, Top + 356, RW - 128, 34), Glyph = "\uE74E" };
+        btnSave = new Btn(UI.S("Lưu cài đặt", "Save settings"), true) { Bounds = new Rectangle(R, Top + 356, RW - 128, 34), Glyph = "\uE74E", Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right };
         btnSave.Click += delegate { Save(); };
         Controls.Add(btnSave);
-        var btnReset = new Btn(UI.S("Mặc định", "Defaults"), false) { Bounds = new Rectangle(R + RW - 118, Top + 356, 118, 34) };
+        var btnReset = new Btn(UI.S("Mặc định", "Defaults"), false) { Bounds = new Rectangle(R + RW - 118, Top + 356, 118, 34), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
         btnReset.Click += delegate {
             var lv = cfg.Level; var lg = cfg.Lang; cfg = new Cfg(); cfg.Level = lv; cfg.Lang = lg; preview.Cfg = cfg; Fill();
             msg.Show(0, UI.S("Đã đặt lại mặc định (chưa lưu).", "Defaults restored (not saved yet)."));
         };
         Controls.Add(btnReset);
-        msg = new InfoBar(RW) { Location = new Point(R, Top + 402) };
+        msg = new InfoBar(RW) { Location = new Point(R, Top + 402), Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right };
         Controls.Add(msg);
         Controls.Add(new Label { Bounds = new Rectangle(R, size.Height - 52, RW, 44), Font = Theme.F(8.5f), ForeColor = Theme.Text3, BackColor = Theme.Bg,
+            Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
             Text = UI.S("Xem trước: Đời 3, bản đồ Hill Country (mục Bản đồ nước ẩn), đối thủ Persian, đã nâng Chặt gỗ 2, Bánh xe.",
                         "Preview: Age 3, Hill Country (Water map section hidden), a Persian enemy, Artisanship and Wheel done.") });
 
@@ -644,7 +663,7 @@ class SettingsPage : Panel
         EventHandler ch = delegate { if (!loading) Read(); };
         foreach (var c in new[] { cbFont, cbSize, cbCorner, cbHide, cbWidth, cbLang }) c.SelectedIndexChanged += ch;
         foreach (var c in cbKey) c.SelectedIndexChanged += ch;
-        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick }) t.Changed += ch;
+        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick, tStats, tStatsOv }) t.Changed += ch;
         foreach (var s in sw) s.Changed += delegate { if (!loading) { Read(); loading = true; cbPalette.SelectedIndex = PalIndex(); loading = false; } };
         cbPalette.SelectedIndexChanged += delegate {
             if (loading || cbPalette.SelectedIndex >= Cfg.PaletteName.Length) return;
@@ -723,6 +742,7 @@ class SettingsPage : Panel
         cbPalette.SelectedIndex = PalIndex();
         tD3kt.On = cfg.D3kt != 0;
         tOnlyAge.On = cfg.OnlyAge != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0; tRClick.On = cfg.FixRClick != 0;
+        tStats.On = cfg.Stats != 0; tStatsOv.On = cfg.StatsOverlay != 0;
         cbLang.SelectedIndex = cfg.Lang;
         cbWin.SelectedIndex = winMode; tAspect.On = winAspect;
         int[] keys = { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
@@ -743,6 +763,7 @@ class SettingsPage : Panel
         cfg.CTitle = sw[0].Color; cfg.CTrait = sw[1].Color; cfg.CHead = sw[2].Color; cfg.CUnit = sw[3].Color; cfg.CText = sw[4].Color;
         cfg.D3kt = tD3kt.On ? 1 : 0;
         cfg.OnlyAge = tOnlyAge.On ? 1 : 0; cfg.HideDone = tHideDone.On ? 1 : 0; cfg.EnemyInfo = tEnemy.On ? 1 : 0; cfg.MapTips = tMap.On ? 1 : 0; cfg.FixRClick = tRClick.On ? 1 : 0;
+        cfg.Stats = tStats.On ? 1 : 0; cfg.StatsOverlay = tStatsOv.On ? 1 : 0;
         cfg.Lang = Math.Max(0, cbLang.SelectedIndex);
         cfg.KeyHome = Cfg.KeyOpts[Math.Max(0, cbKey[0].SelectedIndex)]; cfg.KeyToggle = Cfg.KeyOpts[Math.Max(0, cbKey[1].SelectedIndex)];
         cfg.KeyCiv = Cfg.KeyOpts[Math.Max(0, cbKey[2].SelectedIndex)]; cfg.KeyCorner = Cfg.KeyOpts[Math.Max(0, cbKey[3].SelectedIndex)];

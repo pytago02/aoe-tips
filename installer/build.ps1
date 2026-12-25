@@ -16,6 +16,6 @@ if (-not $ver) { throw 'Khong tim thay Version trong Installer.cs' }
 $man = 'app.manifest'; $out = "AoE-Tips-Mod-Setup-v$ver.exe"
 if ($Preview) { (Get-Content app.manifest -Raw).Replace('requireAdministrator', 'asInvoker') | Set-Content preview.manifest; $man = 'preview.manifest'; $out = 'preview.exe' }
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 /win32icon:icon.ico @res `
-    /r:System.Windows.Forms.dll /r:System.Drawing.dll "/win32manifest:$man" "/out:$out" Installer.cs Settings.cs Fluent.cs
+    /r:System.Windows.Forms.dll /r:System.Drawing.dll "/win32manifest:$man" "/out:$out" Installer.cs Settings.cs Fluent.cs Stats.cs
 if ($LASTEXITCODE) { throw "csc loi $LASTEXITCODE" }
 "OK: $out"

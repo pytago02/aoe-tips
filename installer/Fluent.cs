@@ -337,8 +337,10 @@ class Row : FControl
     public Control Accessory, Below;
     public bool Clickable, Big;
     public string ActionGlyph = "";
-    int topH, th, dh;
+    int topH, th, dh, laidW;
     const TextFormatFlags Wrap = TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.TextBoxControl;
+
+    protected override void OnSizeChanged(EventArgs e) { base.OnSizeChanged(e); if (Width != laidW) Relayout(); }
 
     public Row(int width, string glyph, string title, string desc, Control accessory, Control below, bool big)
     {
@@ -365,6 +367,8 @@ class Row : FControl
 
     public void Relayout()
     {
+        laidW = Width;
+        if (Below != null) Below.Width = Math.Max(60, Width - TextLeft - 18);
         int tw = Math.Max(60, Width - TextLeft - AccW - 18);
         th = TextRenderer.MeasureText(Title ?? "", TitleFont, new Size(tw, 0), Wrap).Height;
         dh = string.IsNullOrEmpty(Desc) ? 0 : TextRenderer.MeasureText(Desc, Theme.F(9f), new Size(tw, 0), Wrap).Height;
@@ -455,13 +459,14 @@ class Swatch : FControl
 // thanh thông báo: 0 thông tin, 1 thành công, 2 lưu ý, 3 lỗi
 class InfoBar : FControl
 {
-    int sev;
+    int sev, laidW;
     public bool HasText { get { return !string.IsNullOrEmpty(Text); } }
+    protected override void OnSizeChanged(EventArgs e) { base.OnSizeChanged(e); if (Width != laidW && HasText) Show(sev, Text); }
     public InfoBar(int width) { Width = width; Height = 48; Visible = false; }
     const TextFormatFlags Wrap = TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.TextBoxControl;
     public void Show(int severity, string text)
     {
-        sev = severity; Text = text ?? "";
+        sev = severity; Text = text ?? ""; laidW = Width;
         int h = TextRenderer.MeasureText(Text, Theme.F(9.5f), new Size(Width - 64, 0), Wrap).Height;
         Height = Math.Max(48, h + 26);
         Visible = HasText; Invalidate();
@@ -547,8 +552,13 @@ class ScrollHost : FControl
         ScrollTo(scroll);
     }
     int MaxScroll { get { return Math.Max(0, Content.Height - Height); } }
-    void ScrollTo(int v) { scroll = Math.Max(0, Math.Min(MaxScroll, v)); Content.Top = -scroll; Invalidate(); }
-    protected override void OnResize(EventArgs e) { base.OnResize(e); Reflow(); }
+    public void ScrollTo(int v) { scroll = Math.Max(0, Math.Min(MaxScroll, v)); Content.Top = -scroll; Invalidate(); }
+    protected override void OnResize(EventArgs e)
+    {
+        base.OnResize(e);
+        foreach (var kv in stack) if (kv.Key.Width != Inner) kv.Key.Width = Inner;
+        Reflow();
+    }
     protected override void OnMouseWheel(MouseEventArgs e) { ScrollTo(scroll - e.Delta / 2); }
     Rectangle Thumb()
     {

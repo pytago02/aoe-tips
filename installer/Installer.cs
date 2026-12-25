@@ -15,6 +15,7 @@ using System.Windows.Forms;
 static class Program
 {
     public static bool Restart;   // đổi ngôn ngữ giao diện: dựng lại cửa sổ
+    public static bool Shot;      // đang chụp ảnh kiểm tra: KHÔNG lưu kích thước cửa sổ
 
     [STAThread]
     static void Main(string[] args)
@@ -47,13 +48,16 @@ static class Program
         }
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        // --shot <file.png> [install|settings|features|guide|end] [vi|en] [dark|light]: chụp giao diện ra ảnh để kiểm tra (KHÔNG cài gì)
+        // --shot <file.png> [install|settings|features|stats[:y]|guide|end] [vi|en] [dark|light]: chụp giao diện ra ảnh để kiểm tra (KHÔNG cài gì)
         if (args.Length >= 2 && args[0] == "--shot") {
             if (args.Length >= 4) UI.En = args[3] == "en";
             if (args.Length >= 5) Theme.Init(args[4]);
+            Program.Shot = true; Prefs.WinW = Prefs.WinH = 0; Prefs.WinMax = false;
             var f = new MainForm(null, false);
+            string sz = Environment.GetEnvironmentVariable("AOETIPS_SHOT_SIZE");
+            if (!string.IsNullOrEmpty(sz)) { var p2 = sz.Split('x'); f.Load += delegate { f.MinimumSize = Size.Empty; f.ClientSize = new Size(int.Parse(p2[0]), int.Parse(p2[1])); }; }
             string pg = args.Length >= 3 ? args[2] : "install";
-            if (pg == "settings") f.ShowPageNo(1); else if (pg == "features") f.ShowPageNo(2);
+            if (pg == "settings") f.ShowPageNo(1); else if (pg == "features") f.ShowPageNo(2); else if (pg.StartsWith("stats")) { f.ShowPageNo(3); if (pg.Length > 6) f.ScrollStats(int.Parse(pg.Substring(6))); }
             else if (pg == "guide" || pg == "end") f.ShowGuide(pg == "end");
             if (pg == "popup") {   // mở danh sách font rồi chụp màn hình thật
                 f.ShowPageNo(1);
@@ -97,7 +101,7 @@ static class Program
 
 static class Mod
 {
-    public const string Version = "1.4.1";
+    public const string Version = "1.5";
     public const string Repo = "pytago02/aoe-tips";
 
     public static bool IsGameDir(string d)
@@ -444,7 +448,7 @@ class GuideView : FControl
 // cột điều hướng: logo, các trang, ngôn ngữ
 class NavPane : Panel
 {
-    public NavPane() { DoubleBuffered = true; BackColor = Theme.Bg; }
+    public NavPane() { DoubleBuffered = true; ResizeRedraw = true; BackColor = Theme.Bg; }
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics;
@@ -466,9 +470,10 @@ class MainForm : Form
     Row rowStatus, rowEdit, rowLog, rowOpen;
     Btn btnInstall, btnUninstall, btnUpdate;
     InfoBar lblMsg;
-    NavItem[] nav = new NavItem[4];
+    NavItem[] nav = new NavItem[5];
     Panel pageInstall, pageGuide;
     SettingsPage pageSettings;
+    StatsPage pageStats;
     Switch tUpdate;
     string updateUrl;
     const int FW = 1100, FH = 660, NW = 220, P = 24;
@@ -481,34 +486,36 @@ class MainForm : Form
         Text = UI.S("AoE Tips Mod - Cài đặt", "AoE Tips Mod - Setup");
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(FW, FH);
-        FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
+        FormBorderStyle = FormBorderStyle.Sizable; MaximizeBox = true;
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Theme.Bg; ForeColor = Theme.Text; Font = Theme.F(10f);
         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
         // thanh điều hướng
-        var np = new NavPane { Bounds = new Rectangle(0, 0, NW, FH) };
-        string[] names = UI.En ? new[] { "Install", "Appearance", "Features", "Guide" } : new[] { "Cài mod", "Tùy chỉnh", "Tính năng", "Hướng dẫn" };
-        string[] glyphs = { "\uE896", "\uE790", "\uE713", "\uE897" };
-        for (int i = 0; i < 4; i++) {
+        var np = new NavPane { Bounds = new Rectangle(0, 0, NW, FH), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left };
+        string[] names = UI.En ? new[] { "Install", "Appearance", "Features", "Statistics", "Guide" } : new[] { "Cài mod", "Tùy chỉnh", "Tính năng", "Thống kê", "Hướng dẫn" };
+        string[] glyphs = { "\uE896", "\uE790", "\uE713", "\uE9D2", "\uE897" };
+        for (int i = 0; i < 5; i++) {
             int k = i;
             nav[i] = new NavItem(glyphs[i], names[i]) { Bounds = new Rectangle(8, 84 + i * 44, NW - 16, 40) };
             nav[i].Click += delegate { ShowPageNo(k); };
             np.Controls.Add(nav[i]);
         }
-        btnUpdate = new Btn("", true) { Bounds = new Rectangle(12, FH - 128, NW - 24, 34), Glyph = "\uE896", Visible = false };
+        btnUpdate = new Btn("", true) { Bounds = new Rectangle(12, FH - 128, NW - 24, 34), Glyph = "\uE896", Visible = false, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
         btnUpdate.Click += delegate { if (updateUrl != null) try { Process.Start(updateUrl); } catch { } };
         np.Controls.Add(btnUpdate);
-        var seg = new Segmented(new[] { "Tiếng Việt", "English" }, UI.En ? 1 : 0, NW - 24) { Location = new Point(12, FH - 54) };
+        var seg = new Segmented(new[] { "Tiếng Việt", "English" }, UI.En ? 1 : 0, NW - 24) { Location = new Point(12, FH - 54), Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
         seg.Picked += i => { UI.En = i == 1; Prefs.Save(); Program.Restart = true; Close(); };
         np.Controls.Add(seg);
         Controls.Add(np);
 
         var page = new Rectangle(NW, 0, FW - NW, FH);
-        pageInstall = new Panel { Bounds = page, BackColor = Theme.Bg };
-        pageSettings = new SettingsPage(() => GameDir, TipsText, page.Size) { Location = page.Location, Visible = false };
-        pageGuide = new Panel { Bounds = page, BackColor = Theme.Bg, Visible = false };
-        Controls.Add(pageInstall); Controls.Add(pageSettings); Controls.Add(pageGuide);
+        var all4 = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        pageInstall = new Panel { Bounds = page, BackColor = Theme.Bg, Anchor = all4 };
+        pageSettings = new SettingsPage(() => GameDir, TipsText, page.Size) { Location = page.Location, Visible = false, Anchor = all4 };
+        pageGuide = new Panel { Bounds = page, BackColor = Theme.Bg, Visible = false, Anchor = all4 };
+        pageStats = new StatsPage(() => GameDir, page.Size, P) { Location = page.Location, Visible = false, Anchor = all4 };
+        Controls.Add(pageInstall); Controls.Add(pageSettings); Controls.Add(pageStats); Controls.Add(pageGuide);
         BuildInstallPage();
         BuildGuidePage();
         ShowPageNo(0);
@@ -517,6 +524,23 @@ class MainForm : Form
         Refresh2();
         pageSettings.Reload(true);
         HandleCreated += delegate { Theme.Window(Handle); };
+        // cửa sổ kéo giãn được: KHÔNG nhỏ hơn kích thước gốc, nhớ kích thước lần trước
+        Load += delegate {
+            MinimumSize = Size;
+            if (Prefs.WinW > 0 && Prefs.WinH > 0) {
+                var wa = Screen.FromControl(this).WorkingArea;
+                Size = new Size(Math.Min(Math.Max(Prefs.WinW, MinimumSize.Width), wa.Width), Math.Min(Math.Max(Prefs.WinH, MinimumSize.Height), wa.Height));
+                CenterToScreen();
+            }
+            if (Prefs.WinMax) WindowState = FormWindowState.Maximized;
+        };
+        FormClosing += delegate {
+            if (Program.Shot) return;
+            Prefs.WinMax = WindowState == FormWindowState.Maximized;
+            var b = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+            Prefs.WinW = b.Width; Prefs.WinH = b.Height;
+            Prefs.Save();
+        };
         Shown += delegate {
             ActiveControl = nav[Page]; txtDir.Box.SelectionLength = 0;
             if (checkUpdate && Prefs.CheckUpdate) StartUpdateCheck(false);
@@ -525,13 +549,15 @@ class MainForm : Form
 
     GuideView guide;
     public void OpenFontList() { pageSettings.OpenFontList(); }
-    public void ShowGuide(bool end) { ShowPageNo(3); if (end) guide.End(); }
+    public void ShowGuide(bool end) { ShowPageNo(4); if (end) guide.End(); }
+    public void ScrollStats(int y) { pageStats.ScrollTo(y); }
 
     public void ShowPageNo(int i)
     {
         Page = i;
-        for (int k = 0; k < 4; k++) { nav[k].Selected = k == i; nav[k].Invalidate(); }
-        pageInstall.Visible = i == 0; pageSettings.Visible = i == 1 || i == 2; pageGuide.Visible = i == 3;
+        for (int k = 0; k < 5; k++) { nav[k].Selected = k == i; nav[k].Invalidate(); }
+        pageInstall.Visible = i == 0; pageSettings.Visible = i == 1 || i == 2; pageStats.Visible = i == 3; pageGuide.Visible = i == 4;
+        if (i == 3) pageStats.Reload();
         if (i == 1 || i == 2) { pageSettings.SetMode(i - 1); pageSettings.Reload(false); }
     }
 
@@ -582,7 +608,7 @@ class MainForm : Form
     {
         var p = pageInstall;
         p.Controls.Add(PageTitle(UI.S("Cài mod", "Install")));
-        var host = installHost = new ScrollHost { Bounds = new Rectangle(P, 72, p.Width - P - 10, FH - 72) };
+        var host = installHost = new ScrollHost { Bounds = new Rectangle(P, 72, p.Width - P - 10, FH - 72), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right };
         p.Controls.Add(host);
         int W = host.Inner;
 
@@ -599,11 +625,11 @@ class MainForm : Form
 
         // thư mục game
         var dirp = new Panel { Size = new Size(W - 56 - 18, 34) };
-        txtDir = new TextField { Bounds = new Rectangle(0, 0, dirp.Width - 120, 34), BackColor = Theme.Card };
+        txtDir = new TextField { Bounds = new Rectangle(0, 0, dirp.Width - 120, 34), BackColor = Theme.Card, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
         txtDir.Box.TextChanged += delegate { Refresh2(); };
         txtDir.Box.Leave += delegate { FixDir(); };
         txtDir.Box.KeyDown += (o, e) => { if (e.KeyCode == Keys.Enter) { FixDir(); e.SuppressKeyPress = true; } };
-        var browse = new Btn(UI.S("Chọn...", "Browse..."), false) { Bounds = new Rectangle(dirp.Width - 110, 0, 110, 34), BackColor = Theme.Card };
+        var browse = new Btn(UI.S("Chọn...", "Browse..."), false) { Bounds = new Rectangle(dirp.Width - 110, 0, 110, 34), BackColor = Theme.Card, Anchor = AnchorStyles.Top | AnchorStyles.Right };
         browse.Click += delegate { Browse(); };
         dirp.Controls.Add(txtDir); dirp.Controls.Add(browse);
         host.Add(new Row(W, "\uE8B7", UI.S("Thư mục game", "Game folder"),
@@ -642,7 +668,7 @@ class MainForm : Form
     void BuildGuidePage()
     {
         pageGuide.Controls.Add(PageTitle(UI.S("Hướng dẫn", "Guide")));
-        var rt = guide = new GuideView { Bounds = new Rectangle(P, 72, FW - NW - 2 * P, FH - 72 - P) };
+        var rt = guide = new GuideView { Bounds = new Rectangle(P, 72, FW - NW - 2 * P, FH - 72 - P), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right };
         Action<string, string> H = (v, e) => rt.Add(0, null, UI.S(v, e));
         Action<string, string> T = (v, e) => rt.Add(1, null, UI.S(v, e));
         Action<string, string, string> K = (k, v, e) => rt.Add(2, k, UI.S(v, e));
@@ -687,12 +713,21 @@ class MainForm : Form
         K2("Nâng cấp", "Upgrades", "Nâng cấp đã nghiên cứu tự biến mất khỏi danh sách", "Researched upgrades drop off the list");
         K2("Đối thủ", "Enemies", "Dân tộc của đối thủ và cách đánh với họ", "Enemy civilizations and how to beat them");
         K2("Bản đồ nước", "Water map", "Mẹo đánh thuyền khi chơi bản đồ đảo, ven biển, Địa Trung Hải...", "Naval tips on island, coastal, Mediterranean... maps");
+        K2("Thống kê", "Statistics", "Ghi số liệu mỗi trận; trong trận hiện mốc lên đời của bạn và bảng tổng kết khi hết trận", "Records every match; in the match shows your age-up times and a summary at the end");
         K2("Click phải", "Right-click", "Sửa lỗi click phải (đi quân, cắm cờ) bị mất lệnh khi click nhanh hoặc vừa rê chuột vừa click", "Fixes right-clicks (move, rally point) being dropped when clicking fast or while moving the mouse");
         K2("Ngôn ngữ", "Language", "Nội dung tips bằng tiếng Việt hoặc tiếng Anh", "Tips text in Vietnamese or English");
         K2("Phím tắt", "Hotkeys", "Chọn phím riêng cho từng việc (F1, F2, F6–F9, F12)", "Choose your own key for each action (F1, F2, F6–F9, F12)");
         T("Khung Xem trước cho thấy ngay tips sẽ trông thế nào. Bấm Lưu cài đặt để áp dụng; nếu game đang mở, mod tự áp dụng trong khoảng 1 giây.",
           "The Preview shows how the tips will look. Click Save settings to apply; if the game is running, the mod picks it up within about 1 second.");
         T("Muốn tự viết tips: ở trang Cài mod bấm \"Sửa nội dung tips\". Lưu file là mod tự cập nhật.", "To write your own tips: on the Install page click \"Edit tips text\". Saving the file updates the mod.");
+        Gap();
+        H("Trang Thống kê", "Statistics page");
+        T("Mod tự ghi số liệu của mỗi trận dài hơn 1 phút vào thư mục stats trong thư mục game (chỉ trên máy bạn, KHÔNG gửi đi đâu).",
+          "The mod records every match longer than 1 minute into the stats folder inside the game folder (only on your PC, nothing is sent anywhere).");
+        T("   • Mốc lên Đời 2, 3, 4 so với mục tiêu của luật và trung bình 10 trận trước của bạn", "   • Age 2, 3, 4 times against the rules' target and your average over the last 10 matches");
+        T("   • Dân số theo thời gian, lúc bị chặn nhà, tài nguyên tồn trong kho, nâng cấp Bánh xe", "   • Population over time, when you were housed, floating resources, the Wheel upgrade");
+        T("   • Danh sách \"Cần cải thiện\" và \"Làm tốt\" cho từng trận", "   • A \"To improve\" and \"Done well\" list for each match");
+        T("Lọc theo dân tộc, luật và số trận; bấm một trận trong bảng để xem chi tiết.", "Filter by civilization, rules and number of matches; click a match in the table for details.");
         Gap();
         H("Bản mới", "Updates");
         T("Bộ cài tự hỏi GitHub xem có bản mới KHÔNG (tắt được ở trang Cài mod). Có bản mới thì nút \"Tải bản mới\" hiện ở cột bên trái.",

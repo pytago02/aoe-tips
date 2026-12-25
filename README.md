@@ -19,13 +19,13 @@ Tips chỉ hiện trong trận.
 
 ## Tải về
 
-[![Tải AoE-Tips-Mod-Setup-v1.4.1.exe](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-AoE--Tips--Mod--Setup--v1.4.1.exe-dea94c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pytago02/aoe-tips/releases/download/v1.4.1/AoE-Tips-Mod-Setup-v1.4.1.exe)
+[![Tải AoE-Tips-Mod-Setup-v1.5.exe](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-AoE--Tips--Mod--Setup--v1.5.exe-dea94c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pytago02/aoe-tips/releases/download/v1.5/AoE-Tips-Mod-Setup-v1.5.exe)
 
-**[⬇ Tải AoE-Tips-Mod-Setup-v1.4.1.exe (bản mới nhất)](https://github.com/pytago02/aoe-tips/releases/download/v1.4.1/AoE-Tips-Mod-Setup-v1.4.1.exe)**. Các bản cũ có ở trang [Releases](https://github.com/pytago02/aoe-tips/releases).
+**[⬇ Tải AoE-Tips-Mod-Setup-v1.5.exe (bản mới nhất)](https://github.com/pytago02/aoe-tips/releases/download/v1.5/AoE-Tips-Mod-Setup-v1.5.exe)**. Các bản cũ có ở trang [Releases](https://github.com/pytago02/aoe-tips/releases).
 
 ## Cài đặt
 
-1. Chạy `AoE-Tips-Mod-Setup-v1.4.1.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
+1. Chạy `AoE-Tips-Mod-Setup-v1.5.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
    Nếu SmartScreen chặn, bấm **More info**, rồi **Run anyway** (file chưa có chữ ký số).
 2. Kiểm tra ô *Thư mục game*. Bộ cài tự tìm thư mục (qua registry, game đang chạy và các đường dẫn XArena thường gặp); nếu sai, bấm **Chọn...** và chọn thư mục AoE-HD (thư mục có `EMPIRESX.EXE`). Chọn nhầm thư mục `data`, `XArena` hay file `EMPIRESX.EXE` cũng được, bộ cài tự chuyển về đúng thư mục game.
 3. Bấm **CÀI MOD**, rồi mở game và vào trận.
@@ -86,12 +86,24 @@ Phím Shift dùng chung với phím Đổi góc và phím Dân khác, kể cả 
 |---|---|
 | `mod/` | Mã nguồn mod (`aoetips.c`, `dsound.def`) và các script cài/cập nhật dùng khi phát triển |
 | `mod/<luật>/<ngôn ngữ>/` | Nội dung tips: 3 mức (Chi tiết, Trung bình, Tóm tắt) và file đối thủ. Luật: `d3kt` (Đời 3 KHÔNG Thành), `tudo` (luật tự do); ngôn ngữ: `vi`, `en`. Ví dụ `mod/d3kt/vi/` có `aoe_tips_chitiet.txt`, `aoe_tips.txt`, `aoe_tips_tomtat.txt`, `aoe_tips_doithu.txt`. Khi cài, các file được chép phẳng vào thư mục game |
-| `installer/` | Bộ cài giao diện (WinForms, C# 5): `Installer.cs` (cài/gỡ, hướng dẫn, kiểm tra bản mới), `Settings.cs` (trang tùy chỉnh và tính năng), `Fluent.cs` (các điều khiển tự vẽ kiểu Windows 11) |
+| `installer/` | Bộ cài giao diện (WinForms, C# 5): `Installer.cs` (cài/gỡ, hướng dẫn, kiểm tra bản mới), `Settings.cs` (trang tùy chỉnh và tính năng), `Fluent.cs` (các điều khiển tự vẽ kiểu Windows 11), `Stats.cs` (trang thống kê và các quy tắc nhận xét) |
 | `tools/reh.py` | Script hỗ trợ dịch ngược `EMPIRESX.EXE` (pefile + capstone) |
 
 Mod đọc cài đặt từ `aoe_tips.ini` trong thư mục game (`d3kt=1` là luật D3KT, `d3kt=0` là luật tự do), và tự nạp lại khi file này hoặc file tips thay đổi.
 
 Trong file tips, mục `## Đời N:` / `## Age N:` được lọc theo đời hiện tại, mục `## Bản đồ nước:` / `## Water map:` chỉ hiện trên bản đồ nước, và dòng bắt đầu bằng `Nâng cấp` / `Upgrades` được lọc bỏ nâng cấp đã nghiên cứu.
+
+## Thống kê trận
+
+Mod ghi số liệu của mỗi trận dài hơn 1 phút vào `stats\YYYYMMDD_HHMMSS.txt` trong thư mục game. File chỉ nằm trên máy, KHÔNG gửi đi đâu; gỡ mod KHÔNG xoá thư mục này. Trang **Thống kê** của bộ cài đọc các file này để vẽ biểu đồ và chỉ ra điểm cần cải thiện.
+
+- Mỗi 2 giây (giờ trong game, tạm dừng thì KHÔNG tính) mod lấy một mẫu: thực, gỗ, đá, vàng, chỗ trống trong nhà, đời, dân, quân giết được, số công nghệ, % bản đồ đã khám phá. Mỗi 30 giây ghi thêm toàn bộ 48 ô thuộc tính (mục `[raw]`) để đối chiếu.
+- Mục `[tech]` ghi mỗi lần một công nghệ đổi trạng thái (`3` = xong), dùng để biết lúc nghiên cứu Bánh xe.
+- Kết quả: `won` / `lost` khi game hiện màn hình thắng/thua, `unknown` khi thoát giữa chừng.
+- Trong trận, khung tips hiện mốc lên đời so với trung bình 10 trận trước cùng luật và mục tiêu của đời kế; hết trận hiện bảng tổng kết.
+- Bật/tắt ở trang **Tính năng**, hoặc bằng `stats=1` / `0` (ghi số liệu) và `stats_overlay=1` / `0` (hiện trong trận) trong `aoe_tips.ini`.
+
+Địa chỉ bộ nhớ dùng thêm: `world+4` = giờ trận (ms); `player+0x80` = kết quả (0 đang chơi, 1 thắng; màn hình tổng kết `0x478c2c` / `0x47945a` đọc ô này để chọn `viccheck.slp` hay `defcheck.slp`). Ý nghĩa các ô thuộc tính ngoài ô đời (`[6]`) theo cách đánh số tài nguyên chuẩn của AoE và cần kiểm tra lại bằng mục `[raw]` sau vài trận.
 
 ## Sửa lỗi click chuột phải
 
@@ -118,7 +130,7 @@ Trong file tips, mục `## Đời N:` / `## Age N:` được lọc theo đời h
 
 ## Biên dịch
 
-Biên dịch mod (cần [zig](https://ziglang.org/), ví dụ `pip install ziglang`):
+Biên dịch mod (cần [zig](https://ziglang.org/), ví dụ `pip install ziglang`, chạy được với Python 3.12):
 
 ```
 cd mod
