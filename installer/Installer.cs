@@ -20,6 +20,7 @@ static class Program
     [STAThread]
     static void Main(string[] args)
     {
+        WebView2Libs.Hook();   // thư viện WebView2 nhúng trong exe (dải quảng cáo)
         Prefs.Load();
         Theme.Init(null);
         // chế độ dòng lệnh (KHÔNG giao diện): --install <thư mục game> | --uninstall <thư mục game>
@@ -475,6 +476,9 @@ class MainForm : Form
     SettingsPage pageSettings;
     StatsPage pageStats;
     Switch tUpdate;
+    SponsorCard sponsor;
+    AdBar adBar;
+    NavPane navPane;
     string updateUrl;
     const int FW = 1100, FH = 660, NW = 220, P = 24;
 
@@ -492,7 +496,7 @@ class MainForm : Form
         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
         // thanh điều hướng
-        var np = new NavPane { Bounds = new Rectangle(0, 0, NW, FH), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left };
+        var np = navPane = new NavPane { Bounds = new Rectangle(0, 0, NW, FH), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left };
         string[] names = UI.En ? new[] { "Install", "Appearance", "Features", "Statistics", "Guide" } : new[] { "Cài mod", "Tùy chỉnh", "Tính năng", "Thống kê", "Hướng dẫn" };
         string[] glyphs = { "\uE896", "\uE790", "\uE713", "\uE9D2", "\uE897" };
         for (int i = 0; i < 5; i++) {
@@ -501,9 +505,17 @@ class MainForm : Form
             nav[i].Click += delegate { ShowPageNo(k); };
             np.Controls.Add(nav[i]);
         }
-        btnUpdate = new Btn("", true) { Bounds = new Rectangle(12, FH - 128, NW - 24, 34), Glyph = "\uE896", Visible = false, Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
+        btnUpdate = new Btn("", true) { Bounds = new Rectangle(12, FH - 128, NW - 24, 34), Glyph = "\uE896", Visible = false };
         btnUpdate.Click += delegate { if (updateUrl != null) try { Process.Start(updateUrl); } catch { } };
         np.Controls.Add(btnUpdate);
+        // ô tài trợ: hiện bản đệm ngay, tải bản mới từ GitHub sau khi cửa sổ mở
+        sponsor = new SponsorCard(NW - 24) { Left = 12, BackColor = Theme.Bg };
+        sponsor.VisibleChanged += delegate { LayoutNavBottom(); };
+        np.Controls.Add(sponsor);
+        np.Resize += delegate { LayoutNavBottom(); };
+        btnUpdate.VisibleChanged += delegate { LayoutNavBottom(); };
+        var cached = Sponsor.LoadCached();
+        sponsor.Ad = cached.Card;
         var seg = new Segmented(new[] { "Tiếng Việt", "English" }, UI.En ? 1 : 0, NW - 24) { Location = new Point(12, FH - 54), Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
         seg.Picked += i => { UI.En = i == 1; Prefs.Save(); Program.Restart = true; Close(); };
         np.Controls.Add(seg);
@@ -516,6 +528,12 @@ class MainForm : Form
         pageGuide = new Panel { Bounds = page, BackColor = Theme.Bg, Visible = false, Anchor = all4 };
         pageStats = new StatsPage(() => GameDir, page.Size, P) { Location = page.Location, Visible = false, Anchor = all4 };
         Controls.Add(pageInstall); Controls.Add(pageSettings); Controls.Add(pageStats); Controls.Add(pageGuide);
+        // dải quảng cáo ở cạnh dưới vùng nội dung (ẩn khi chưa có mã AdsJumbo)
+        adBar = new AdBar { Bounds = new Rectangle(NW, FH - AdBar.H, FW - NW, AdBar.H), Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right };
+        adBar.VisibleChanged += delegate { LayoutAdBar(); };
+        Controls.Add(adBar);
+        // đã biết có quảng cáo từ lần trước: cửa sổ cao thêm một dải để nội dung KHÔNG bị chật
+        if (cached.AdApp.Length > 0) ClientSize = new Size(FW, FH + AdBar.H);
         BuildInstallPage();
         BuildGuidePage();
         ShowPageNo(0);
@@ -544,7 +562,10 @@ class MainForm : Form
         Shown += delegate {
             ActiveControl = nav[Page]; txtDir.Box.SelectionLength = 0;
             if (checkUpdate && Prefs.CheckUpdate) StartUpdateCheck(false);
+            if (Program.Shot) { if (cached.AdApp.Length > 0) adBar.Placeholder(); }
+            else { adBar.Start(cached.AdApp, cached.AdSize); StartSponsorFetch(); }
         };
+        LayoutNavBottom();
     }
 
     GuideView guide;
@@ -559,6 +580,36 @@ class MainForm : Form
         pageInstall.Visible = i == 0; pageSettings.Visible = i == 1 || i == 2; pageStats.Visible = i == 3; pageGuide.Visible = i == 4;
         if (i == 3) pageStats.Reload();
         if (i == 1 || i == 2) { pageSettings.SetMode(i - 1); pageSettings.Reload(false); }
+    }
+
+    // xếp phần đáy cột trái từ dưới lên: nút ngôn ngữ (cố định) → ô tài trợ → nút tải bản mới
+    void LayoutNavBottom()
+    {
+        if (navPane == null || sponsor == null) return;
+        int y = navPane.Height - 86;
+        if (sponsor.Visible) { sponsor.Top = y - sponsor.Height; y = sponsor.Top - 8; }
+        btnUpdate.Top = y - btnUpdate.Height;
+    }
+
+    // có dải quảng cáo thì các trang ngắn lại đúng bằng chiều cao dải
+    void LayoutAdBar()
+    {
+        if (adBar == null) return;
+        int h = adBar.Visible ? AdBar.H : 0, ch = ClientSize.Height;
+        adBar.Bounds = new Rectangle(NW, ch - AdBar.H, ClientSize.Width - NW, AdBar.H);
+        foreach (Control c in new Control[] { pageInstall, pageSettings, pageStats, pageGuide }) c.Height = ch - h;
+        if (adBar.Visible) adBar.BringToFront();
+    }
+
+    // tải nội dung ô tài trợ (chạy nền; lỗi mạng thì giữ bản đệm)
+    void StartSponsorFetch()
+    {
+        ThreadPool.QueueUserWorkItem(delegate {
+            bool ok; SponsorInfo info = null;
+            try { info = Sponsor.Fetch(out ok); } catch { ok = false; }
+            if (!ok) return;
+            try { BeginInvoke((Action)delegate { sponsor.Ad = info.Card; LayoutNavBottom(); adBar.Start(info.AdApp, info.AdSize); }); } catch { }
+        });
     }
 
     // kiểm tra bản mới trên GitHub (chạy nền, lỗi mạng thì im lặng trừ khi người dùng bấm kiểm tra)
@@ -743,6 +794,10 @@ class MainForm : Form
           "   • Some antivirus programs may warn because the mod replaces the game's data\\dsound.dll. If it is blocked, allow this file.");
         T("   • Nếu tips KHÔNG hiện hoặc bị lỗi, gửi file aoe_tips.log (trong thư mục game) cho người đã đưa mod cho bạn.",
           "   • If the tips do not show or look wrong, send aoe_tips.log (in the game folder) to whoever gave you the mod.");
+        T("   • Ô \"Tài trợ\" ở cột trái là quảng cáo giúp duy trì mod. Nội dung tải từ GitHub, KHÔNG gửi thông tin gì của bạn, và KHÔNG bao giờ hiện trong game.",
+          "   • The \"Sponsored\" box on the left is an ad that helps keep the mod going. It is downloaded from GitHub, sends nothing about you, and never shows in the game.");
+        T("   • Bộ cài có quảng cáo: dải nhỏ ở cạnh dưới cửa sổ do mạng quảng cáo AdsJumbo cung cấp (adsjumbo.com, xem chính sách quyền riêng tư của họ). Như mọi trang web, AdsJumbo nhận địa chỉ IP và thông tin trình duyệt để hiện quảng cáo. Quảng cáo chỉ có trong bộ cài, KHÔNG bao giờ hiện trong game.",
+          "   • The installer is ad-supported: the small strip at the bottom of the window comes from the AdsJumbo ad network (adsjumbo.com, see their privacy policy). Like any website, AdsJumbo receives your IP address and browser details to show ads. Ads appear only in the installer, never in the game.");
         pageGuide.Controls.Add(rt);
     }
 
