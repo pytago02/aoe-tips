@@ -6,7 +6,7 @@
 cung R, sọc đơn +33% máu, phù thủy +3 tầm → lạc đà đánh sọc đơn, ngựa chém giết phù; Hittite, Palmyran là kèo khắc.
 
 # CIV 2 Greek
-Đời 3 chỉ có ngựa chém, Y, không có cung → lạc đà đánh ngựa; cung, pháo bắn Y từ xa.
+Đời 3 chỉ có ngựa chém, Y, KHÔNG cung → lạc đà đánh ngựa; cung, pháo bắn Y từ xa.
 
 # CIV 3 Babylonian
 mất bonus thành, chòi ở D3KT; cung R + phù thủy → ngựa chém lao vào giết phù.
@@ -21,16 +21,16 @@ cung A tầm xa → pháo to bắn cung A; nhà hở thì ngựa chém lao thẳ
 cung R +1 công & pháo trâu → ngựa chém đuổi pháo; đánh dân vàng của họ.
 
 # CIV 7 Phoenician
-không có quân thế mạnh, Đời 4 voi rẻ → đánh mạnh, kết thúc ở Đời 3.
+KHÔNG quân thế mạnh, Đời 4 voi rẻ → đánh mạnh, kết thúc ở Đời 3.
 
 # CIV 8 Sumerian
 dân 40 máu, pháo bắn nhanh → ngựa chém phá pháo, lạc đà đánh sọc đơn.
 
 # CIV 9 Persian
-lên Đời 3 sớm, không có Y → Y, lạc đà khắc ngựa; đập dân vàng; phù thủy cải đạo voi ở Đời 4.
+lên Đời 3 sớm, KHÔNG Y → Y, lạc đà khắc ngựa; đập dân vàng; phù thủy cải đạo voi ở Đời 4.
 
 # CIV 10 Shang
-dân rẻ, lên đời nhanh → cố lên đời kịp, đập dân ngay đầu Đời 3; Đời 4 họ không có voi, cung yếu.
+dân rẻ, lên đời nhanh → cố lên đời kịp, đập dân ngay đầu Đời 3; Đời 4 họ KHÔNG voi, cung yếu.
 
 # CIV 11 Yamato
 ngựa rẻ, đánh dồn đầu Đời 3 → Y, lạc đà; Đời 4 song pháo thần khắc họ.
@@ -48,4 +48,4 @@ voi, Y +25% máu nhưng hết vàng chỉ còn cung T → đánh dân vàng; cun
 dân đắt (75 thực) → đập dân ở Đời 3 là thiệt nặng nhất cho họ; Y, cung bắn lạc đà.
 
 # CIV 16 Macedonian
-Y chịu tên, khó cải đạo, không có lạc đà, phù thủy → pháo, Z thần; đừng dồn cung bắn Y.
+Y chịu tên, khó cải đạo, KHÔNG lạc đà, phù thủy → pháo, Z thần; đừng dồn cung bắn Y.

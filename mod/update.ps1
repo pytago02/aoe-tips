@@ -9,7 +9,8 @@ try {
     Remove-Item (Join-Path $d 'dsound_mod_cu.dll') -Force -ErrorAction SilentlyContinue
     Rename-Item (Join-Path $d 'dsound.dll') 'dsound_mod_cu.dll'
     Copy-Item (Join-Path $here 'dsound.dll') (Join-Path $d 'dsound.dll') -Force
-    foreach ($f in 'aoe_tips.txt', 'aoe_tips_nguoimoi.txt', 'aoe_tips_nangcao.txt', 'aoe_tips_doithu.txt', 'aoe_tips_en.txt', 'aoe_tips_en_beginner.txt', 'aoe_tips_en_advanced.txt', 'aoe_tips_en_enemy.txt') { Copy-Item (Join-Path $here $f) (Join-Path $g $f) -Force }
+    # file tips theo cây <luật>\<ngôn ngữ>\*.txt (d3kt|tudo \ vi|en), chép phẳng vào thư mục game
+    foreach ($s in Get-ChildItem (Join-Path $here 'd3kt'), (Join-Path $here 'tudo') -Recurse -Filter 'aoe_tips*.txt') { Copy-Item $s.FullName (Join-Path $g $s.Name) -Force }
     # giữ aoe_tips.ini của người dùng (mod tự dùng giá trị mặc định cho khoá còn thiếu)
     'OK'
 } catch { "LOI: $($_.Exception.Message)" }

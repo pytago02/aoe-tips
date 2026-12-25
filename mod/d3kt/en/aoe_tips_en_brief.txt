@@ -1,0 +1,166 @@
+// =====================================================================
+//  AoE-HD Tips — BRIEF level, D3KT rules: one-line strengths & weaknesses, what to build in Age 3
+//  and Age 4 (English, UTF-8). Edit freely. Same content as the Vietnamese aoe_tips_tomtat.txt.
+//  "# CIV <id> Name": id = civilization id in the game, do not change. "## ..." = section. Lines starting with "!" = green.
+//  Keys: F7 show/hide · F8 other civs (Shift+F8 back) · F6 back to your civ · Shift+F9 change level
+// =====================================================================
+
+# CIV 1 Egyptian
+Strong: tough Chariot Archers, long-range Priests, fast gold
+Weak: NO Cavalry, Horse Archers, Catapults
+## Age 3:
+!Chariot Archers (4-5 Ranges) + Priests
+## Age 4:
+!Elephant Archers + Scythe Chariots
+## Water map:
+!Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 2 Greek
+Strong: fast Hoplites, Centurions, Helepolis
+Weak: NO good archers, NO Horse Archers, weak 1v1
+## Age 3:
+!Cavalry (2 Stables) + Hoplites
+## Age 4:
+!Centurions · Helepolis
+## Water map:
+!Fast ships: Triremes + Catapult Triremes
+
+# CIV 3 Babylonian
+Strong: fast-recharging Priests, all archers
+Weak: NO elephants, NO Metallurgy, Chain Mail
+## Age 3:
+!Chariot Archers (4-5 Ranges) + Priests
+## Age 4:
+!Legions + Scythe Chariots + Horse Archers
+## Water map:
+NO Trireme: win on land
+
+# CIV 4 Assyrian
+Strong: fast-firing Chariot Archers, fast villagers
+Weak: weak Age 4, NO Nobility
+## Age 3:
+!Chariot Archers (4-5 Ranges), win in Age 3
+## Age 4:
+!Horse Archers + Catapults + Legions
+## Water map:
+!Triremes, archers on the shore
+
+# CIV 5 Minoan
+Strong: Improved Bowmen +2 range, rich farms
+Weak: NO Chariot Archers, elephants; bowmen fear Catapults
+## Age 3:
+!Improved Bowmen (4-5 Ranges)
+## Age 4:
+!Helepolis + Centurions
+## Water map:
+!Cheap ships: Triremes + Catapult Triremes
+
+# CIV 6 Hittite
+Strong: Range units +1 attack, tough siege
+Weak: NO Improved Bowmen, NO economy bonus
+## Age 3:
+!Chariot Archers (4-5 Ranges)
+## Age 4:
+!Heavy Horse Archers + Heavy Catapults
+## Water map:
+NO Trireme: win on land
+
+# CIV 7 Phoenician
+Strong: fast wood, elephants 25% cheaper
+Weak: NO Horse Archers, Catapults; low-armor elephants
+## Age 3:
+!Chariot Archers (5 Ranges)
+## Age 4:
+!Scythe Chariots + Armored Elephants + Elephant Archers
+## Water map:
+!Triremes + fast-firing Catapult Triremes
+
+# CIV 8 Sumerian
+Strong: 40 HP villagers, fast-firing siege
+Weak: NO Cavalry, Improved Bowmen, Armored Elephants
+## Age 3:
+!Camels + Chariots (2 Stables)
+## Age 4:
+!Heavy Catapults + Scythe Chariots + Heavy Horse Archers
+## Water map:
+!Triremes hold the sea
+
+# CIV 9 Persian
+Strong: earliest Age 3, fast elephants
+Weak: NO Hoplites, Chariot Archers; needs gold
+## Age 3:
+!Cavalry + Camels (2 Stables), attack early
+## Age 4:
+!Armored Elephants + Heavy Horse Archers
+## Water map:
+!Triremes + Catapult Triremes
+
+# CIV 10 Shang
+Strong: cheap villagers, the strongest economy
+Weak: NO elephants, NO strong late units
+## Age 3:
+!Chariot Archers (4-5 Ranges)
+## Age 4:
+!Scythe Chariots + Heavy Horse Archers
+## Water map:
+NO Trireme: win on land
+
+# CIV 11 Yamato
+Strong: Cavalry, Horse Archers 25% cheaper
+Weak: needs gold, NO Chariot Archers
+## Age 3:
+!Cavalry (2-3 Stables)
+## Age 4:
+!Heavy Horse Archers + Cataphracts + Centurions
+## Water map:
+!Tough ships: Triremes + Catapult Triremes
+
+# CIV 12 Choson
+Strong: cheap Priests, very tough Legions
+Weak: NO Camels, Chariot Archers, Nobility
+## Age 3:
+!Cavalry (2 Stables) + Priests
+## Age 4:
+!Legions + Horse Archers
+## Water map:
+!Triremes hold the sea
+
+# CIV 13 Roman
+Strong: cheap buildings, Legions, full Scythe Chariots
+Weak: NO Chariot Archers, Camels; Chariots fear Camels
+## Age 3:
+!Cavalry (2 Stables) + Chariots
+## Age 4:
+!Scythe Chariots + Legions + Helepolis
+## Water map:
+!Triremes + Catapult Triremes
+
+# CIV 14 Carthaginian
+Strong: Armored Elephants, tough Centurions
+Weak: NO Chariot Archers, NO gold means NO army
+## Age 3:
+!Camels (2 Stables) + Hoplites
+## Age 4:
+!Armored Elephants + Centurions + Helepolis
+## Water map:
+!Triremes, fast transports
+
+# CIV 15 Palmyran
+Strong: fast villagers, fast Camels
+Weak: expensive villagers, NO Metallurgy
+## Age 3:
+!Camels (2 Stables)
+## Age 4:
+!Heavy Horse Archers + Scythe Chariots
+## Water map:
+!Triremes hold the sea
+
+# CIV 16 Macedonian
+Strong: arrow-proof Hoplites, siege 50% cheaper
+Weak: NO Priests, Camels, Chariot Archers
+## Age 3:
+!Cavalry (2 Stables) + Hoplites
+## Age 4:
+!Centurions + Cataphracts + Improved Bowmen
+## Water map:
+!Triremes + Catapult Triremes

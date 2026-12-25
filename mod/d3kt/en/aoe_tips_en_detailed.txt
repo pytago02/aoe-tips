@@ -1,0 +1,341 @@
+// =====================================================================
+//  AoE-HD Tips — DETAILED level, D3KT rules: civ strengths & weaknesses, what to build in Age 3
+//  and Age 4 and why, upgrades, villager split, counters (English, UTF-8). Edit freely.
+//  Same content as the Vietnamese aoe_tips_chitiet.txt.
+//  "# CIV <id> Name": id = civilization id in the game, do not change. "## ..." = section. Lines starting with "!" = green.
+//  Lines starting with "Upgrades" drop the upgrades you have already researched.
+//  D3KT rules (Đời 3 Không Thành, "no walls until Age 3", the Vietnamese standard): Hill Country,
+//  Default resources, Conquest, 200 pop. NO walls and NO towers; walling with houses is allowed.
+//  NO killing enemy villagers before you finish Age 3; once you click Age 3 you may be raided.
+//  Keys: F7 show/hide · F8 other civs (Shift+F8 back) · F6 back to your civ · Shift+F9 change level
+//  Sources: Vietnamese community guides (ego-play.com, gametv.vn, aoe.vn, xarena.vn, vuvangiap.com,
+//  mytour.vn, fptshop.com.vn, taimienphi.vn). Units and upgrades checked against data\empires.dat.
+// =====================================================================
+
+# CIV 1 Egyptian
+Strengths: Chariot Archers 93 HP (toughest in the game), Chariots +33% HP · fast gold mining · Priests +3 range.
+Weaknesses: NO Cavalry, Horse Archers, Catapults, Ballistas · elephants NOT upgradable · wood often far from home (desert maps).
+## Age 3:
+!Chariot Archers (4-5 Ranges) + Priests
+Why: Chariot Archers are the toughest archers; long-range Priests convert cavalry and camels that charge them
+Alternative: Camels from 2 Stables, 4-5 on gold (fast gold mining)
+Upgrades: Wheel, Artisanship (Market) · Nobility (Gov) · Archer Scale Armor (Storage Pit)
+Get Wheel first: NO Chariot Archers without Wheel
+Villagers: farms 8 · gold 3 · wood 13
+Hit the enemy's gold and wood villagers first; wall your own gold with houses
+Careful: Hittite and Palmyran are Egyptian's hardest matchups.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Elephant Archers + Scythe Chariots
+Upgrades: Alchemy, Ballistics (Gov) · Metallurgy, Archer Chain Mail, Cavalry Chain Mail (Storage Pit) · Craftsmanship (Market)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: War Elephants are NOT upgradable → Elephant Archers and Scythe Chariots are the main army; Scythes charge enemy siege.
+## Water map:
+!Triremes + Catapult Triremes → Juggernaughts in Age 4
+
+# CIV 2 Greek
+Strengths: Hoplites +30% speed · Centurions, Heavy Catapults, Helepolis fully upgraded · warships +30% speed.
+Weaknesses: Age 3 has only Cavalry (Stable) or Hoplites (Academy) · Range has only Bowmen · NO elephants, Camels, Horse Archers · NO Metallurgy · very weak 1v1 in D3KT.
+## Age 3:
+!Cavalry (2 Stables) + Hoplites
+Why: NO good archers; Cavalry chases archers and kills Priests; Hoplites guard home against cavalry and camels
+Alternative: 2 villagers build an Academy next to the enemy, mass Hoplites to break their buildings
+Upgrades: Toolworking, Metalworking, Bronze Shield, Cavalry Scale Armor (Storage Pit) · Nobility (Gov) · Wheel (Market)
+Villagers: gold 6 · wood 12 · farms 6
+Hit the enemy's gold and wood villagers first; wall your own gold with houses
+Careful: Greek is very weak 1v1 → play team games, stay on a flank.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Centurions (vs Chariots, Improved Bowmen) · Helepolis (vs elephants, Heavy Horse Archers)
+Upgrades: Aristocracy (hoplite speed), Engineering (siege range) (Gov) · Iron Shield, Cavalry Chain Mail (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: enemy goes Armored Elephants or Heavy Horse Archers → switch to Helepolis.
+## Water map:
+!Ships +30% speed: Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 3 Babylonian
+Strengths: Has Chariot Archers, Improved Bowmen and Camels · Priests recharge fast · walls and towers ×2 HP (useless in D3KT).
+Weaknesses: NO elephants, Ballistas, heavy cavalry · Horse Archers NOT upgradable · NO Metallurgy, NO Chain Mail · NO Trireme.
+## Age 3:
+!Chariot Archers (4-5 Ranges) + Priests
+Why: Priests recharge fast and keep converting; Chariot Archers shoot from behind the row of Ranges
+Alternative: Camels from 2 Stables
+Upgrades: Wheel, Artisanship (Market) · Archer Scale Armor (Storage Pit) · Nobility (Gov) · Mysticism (Temple)
+Get Wheel first: NO Chariot Archers without Wheel
+Villagers: farms 8 · gold 3 · wood 13
+Build the Ranges in a row to wall your base, keep training Chariot Archers
+Careful: Cavalry and Camels chase archers → Priests stand behind the archers, add Camels.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Legions + Scythe Chariots + Horse Archers
+Upgrades: Alchemy, Ballistics (Gov) · Craftsmanship (Market) · Fanaticism (Temple)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: NO Metallurgy or Chain Mail, long fights go badly → try to win in Age 3.
+## Water map:
+Weak navy (NO Trireme): give up the sea, win on land.
+
+# CIV 4 Assyrian
+Strengths: Chariot Archers and Horse Archers fire +33% faster · fast villagers → lure elephants, fast ages · Age 3 Chariot Archers are very strong.
+Weaknesses: Only strong in Age 3 · NO Nobility, Alchemy, Chain Mail · NO elephants, Scythe Chariots, Improved Bowmen.
+## Age 3:
+!Lots of Chariot Archers (4-5 Ranges)
+Why: the fastest-firing Chariot Archers in the game; this is when Assyrian is strongest
+Alternative: Camels from a Stable when your base is open, then build Ranges and switch to Chariot Archers
+Upgrades: Wheel, Artisanship (Market) · Archer Scale Armor (Storage Pit)
+Get Wheel first: NO Chariot Archers without Wheel
+Villagers: farms 8 · gold 3 · wood 15
+Mass Chariot Archers and try to end the game in Age 3
+Careful: 1v1 they only lose to Egyptian Chariot Archers (more HP).
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Horse Archers + Catapults + Legions
+Upgrades: Ballistics (Gov) · Metallurgy (Storage Pit) · Craftsmanship (Market)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: Assyrian fades in Age 4 → don't drag the game out.
+## Water map:
+!Triremes (NO Catapult Trireme); archers support from the shore
+
+# CIV 5 Minoan
+Strengths: Improved Bowmen +2 range (up to 7+5), strongest in Age 3 · farms +60 food · ships 30% cheaper.
+Weaknesses: NO Chariot Archers, Horse Archers, Elephant Archers, Armored Elephants, Scythe Chariots · needs gold · Improved Bowmen fear Catapults.
+## Age 3:
+!Improved Bowmen (4-5 Ranges)
+Why: Improved Bowmen outrange every Age 3 archer and do NOT need Wheel
+Alternative: Cavalry and Camels from 2 Stables, 6 on gold
+Upgrades: Artisanship (Market) · Archer Scale Armor (Storage Pit)
+Villagers: farms 8 · gold 3 · wood 13
+Only go archers when your base is walled; an open base means melee
+Careful: Improved Bowmen fear Cavalry when the base is open → wall it with houses.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Helepolis + Centurions + Improved Bowmen
+Upgrades: Archer Chain Mail (Storage Pit) · Alchemy, Ballistics (Gov) · Craftsmanship (Market)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: Improved Bowmen fear Catapults → Helepolis shoots enemy siege first.
+## Water map:
+!Ships 30% cheaper: Triremes + Catapult Triremes → Juggernaughts, very strong on water
+
+# CIV 6 Hittite
+Strengths: Range units +1 attack (Chariot Archers with Nobility second only to Egyptian) · Stone Throwers ×2 HP · the most complete army.
+Weaknesses: NO Improved Bowmen, Ballistas, heavy cavalry · NO economy bonus · weak Priests · NO Trireme.
+## Age 3:
+!Chariot Archers (4-5 Ranges)
+Why: Range units +1 attack, Chariot Archers with Nobility hit very hard
+Alternative: Cavalry and Camels from 2 Stables, 6 on gold
+Upgrades: Wheel, Artisanship (Market) · Nobility (Gov) · Archer Scale Armor (Storage Pit)
+Get Wheel first: NO Chariot Archers without Wheel
+Villagers: farms 8 · gold 3 · wood 13
+Hit the enemy's gold and wood villagers first; wall your own gold with houses
+Careful: enemy Cavalry dives your archers → wall your base, add 1 Stable for defense.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Heavy Horse Archers + Heavy Catapults
+Upgrades: Alchemy, Ballistics, Engineering (siege range) (Gov) · Archer Chain Mail (Storage Pit) · Craftsmanship (Market)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: enemy cavalry dives the Catapults → always escort them with Horse Archers.
+## Water map:
+Weak navy (NO Trireme): warships +4 range hold the sea early, then win on land.
+
+# CIV 7 Phoenician
+Strengths: Fast woodcutting · Armored Elephants and Elephant Archers 25% cheaper · Catapult Triremes fire faster.
+Weaknesses: NO Horse Archers, Catapults, Ballistas, heavy cavalry · NO Metallurgy or Chain Mail, so elephants have low armor.
+## Age 3:
+!Chariot Archers (5 Ranges)
+Why: fast woodcutting pays for 5 Ranges of Chariot Archers
+Alternative: Cavalry and Camels from 2 Stables, 6 on gold
+Upgrades: Wheel, Artisanship (Market) · Nobility (Gov) · Archer Scale Armor (Storage Pit)
+Get Wheel first: NO Chariot Archers without Wheel
+Villagers: farms 8 · gold 3 · wood 13
+Hit the enemy's gold and wood villagers first; wall your own gold with houses
+Careful: Cavalry and Camels chase archers → wall your base, add 1 Stable for defense.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Scythe Chariots + Armored Elephants (cheap) + Elephant Archers
+Upgrades: Alchemy, Ballistics (Gov) · Iron Shield (Storage Pit) · Craftsmanship (Market)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: elephants have low armor → escort them with Elephant Archers and Scythes; watch for Priests converting them.
+## Water map:
+!Fast-firing Catapult Triremes: Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 8 Sumerian
+Strengths: Villagers 40 HP (others 25), they can fight back when raided · Stone Throwers fire faster · farms give more food.
+Weaknesses: NO Improved Bowmen, Cavalry, Armored Elephants, Elephant Archers, Ballistas · NO Metallurgy, Craftsmanship · weak Priests.
+## Age 3:
+!Camels + Chariots (2 Stables)
+Why: NO Cavalry; Camels counter enemy horses, Chariots hit archers and villagers
+Alternative: Chariot Archers from 4 Ranges, only with a walled base
+Upgrades: Toolworking, Metalworking, Cavalry Scale Armor (Storage Pit) · Nobility (Gov) · Wheel (Market)
+NO Chariots without Wheel
+Villagers: gold 6 · wood 12 · farms 6
+Tough villagers: when raided, let them fight back
+Careful: against gold units (Cavalry, Camels) → 1 Stable at home + a Temple.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Heavy Catapults + Scythe Chariots + Heavy Horse Archers
+Upgrades: Engineering (siege range), Alchemy, Ballistics (Gov) · Cavalry Chain Mail, Archer Chain Mail (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: enemy Horse Archers shoot your Catapults and run → Scythes chase them.
+## Water map:
+!Triremes hold the sea (NO Catapult Trireme)
+
+# CIV 9 Persian
+Strengths: Fast hunting of deer and elephants → the earliest Age 3 · fast elephants.
+Weaknesses: NO Academy (Hoplites), Chariot Archers, Chariots, Ballistas · NO Wheel, Artisanship, Craftsmanship, Ballistics · weak farming · needs gold.
+## Age 3:
+!Cavalry + Camels (2 Stables)
+Why: early Age 3, Cavalry attacks before the enemy has an army
+Alternative: Improved Bowmen from 4-5 Ranges
+Upgrades: Toolworking, Metalworking, Cavalry Scale Armor (Storage Pit) · Nobility (Gov)
+Villagers: gold 6 · wood 11 · farms 5
+Early Age 3 means attack right away; don't let the game drag on
+Careful: against gold units → 1 Stable at home + a Temple; very weak against Macedonian Hoplites.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Armored Elephants + Heavy Horse Archers
+Upgrades: Alchemy (Gov) · Metallurgy, Cavalry Chain Mail, Archer Chain Mail (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: Priests convert elephants → Cavalry escorts them to kill Priests.
+## Water map:
+!Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 10 Shang
+Strengths: Cheap villagers (35 food) → fast ages, the strongest economy · walls ×2 HP (useless in D3KT).
+Weaknesses: NO elephants, Centurions, Legions, Heavy Catapults · NO Alchemy, Ballistics · NO Trireme.
+## Age 3:
+!Chariot Archers (4-5 Ranges)
+Why: strong economy, early Age 3, steady Chariot Archer production
+Alternative: Camels from 2 Stables, 5-6 on gold
+Upgrades: Wheel, Artisanship (Market) · Nobility (Gov) · Archer Scale Armor (Storage Pit)
+Get Wheel first: NO Chariot Archers without Wheel
+Villagers: farms 8 · gold 3 · wood 14
+Build the Gov as soon as you have 120 gold for Nobility
+Careful: messy fights against Priests → build a Temple and keep your own Priests at home.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Scythe Chariots + Heavy Horse Archers
+Upgrades: Metallurgy, Cavalry Chain Mail, Archer Chain Mail (Storage Pit) · Craftsmanship (Market)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: NO Alchemy or Ballistics → Scythe Chariots are the main Age 4 army.
+## Water map:
+Weak navy (NO Trireme): give up the sea, win on land.
+
+# CIV 11 Yamato
+Strengths: Cavalry and Horse Archers 25% cheaper · fast villagers · ships +30% HP.
+Weaknesses: Needs gold · NO Chariot Archers, Chariots, Camels, elephants · Siege Workshop has only Stone Throwers · weak in Age 4 against Helepolis.
+## Age 3:
+!Cavalry (2-3 Stables)
+Why: Cavalry is 25% cheaper; 3 Stables rush right at the start of Age 3
+Alternative: Improved Bowmen from 4-5 Ranges
+Upgrades: Toolworking, Metalworking, Cavalry Scale Armor (Storage Pit) · Nobility (Gov) · Wheel (Market)
+Villagers: gold 6 · wood 12 · farms 6
+Hit the enemy's gold and wood villagers first; wall your own gold with houses
+Careful: Hoplites and Camels counter Cavalry → raid villagers, avoid head-on fights.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Heavy Horse Archers + Cataphracts + Centurions
+Upgrades: Alchemy, Ballistics (Gov) · Metallurgy, Cavalry Chain Mail, Archer Chain Mail (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: Yamato is weak against Helepolis in Age 4 → Cataphracts charge the siege.
+## Water map:
+!Ships +30% HP: Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 12 Choson
+Strengths: Cheap Priests (85 gold) · Legions +80 HP, very tough in Age 4 · towers +2 range (useless in D3KT).
+Weaknesses: Weak in D3KT random civ · NO Camels, Chariot Archers, elephants, Catapults · NO Nobility, Alchemy, Chain Mail · Horse Archers NOT upgradable.
+## Age 3:
+!Cavalry (2 Stables) + Priests
+Why: cheap Priests convert enemy units; Cavalry protects the Priests and raids villagers
+Alternative: 1 Stable at home + Temple, mass Priests
+Upgrades: Toolworking, Metalworking, Cavalry Scale Armor (Storage Pit) · Mysticism, Astrology (Temple) · Wheel (Market)
+Villagers: gold 6 · wood 12 · farms 6
+Legions are Choson's best unit: hold your base and reach Age 4
+Careful: against Chariot Archers and a walled base, a late Age 3 loses easily.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Legions + Horse Archers
+Upgrades: Logistics, Ballistics (Gov) · Metallurgy (Storage Pit) · Fanaticism (Temple)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: Horse Archers are NOT upgradable → Legions are the main army.
+## Water map:
+!Triremes hold the sea (NO Catapult Trireme)
+
+# CIV 13 Roman
+Strengths: Buildings 15% cheaper · Swordsmen (Barracks) attack faster, upgrade to Legion · fully upgraded Scythe Chariots · cheap towers (useless in D3KT).
+Weaknesses: NO Chariot Archers, Horse Archers, Camels, elephants · Improved Bowmen get only 1 armor · NO Alchemy · Chariots lose badly to Camels.
+## Age 3:
+!Cavalry (2 Stables) + Chariots
+Why: cheap buildings, 2 Stables up fast; Chariots hit archers and villagers
+Alternative: Chariots from 4-5 Stables (needs Wheel)
+Upgrades: Toolworking, Metalworking, Cavalry Scale Armor (Storage Pit) · Nobility (Gov) · Wheel (Market)
+NO Chariots without Wheel
+Villagers: gold 6 · wood 12 · farms 6
+Hit the enemy's gold and wood villagers first; wall your own gold with houses
+Careful: Chariots lose badly to Camels → switch to Cavalry and Swordsmen.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Scythe Chariots + Legions + Helepolis
+Upgrades: Logistics, Ballistics, Engineering (siege range) (Gov) · Metallurgy, Cavalry Chain Mail (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: enemy Horse Archers shoot Legions and run → Helepolis shoots back.
+## Water map:
+!Triremes + Catapult Triremes → Juggernaughts
+
+# CIV 14 Carthaginian
+Strengths: Armored Elephants (750 HP), Centurions +25% HP · fast transports · strong Fire Galleys.
+Weaknesses: NO Chariot Archers, Chariots, Catapults · Improved Bowmen get only 1 armor · NO Metallurgy, Chain Mail · out of gold means only Bowmen.
+## Age 3:
+!Camels (2 Stables) + Hoplites
+Why: Camels counter enemy horses, tough Hoplites break buildings and guard home
+Alternative: Improved Bowmen (1 armor) from 4 Ranges, 3 on gold
+Upgrades: Toolworking, Metalworking, Cavalry Scale Armor, Bronze Shield (Storage Pit) · Nobility (Gov) · Wheel (Market)
+Villagers: gold 6 · wood 12 · farms 6
+Build a Temple against Greek and Persian (gold units)
+Careful: against gold units → 1 Stable at home + a Temple; Hoplites hit enemy buildings.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Armored Elephants + Centurions + Helepolis
+Upgrades: Aristocracy (hoplite speed), Alchemy, Ballistics (Gov) · Iron Shield (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: NO gold means NO army → guard your gold villagers closely.
+## Water map:
+!Triremes; fast transports to land troops on enemy islands
+
+# CIV 15 Palmyran
+Strengths: Villagers work 25% faster, +1 armor · Camels 25% faster.
+Weaknesses: Expensive villagers (75 food), losing them hurts a lot · NO Metallurgy, Craftsmanship · NO Centurions, Legions, Cataphracts.
+## Age 3:
+!Camels (2 Stables)
+Why: fast Camels raid enemy villagers and run, and counter enemy horses
+Alternative: Chariot Archers from 4-5 Ranges, 7-8 farms
+Upgrades: Toolworking, Metalworking, Cavalry Scale Armor (Storage Pit) · Nobility (Gov) · Wheel (Market)
+Villagers: gold 5 · wood 10 · farms 5
+Few but fast villagers: protect them, don't get raided
+Careful: villagers are hard to replace → hold home firmly, 1 Stable + Temple at home.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Heavy Horse Archers + Scythe Chariots
+Upgrades: Alchemy, Ballistics (Gov) · Cavalry Chain Mail, Archer Chain Mail (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: NO Metallurgy → fight from range with Heavy Horse Archers.
+## Water map:
+!Triremes hold the sea (NO Catapult Trireme)
+
+# CIV 16 Macedonian
+Strengths: Hoplites +2 pierce armor · +2 line of sight · hard to convert · siege 50% cheaper.
+Weaknesses: NO Temple (Priests), Wheel, Nobility · NO Camels, Chariot Archers, Chariots · Siege Workshop has only small siege.
+## Age 3:
+!Cavalry (2 Stables) + Hoplites
+Why: Hoplites have high pierce armor and counter archers; Cavalry raids villagers
+Alternative: Improved Bowmen from 4-5 Ranges, 7-8 farms
+Upgrades: Toolworking, Metalworking, Bronze Shield, Cavalry Scale Armor (Storage Pit) · Artisanship (Market)
+Villagers: gold 6 · wood 12 · farms 6
+Against archer civs (Egyptian, Phoenician) → build an Academy, train Hoplites
+Careful: NO Camels → Hoplites hold off both cavalry and archers.
+Age 4 needs: 1000 food + 800 gold + 2 Age 3 buildings (Gov, Temple, Academy, Siege Workshop)
+## Age 4:
+!Centurions + Cataphracts + Improved Bowmen
+Upgrades: Aristocracy (hoplite speed), Alchemy, Ballistics (Gov) · Iron Shield, Metallurgy (Storage Pit)
+Move some farmers to gold: Age 4 units cost a lot of gold
+Careful: armored Centurions beat archers; NO Priests to heal.
+## Water map:
+!Triremes + Catapult Triremes (NO Juggernaught)

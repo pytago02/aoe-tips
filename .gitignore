@@ -10,7 +10,7 @@ installer/preview.manifest
 *_log.txt
 *.log
 
-# công cụ & dữ liệu trích từ game (không phân phối)
+# công cụ & dữ liệu trích từ game (KHÔNG phân phối)
 tools/venv/
 __pycache__/
 tools/empires.bin

@@ -1,0 +1,51 @@
+// AoE-HD Tips — how to fight each civilization when it is your enemy, D3KT rules (English, UTF-8). One line per civ.
+// Same content as the Vietnamese aoe_tips_doithu.txt.
+// "# CIV <id> Name": id = civilization id in the game, do not change.
+
+# CIV 1 Egyptian
+Chariot Archers, Chariots +33% HP, Priests +3 range → Camels vs Chariots, Cavalry kills Priests; Hittite and Palmyran counter them.
+
+# CIV 2 Greek
+Age 3 has only Cavalry and Hoplites, NO archers → Camels vs Cavalry; archers and Stone Throwers shoot Hoplites from range.
+
+# CIV 3 Babylonian
+loses its wall and tower bonus in D3KT; Chariot Archers + Priests → Cavalry charges in and kills the Priests.
+
+# CIV 4 Assyrian
+fast-firing Chariot Archers, strongest in Age 3 but weak in Age 4 → hold your base, drag the game into Age 4.
+
+# CIV 5 Minoan
+long-range Improved Bowmen → Catapults shoot the bowmen; if their base is open, Cavalry charges the archers.
+
+# CIV 6 Hittite
+Chariot Archers +1 attack and tough Stone Throwers → Cavalry hunts the siege; hit their gold villagers.
+
+# CIV 7 Phoenician
+NO standout unit, cheap elephants in Age 4 → attack hard and finish in Age 3.
+
+# CIV 8 Sumerian
+40 HP villagers, fast-firing Stone Throwers → Cavalry breaks the siege, Camels vs Chariots.
+
+# CIV 9 Persian
+early Age 3, NO Hoplites → Hoplites and Camels counter their Cavalry; hit gold villagers; Priests convert elephants in Age 4.
+
+# CIV 10 Shang
+cheap villagers, fast ages → keep up in age, raid villagers right at Age 3; in Age 4 they have NO elephants, weak archers.
+
+# CIV 11 Yamato
+cheap Cavalry, rush at early Age 3 → Hoplites, Camels; Helepolis counters them in Age 4.
+
+# CIV 12 Choson
+weak in D3KT, tough Legions in Age 4 → attack hard in Age 3; archers shoot Legions, Cavalry kills Priests.
+
+# CIV 13 Roman
+Chariots and Cavalry → Camels (Chariots lose badly to Camels); archers shoot Swordsmen.
+
+# CIV 14 Carthaginian
+elephants and Hoplites +25% HP, but out of gold means only Bowmen → hit gold villagers; archers and siege from range.
+
+# CIV 15 Palmyran
+expensive villagers (75 food) → raiding them in Age 3 hurts them most; Hoplites and archers vs Camels.
+
+# CIV 16 Macedonian
+Hoplites resist arrows and conversion, NO Camels, NO Priests → siege and Legions; don't mass archers against Hoplites.

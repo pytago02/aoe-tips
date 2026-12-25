@@ -1,4 +1,5 @@
-// AoE-HD Tips — how to fight each civilization when it is your enemy (English, UTF-8). One line per civ.
+// AoE-HD Tips — how to fight each civilization when it is your enemy, OPEN rules (NOT D3KT) (English, UTF-8). One line per civ.
+// Same content as the Vietnamese aoe_tips_tudo_doithu.txt.
 // "# CIV <id> Name": id = civilization id in the game, do not change.
 
 # CIV 1 Egyptian

@@ -1,0 +1,267 @@
+// =====================================================================
+//  AoE-HD Tips — mức CHI TIẾT, LUẬT TỰ DO (KHÔNG theo D3KT): điểm mạnh/yếu của dân, Đời 3 và Đời 4
+//  đánh gì, nâng cấp, cách khắc chế (UTF-8). Sửa thoải mái. Cùng nội dung với aoe_tips_en_open_detailed.txt.
+//  "# CIV <id> Tên": id = mã dân tộc trong game, đừng đổi số. "## ..." = mục. Dòng "!" = tô xanh.
+//  Dòng bắt đầu bằng "Nâng cấp" được lọc bỏ nâng cấp đã nghiên cứu.
+//  Tên nhà = B + phím xây: BS kho chứa, BA cung, BL ngựa, BB lính, BM chợ, BC chính phủ, BP đền,
+//  BY học viện, BK công thành.
+//  Luật tự do: được xây thành, chòi, được đánh từ Đời 1-2; bonus thành, chòi của các dân có tác dụng.
+//  Phím: F7 ẩn/hiện · F8 xem dân khác (Shift+F8 lùi) · F6 về dân của bạn · Shift+F9 đổi mức hướng dẫn
+//  Nguồn: ego-play.com + cây công nghệ của bản HD.
+// =====================================================================
+
+# CIV 1 Egyptian
+Điểm mạnh: Sọc đơn, cung R +33% máu · phù thủy +3 tầm · đào vàng nhanh.
+Điểm yếu: KHÔNG ngựa chém, Horse, bẹt, pháo to · Y, Z yếu · map sa mạc hay thiếu gỗ.
+## Đời 3:
+!Cung R + Sọc đơn + Phù thủy
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo cung 2 (BS) · Huyền bí (BP)
+Cẩn thận: lạc đà khắc sọc đơn → phù thủy cải đạo lạc đà, cung R bắn từ xa.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Đạp đôi + Voi tên + Phù thủy
+Nâng cấp: Công 3, Áo ngựa 3, Áo cung 3 (BS) · Chặt gỗ 3 (BM) · Tên lửa (BC) · Cuồng tín (BP)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: song pháo thần bắn nát voi tên, đạp đôi → cho đạp đôi lao thẳng vào pháo.
+## Bản đồ nước:
+!Trireme + Tàu đá → Juggernaught ở đời 4
+
+# CIV 2 Greek
+Điểm mạnh: Y chạy nhanh +30% · tàu chiến nhanh +30%.
+Điểm yếu: BA chỉ có cung T (KHÔNG cung A, cung R, Horse) · KHÔNG lạc đà, voi, sọc đơn · KHÔNG Công 3.
+## Đời 3:
+!Y + Ngựa chém + Pháo nhỏ
+Nâng cấp: Công 2, Chiêng đồng, Áo ngựa 2 (BS) · Đầu máu (BC) · Bánh xe (BM)
+Cẩn thận: cung và phù thủy thắng Y → ngựa chém đuổi cung, giết phù thủy.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Y thần + Song pháo thần + Pháo thần
+Nâng cấp: Vòng ngọc (tốc Y), Bánh răng (tầm pháo) (BC) · Chiêng sắt, Áo ngựa 3 (BS)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: Horse thần, voi tên thả diều Y → song pháo thần bắn trả, chém thần đuổi theo.
+## Bản đồ nước:
+!Tàu nhanh +30%: Trireme + Tàu đá → Juggernaught
+
+# CIV 3 Babylonian
+Điểm mạnh: Thành, chòi ×2 máu · đào đá nhanh · phù thủy hồi phép nhanh.
+Điểm yếu: KHÔNG voi, bẹt, chém vàng · Y KHÔNG nâng cấp · KHÔNG Công 3, áo 3 · KHÔNG Trireme.
+## Đời 3:
+!Cung A + Cung R + Phù thủy
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2, Công 2 (BS) · Đầu máu (BC) · Huyền bí (BP)
+Cẩn thận: ngựa chém, lạc đà đuổi cung → phù thủy đứng sau cung, thêm lạc đà.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Z thần + Đạp đôi + Pháo thần
+Nâng cấp: Cuồng tín (BP) · Bánh răng (tầm pháo), Tên lửa (BC) · Chặt gỗ 3 (BM)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: KHÔNG Công 3, áo 3, đánh lâu dễ thua → cải đạo quân mạnh nhất của địch.
+## Bản đồ nước:
+Hải quân yếu (KHÔNG Trireme): giữ bờ bằng chòi, đánh đất là chính.
+
+# CIV 4 Assyrian
+Điểm mạnh: Cung R, Horse bắn nhanh khoảng 1/3 · dân nhanh ~18% → lên đời dễ.
+Điểm yếu: KHÔNG cung A, quẩy đá, voi, đạp đôi, nâng cấp Y · KHÔNG Đầu máu, Tên lửa, áo 3 → yếu dần ở Đời 4.
+## Đời 3:
+!Cung R (4-5 BA) + Lạc đà
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Công 2, Áo cung 2 (BS)
+Cẩn thận: ép địch ngay ở Đời 3; Egyptian có Đầu máu là kèo khó nhất.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Horse + Pháo to + Z thần
+Nâng cấp: Bắn chặn (BC) · Công 3 (BS) · Chặt gỗ 3 (BM)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: Đời 4 Assyrian KHÔNG mạnh → cố thắng ở Đời 3; lên Đời 4 thì xây BC + BK.
+## Bản đồ nước:
+!Trireme (KHÔNG Tàu đá); cung trên bờ hỗ trợ
+
+# CIV 5 Minoan
+Điểm mạnh: Thuyền rẻ 30% · cung A +2 tầm · ruộng +60 thực.
+Điểm yếu: KHÔNG cung R, Horse, voi, sọc đơn · ngựa KHÔNG nâng cấp · phù thủy KHÔNG nâng cấp.
+## Đời 3:
+!Cung A + Lạc đà + Y
+Nâng cấp: Áo cung 2, Công 2 (BS) · Chặt gỗ 2 (BM) · Đầu máu (BC)
+Cẩn thận: cung chậm, yếu khi chưa có áo; ngựa chém, sọc đơn lao vào → lạc đà, Y che chắn.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Y thần + Cung A + Pháo thần
+Nâng cấp: Áo cung 3, Chiêng sắt (BS) · Tên lửa, Vòng ngọc (tốc Y) (BC) · Chặt gỗ 3 (BM)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: Đời 4 KHÔNG có ngựa mạnh → Y thần, lạc đà bảo vệ cung.
+## Bản đồ nước:
+!Tàu rẻ 30%: Trireme + Tàu đá → Juggernaught, đánh nước rất mạnh
+
+# CIV 6 Hittite
+Điểm mạnh: Quân BA +1 công · pháo nhỏ ×2 máu · tàu chiến +4 tầm.
+Điểm yếu: KHÔNG cung A, quẩy đá, bẹt, chém vàng, Z mạnh · phù thủy gần như KHÔNG nâng cấp · KHÔNG Trireme.
+## Đời 3:
+!Cung R + Pháo nhỏ + Ngựa chém
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo ngựa 2 (BS)
+Cẩn thận: ngựa địch lao vào pháo → luôn có cung R, ngựa chém đi kèm.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Horse thần + Voi tên + Pháo thần
+Nâng cấp: Chặt gỗ 3 (BM) · Tên lửa, Bánh răng (tầm pháo) (BC) · Áo cung 3 (BS)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: Y thần, phù thủy thắng voi → Horse thần bắn từ xa.
+## Bản đồ nước:
+Hải quân yếu (KHÔNG Trireme): tàu chiến +4 tầm giữ biển sớm rồi đánh đất.
+
+# CIV 7 Phoenician
+Điểm mạnh: Voi rẻ 25% · chặt gỗ nhanh · tàu đá bắn nhanh.
+Điểm yếu: KHÔNG Horse, bẹt, pháo to, chém vàng · KHÔNG Công 3, áo 3.
+## Đời 3:
+!Cung A + Cung R + Phù thủy
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Áo cung 2 (BS) · Đầu máu (BC)
+Cẩn thận: ngựa chém, lạc đà đuổi cung → thêm Y đứng trước.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Voi thần + Voi tên + Y thần
+Nâng cấp: Chặt gỗ 3 (BM) · Tên lửa (BC) · Chiêng sắt (BS) · Cuồng tín (BP)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: phù thủy cải đạo voi → Y thần đi kèm giết phù thủy.
+## Bản đồ nước:
+!Tàu đá bắn nhanh: Trireme + Tàu đá → Juggernaught
+
+# CIV 8 Sumerian
+Điểm mạnh: Dân +15 máu · pháo nhỏ bắn nhanh · ruộng nhiều thực.
+Điểm yếu: KHÔNG cung A, ngựa chém, bẹt · KHÔNG Công 3, Chặt gỗ 3 · phù thủy yếu.
+## Đời 3:
+!Pháo nhỏ + Sọc đơn + Cung R
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2 (BS)
+Cẩn thận: ngựa địch lao vào pháo → sọc đơn đi kèm.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Pháo thần + Đạp đôi + Horse thần
+Nâng cấp: Bánh răng (tầm pháo), Tên lửa (BC) · Áo ngựa 3, Áo cung 3 (BS)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: Horse bắn pháo → đạp đôi đuổi theo.
+## Bản đồ nước:
+!Trireme giữ biển (KHÔNG Tàu đá)
+
+# CIV 9 Persian
+Điểm mạnh: Voi chạy nhanh · săn nhanh · Trireme bắn nhanh.
+Điểm yếu: KHÔNG BY (Y), cung R, sọc đơn, bẹt · KHÔNG Bánh xe, Chặt gỗ 2-3 · ruộng yếu.
+## Đời 3:
+!Cung A + Ngựa chém + Lạc đà
+Nâng cấp: Áo cung 2, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC)
+Cẩn thận: KHÔNG Bánh xe, Chặt gỗ 2 → dân chậm, cung tầm ngắn; đừng kéo dài Đời 3.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Voi thần + Voi tên + Chém thần
+Nâng cấp: Tên lửa (BC) · Công 3, Áo ngựa 3, Áo cung 3 (BS)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: phù thủy cải đạo voi → chém thần đi kèm giết phù thủy.
+## Bản đồ nước:
+!Trireme + Tàu đá → Juggernaught
+
+# CIV 10 Shang
+Điểm mạnh: Dân rẻ (35 thực) → lên đời nhanh · thành ×2 máu.
+Điểm yếu: KHÔNG có quân thế mạnh · KHÔNG voi, Y thần, Z thần, pháo thần · KHÔNG Tên lửa, Bắn chặn · KHÔNG Trireme.
+## Đời 3:
+!Cung R + Sọc đơn + Lạc đà
+Nâng cấp: Chặt gỗ 2, Bánh xe (BM) · Đầu máu (BC) · Công 2, Áo cung 2 (BS)
+Cẩn thận: ép đời hỏng là mất lợi thế; gặp dân ép đời mạnh (Assyrian, Roman, Persian) thì đánh sớm.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Đạp đôi + Horse thần + Song pháo thần
+Nâng cấp: Chặt gỗ 3 (BM) · Công 3, Áo ngựa 3, Áo cung 3 (BS) · Cuồng tín (BP)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: KHÔNG Tên lửa, Bắn chặn → cung yếu hơn; đạp đôi là quân chính.
+## Bản đồ nước:
+Hải quân yếu (KHÔNG Trireme): giữ bờ bằng chòi, đánh đất là chính.
+
+# CIV 11 Yamato
+Điểm mạnh: Ngựa chém, Horse rẻ 25% · tàu +30% máu · dân chạy nhanh.
+Điểm yếu: KHÔNG cung R, sọc đơn, voi, lạc đà, bẹt, pháo to · Z KHÔNG nâng cấp · phù thủy yếu.
+## Đời 3:
+!Ngựa chém + Cung A
+Nâng cấp: Đầu máu (BC) · Công 2, Áo ngựa 2, Áo cung 2 (BS) · Chặt gỗ 2, Bánh xe (BM)
+Cẩn thận: Y, lạc đà thắng ngựa → cung bắn Y, ngựa tránh lạc đà.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Horse thần + Chém thần + Y thần
+Nâng cấp: Chặt gỗ 3 (BM) · Công 3, Áo ngựa 3, Áo cung 3 (BS) · Tên lửa (BC)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: KHÔNG pháo mạnh → phá nhà bằng chém thần, Y thần.
+## Bản đồ nước:
+!Tàu +30% máu: Trireme + Tàu đá → Juggernaught
+
+# CIV 12 Choson
+Điểm mạnh: Z thần +80 máu · phù thủy rẻ 32% · chòi +2 tầm.
+Điểm yếu: KHÔNG cung R, sọc đơn, voi, lạc đà, pháo to · KHÔNG Đầu máu, Tên lửa, áo 3.
+## Đời 3:
+!Z + Phù thủy + Cung A
+Nâng cấp: Công 2, Chiêng đồng (BS) · Logistic (BC) · Huyền bí, Thiên văn (BP)
+Cẩn thận: cung bắn nát Z → ngựa chém, phù thủy đi kèm.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Z thần + Chém thần + Song pháo thần
+Nâng cấp: Công 3 (BS) · Cuồng tín (BP) · Chặt gỗ 3 (BM)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: Horse địch thả diều Z thần → song pháo thần bắn trả.
+## Bản đồ nước:
+!Trireme giữ biển (KHÔNG Tàu đá)
+
+# CIV 13 Roman
+Điểm mạnh: Nhà rẻ 15%, chòi rẻ 50% · Z chém nhanh.
+Điểm yếu: Ít cung (KHÔNG cung R, Horse, cung A thần) · KHÔNG lạc đà, voi · KHÔNG Tên lửa · chòi chỉ lên cấp 2.
+## Đời 3:
+!Sọc đơn + Ngựa chém + Y
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Công 2, Áo ngựa 2 (BS)
+Cẩn thận: lạc đà khắc sọc đơn, ngựa → thêm Y, Z chống lạc đà.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Đạp đôi + Z thần + Pháo thần
+Nâng cấp: Logistic, Bắn chặn, Bánh răng (tầm pháo) (BC) · Công 3, Áo ngựa 3 (BS)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: Horse thần địch thả diều Z thần → song pháo thần, pháo thần bắn trả.
+## Bản đồ nước:
+!Trireme + Tàu đá → Juggernaught
+
+# CIV 14 Carthaginian
+Điểm mạnh: Voi, Y +25% máu · tàu chở nhanh · thuyền lửa mạnh.
+Điểm yếu: KHÔNG cung R, sọc đơn, pháo to · KHÔNG Công 3, áo 3 · gần như toàn quân vàng.
+## Đời 3:
+!Y + Lạc đà + Cung A
+Nâng cấp: Chiêng đồng, Công 2, Áo ngựa 2 (BS) · Đầu máu (BC) · Chặt gỗ 2, Bánh xe (BM)
+Cẩn thận: cung bắn Y → lạc đà đuổi cung.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Y thần + Voi thần + Song pháo thần
+Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt (BS) · Chặt gỗ 3 (BM)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: KHÔNG Công 3, áo 3 → tránh đánh lâu; phù thủy cải đạo voi → Y thần đi kèm.
+## Bản đồ nước:
+!Trireme; tàu vận tải nhanh, đổ quân sang đảo địch
+
+# CIV 15 Palmyran
+Điểm mạnh: Dân làm nhanh 25%, +1 giáp (nhưng giá 75 thực) · lạc đà nhanh 25%.
+Điểm yếu: Dân đắt, mất dân là thiệt nặng · KHÔNG Công 3, Chặt gỗ 3 · KHÔNG Y thần, Z thần, chém thần.
+## Đời 3:
+!Lạc đà + Cung R
+Nâng cấp: Bánh xe, Chặt gỗ 2 (BM) · Đầu máu (BC) · Áo cung 2, Áo ngựa 2 (BS)
+Cẩn thận: dân đắt, đừng để mất; lạc đà nhanh đi đập dân địch.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Đạp đôi + Voi thần + Horse thần
+Nâng cấp: Tên lửa, Bắn chặn (BC) · Áo ngựa 3, Áo cung 3 (BS) · Cuồng tín (BP)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: KHÔNG Công 3 → quân cận chiến KHÔNG full; đánh từ xa bằng Horse thần, pháo thần.
+## Bản đồ nước:
+!Trireme giữ biển (KHÔNG Tàu đá)
+
+# CIV 16 Macedonian
+Điểm mạnh: Y +2 giáp chống tên · mọi quân nhìn xa +2 · khó bị cải đạo · pháo, bẹt rẻ 50%.
+Điểm yếu: KHÔNG BP (phù thủy), Bánh xe, Đầu máu, Chặt gỗ 3 · KHÔNG cung R, lạc đà, pháo to.
+## Đời 3:
+!Y + Ngựa chém + Pháo nhỏ
+Nâng cấp: Chặt gỗ 2 (BM) · Công 2, Chiêng đồng, Áo ngựa 2 (BS)
+Cẩn thận: KHÔNG Bánh xe nên dân chậm → giữ kinh tế; Y chịu tên rất tốt.
+Lên Đời 4: 1000 thực + 800 vàng + 2 nhà đời 3 (BC, BP, BY, BK)
+## Đời 4:
+!Y thần + Chém thần + Bẹt
+Nâng cấp: Vòng ngọc (tốc Y), Tên lửa, Bắn chặn (BC) · Chiêng sắt, Công 3 (BS)
+Chuyển bớt dân ruộng sang vàng: quân Đời 4 tốn nhiều vàng
+Cẩn thận: KHÔNG phù thủy để hồi máu, cải đạo → đánh nhanh, đừng kéo dài trận.
+## Bản đồ nước:
+!Trireme + Tàu đá (KHÔNG Juggernaught)
