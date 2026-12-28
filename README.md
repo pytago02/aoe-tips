@@ -12,23 +12,23 @@ Mod cho **Age of Empires: Rise of Rome HD (bản XArena)**. Mod hiện gợi ý 
 - Nội dung lấy chủ yếu từ [ego-play.com](https://ego-play.com) và cây công nghệ của bản HD
 - Tự bật F4 và F11 của game khi vào trận
 - **Sửa lỗi mất click chuột phải**: click phải nhanh liên tục, hoặc vừa rê chuột vừa click (đi quân, cắm cờ), KHÔNG còn bị game bỏ lệnh
-- Chọn **chế độ cửa sổ** cho game: cửa sổ vừa màn hình hoặc toàn màn hình KHÔNG viền, phóng to hình game mà **KHÔNG đổi độ phân giải của máy**
+- Chọn **chế độ cửa sổ** cho game: cửa sổ vừa màn hình hoặc toàn màn hình KHÔNG viền, phóng to hình game mà **KHÔNG đổi độ phân giải của máy**; chọn **độ phân giải của game** (1366×768, 1600×900, 1920×1080)
 - Tùy chỉnh font, cỡ chữ, màu, vị trí, phím tắt, tự ẩn sau N phút, có khung xem trước. Mỗi tính năng đều bật/tắt được. Lưu khi game đang mở thì mod áp dụng ngay.
 
 Tips chỉ hiện trong trận.
 
 ## Tải về
 
-[![Tải AoE-Tips-Mod-Setup-v1.5.exe](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-AoE--Tips--Mod--Setup--v1.5.exe-dea94c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pytago02/aoe-tips/releases/download/v1.5/AoE-Tips-Mod-Setup-v1.5.exe)
+[![Tải AoE-Tips-Mod-Setup-v1.5.1.exe](https://img.shields.io/badge/T%E1%BA%A3i%20v%E1%BB%81-AoE--Tips--Mod--Setup--v1.5.1.exe-dea94c?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/pytago02/aoe-tips/releases/download/v1.5.1/AoE-Tips-Mod-Setup-v1.5.1.exe)
 
-**[⬇ Tải AoE-Tips-Mod-Setup-v1.5.exe (bản mới nhất)](https://github.com/pytago02/aoe-tips/releases/download/v1.5/AoE-Tips-Mod-Setup-v1.5.exe)**. Các bản cũ có ở trang [Releases](https://github.com/pytago02/aoe-tips/releases).
+**[⬇ Tải AoE-Tips-Mod-Setup-v1.5.1.exe (bản mới nhất)](https://github.com/pytago02/aoe-tips/releases/download/v1.5.1/AoE-Tips-Mod-Setup-v1.5.1.exe)**. Các bản cũ có ở trang [Releases](https://github.com/pytago02/aoe-tips/releases).
 
 ## Cài đặt
 
-1. Chạy `AoE-Tips-Mod-Setup-v1.5.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
+1. Chạy `AoE-Tips-Mod-Setup-v1.5.1.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
    Nếu SmartScreen chặn, bấm **More info**, rồi **Run anyway** (file chưa có chữ ký số).
 2. Kiểm tra ô *Thư mục game*. Bộ cài tự tìm thư mục (qua registry, game đang chạy và các đường dẫn XArena thường gặp); nếu sai, bấm **Chọn...** và chọn thư mục AoE-HD (thư mục có `EMPIRESX.EXE`). Chọn nhầm thư mục `data`, `XArena` hay file `EMPIRESX.EXE` cũng được, bộ cài tự chuyển về đúng thư mục game.
-3. Bấm **CÀI MOD**, rồi mở game và vào trận.
+3. Bấm **CÀI MOD**, rồi bấm **Mở game** ở cột trái (hoặc mở game như bình thường) và vào trận.
 
 Muốn gỡ mod: thoát game, chạy lại bộ cài và bấm **Gỡ mod**.
 
@@ -49,7 +49,7 @@ Trang **Tùy chỉnh** gồm:
 | Màu chữ | Bảng màu dựng sẵn, hoặc tự chọn màu cho từng loại dòng |
 | Hiển thị | Góc màn hình, tự ẩn sau N phút, ẩn/hiện dòng điểm mạnh/yếu và dòng nâng cấp |
 | Phím game | Tự bật F4 / F11 khi vào trận |
-| Cửa sổ game | Toàn màn hình (đổi độ phân giải) · Cửa sổ nhỏ (bằng game) · Cửa sổ vừa màn hình · Toàn màn hình KHÔNG viền; giữ tỉ lệ khung hình. Hai chế độ cuối kéo giãn hình game mà KHÔNG đổi độ phân giải của máy. Ghi vào `ddraw.ini` của cnc-ddraw có sẵn trong bản XArena; Alt+Enter trong game chuyển cửa sổ ↔ KHÔNG viền |
+| Cửa sổ game | Toàn màn hình (đổi độ phân giải) · Cửa sổ nhỏ (bằng game) · Cửa sổ vừa màn hình · Toàn màn hình KHÔNG viền; giữ tỉ lệ khung hình. Hai chế độ cuối kéo giãn hình game mà KHÔNG đổi độ phân giải của máy. Ghi vào `ddraw.ini` của cnc-ddraw có sẵn trong bản XArena; Alt+Enter trong game chuyển cửa sổ ↔ KHÔNG viền. Độ phân giải của game: 1366×768 · 1600×900 · 1920×1080 (3 mức bản HD có; ghi vào khoá `Screen Size` trong `HKCU\Software\Microsoft\Games\Age of Empires\1.00`) |
 
 Trang **Tính năng** (mỗi mục đều bật/tắt được):
 

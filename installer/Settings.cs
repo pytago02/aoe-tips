@@ -20,10 +20,11 @@ static class Prefs
 {
     public static bool CheckUpdate = true;
     public static int WinW, WinH; public static bool WinMax;   // kích thước cửa sổ bộ cài lần trước (pixel)
+    public static string GameDir = "";                           // thư mục game đã chọn lần trước
     static string File_ { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AoETipsMod", "installer.ini"); } }
     public static void Load()
     {
-        UI.En = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "vi";
+        UI.En = false;   // lần đầu: tiếng Việt (KHÔNG theo ngôn ngữ của Windows)
         try {
             if (!File.Exists(File_)) return;
             foreach (var raw in File.ReadAllLines(File_)) {
@@ -35,6 +36,7 @@ static class Prefs
                 else if (k == "win_w") int.TryParse(v, out WinW);
                 else if (k == "win_h") int.TryParse(v, out WinH);
                 else if (k == "win_max") WinMax = v == "1";
+                else if (k == "game_dir") GameDir = v;
             }
         } catch { }
     }
@@ -43,7 +45,8 @@ static class Prefs
         try {
             Directory.CreateDirectory(Path.GetDirectoryName(File_));
             File.WriteAllText(File_, "ui_lang=" + (UI.En ? "en" : "vi") + "\r\ncheck_update=" + (CheckUpdate ? 1 : 0) + "\r\n"
-                + "win_w=" + WinW + "\r\nwin_h=" + WinH + "\r\nwin_max=" + (WinMax ? 1 : 0) + "\r\n");
+                + "win_w=" + WinW + "\r\nwin_h=" + WinH + "\r\nwin_max=" + (WinMax ? 1 : 0) + "\r\n"
+                + "game_dir=" + (GameDir ?? "").Replace("\r", "").Replace("\n", "") + "\r\n", Encoding.UTF8);
         } catch { }
     }
 }
@@ -294,6 +297,34 @@ static class WinMode
     }
 }
 
+// ---------------------------------------------------------------- độ phân giải của game
+// Lưu ở HKCU\Software\Microsoft\Games\Age of Empires\1.00, khoá "Screen Size" (chiều rộng).
+// EMPIRESX.EXE bản HD (0x416d8c) chỉ nhận 1366 → 1366x768, 1600 → 1600x900, 1920 → 1920x1080.
+// Game ghi lại khoá này lúc thoát, nên chỉ đổi khi game đã tắt.
+static class GameRes
+{
+    const string Key = @"Software\Microsoft\Games\Age of Empires\1.00", Val = "Screen Size";
+    public static readonly int[] Widths = { 1366, 1600, 1920 };
+    public static readonly string[] Names = { "1366 × 768", "1600 × 900", "1920 × 1080" };
+
+    // chỉ số trong Widths, -1 nếu chưa có hoặc là giá trị khác
+    public static int Load()
+    {
+        try {
+            using (var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(Key)) {
+                object v = k == null ? null : k.GetValue(Val);
+                return v is int ? Array.IndexOf(Widths, (int)v) : -1;
+            }
+        } catch { return -1; }
+    }
+
+    public static void Save(int idx)
+    {
+        using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(Key))
+            k.SetValue(Val, Widths[idx], Microsoft.Win32.RegistryValueKind.DWord);
+    }
+}
+
 // ---------------------------------------------------------------- đọc file tips (giống mod)
 class TipsCiv
 {
@@ -514,7 +545,8 @@ class SettingsPage : Panel
     bool loading;
     string loadedDir;
     RadioList levels;
-    DropDown cbFont, cbSize, cbCorner, cbHide, cbWidth, cbPalette, cbCiv, cbLang, cbWin;
+    DropDown cbFont, cbSize, cbCorner, cbHide, cbWidth, cbPalette, cbCiv, cbLang, cbWin, cbRes;
+    int resIdx, resLoaded;    // độ phân giải đang chọn / đọc được từ registry (-1 = chưa có)
     int winMode, winLoaded;   // chế độ cửa sổ đang chọn / đọc được từ ddraw.ini
     bool winAspect, aspectLoaded;
     Switch tAspect;
@@ -555,6 +587,8 @@ class SettingsPage : Panel
         look.Add(new Section(UI.S("Cửa sổ game", "Game window"), W), 18);
         cbWin = new DropDown(240); look.Add(new Row(W, "", UI.S("Chế độ hiển thị", "Display mode"),
             UI.S("Alt+Enter: cửa sổ ↔ KHÔNG viền", "Alt+Enter: window ↔ borderless"), cbWin), 6);
+        cbRes = new DropDown(160); look.Add(new Row(W, "\uE7F4", UI.S("Độ phân giải của game", "Game resolution"),
+            UI.S("Cao hơn: thấy rộng bản đồ hơn, quân và chữ nhỏ hơn", "Higher: see more of the map, smaller units and text"), cbRes), 4);
         tAspect = new Switch(); look.Add(new Row(W, "\uE799", UI.S("Giữ tỉ lệ khung hình", "Keep aspect ratio"),
             UI.S("Khi kéo giãn: tắt thì hình lấp kín (bị bè ngang)", "When stretched: off fills it all (looks wider)"), tAspect), 4);
         look.Add(new Section(UI.S("Chữ", "Text"), W), 18);
@@ -658,6 +692,8 @@ class SettingsPage : Panel
         cbWin.Items.AddRange(WinMode.Names);
         cbWin.SelectedIndexChanged += delegate { if (!loading) winMode = Math.Max(0, cbWin.SelectedIndex); };
         tAspect.Changed += delegate { if (!loading) winAspect = tAspect.On; };
+        cbRes.Items.AddRange(GameRes.Names);
+        cbRes.SelectedIndexChanged += delegate { if (!loading) resIdx = cbRes.SelectedIndex; };
         foreach (var cb in cbKey) foreach (var k in Cfg.KeyOpts) cb.Items.Add("F" + k);
 
         EventHandler ch = delegate { if (!loading) Read(); };
@@ -703,6 +739,7 @@ class SettingsPage : Panel
         preview.Cfg = cfg;
         winMode = winLoaded = WinMode.Load(dir, out winAspect);
         aspectLoaded = winAspect;
+        resIdx = resLoaded = GameRes.Load();
         cbWin.Enabled = tAspect.Enabled = WinMode.Available(dir);
         docs.Clear();
         loading = true;
@@ -745,6 +782,7 @@ class SettingsPage : Panel
         tStats.On = cfg.Stats != 0; tStatsOv.On = cfg.StatsOverlay != 0;
         cbLang.SelectedIndex = cfg.Lang;
         cbWin.SelectedIndex = winMode; tAspect.On = winAspect;
+        cbRes.SelectedIndex = resIdx;
         int[] keys = { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
         for (int i = 0; i < 4; i++) cbKey[i].SelectedIndex = Math.Max(0, Array.IndexOf(Cfg.KeyOpts, keys[i]));
         loading = false;
@@ -798,15 +836,18 @@ class SettingsPage : Panel
             var ks = new HashSet<int> { cfg.KeyHome, cfg.KeyToggle, cfg.KeyCiv, cfg.KeyCorner };
             if (ks.Count < 4) throw new Exception(UI.S("Mỗi phím tắt phải là một phím khác nhau (trang Tính năng).", "Each hotkey must be a different key (Features page)."));
             cfg.Save(d);
-            if (WinMode.Available(d)) {
-                // cnc-ddraw ghi lại chế độ cửa sổ khi thoát game, nên phải đổi lúc game đã tắt.
-                // Game tắt: luôn ghi lại (kể cả chọn lại chế độ cũ) để sửa vị trí/cỡ cửa sổ cũ còn lưu trong ddraw.ini.
-                if (Mod.GameRunning() && (winMode != winLoaded || winAspect != aspectLoaded)) {
-                    msg.Show(2, UI.S("Đã lưu tips. Chế độ cửa sổ chưa đổi vì game đang mở: thoát game rồi lưu lại, hoặc bấm Alt+Enter trong game.",
-                                     "Tips saved. The window mode was not changed because the game is running: quit the game and save again, or press Alt+Enter in game."));
-                    return;
-                }
-                if (!Mod.GameRunning()) { WinMode.Save(d, winMode, winAspect); winLoaded = winMode; aspectLoaded = winAspect; }
+            // cnc-ddraw (chế độ cửa sổ) và game (độ phân giải) ghi lại cài đặt khi thoát, nên phải đổi lúc game đã tắt.
+            bool running = Mod.GameRunning(), resDirty = resIdx >= 0 && resIdx != resLoaded;
+            bool winDirty = WinMode.Available(d) && (winMode != winLoaded || winAspect != aspectLoaded);
+            if (running && (winDirty || resDirty)) {
+                msg.Show(2, UI.S("Đã lưu tips. Chế độ cửa sổ / độ phân giải chưa đổi vì game đang mở: thoát game rồi bấm Lưu lại.",
+                                 "Tips saved. The window mode / resolution was not changed because the game is running: quit the game and save again."));
+                return;
+            }
+            if (!running) {
+                // luôn ghi lại chế độ cửa sổ (kể cả chọn lại chế độ cũ) để sửa vị trí/cỡ cửa sổ cũ còn lưu trong ddraw.ini
+                if (WinMode.Available(d)) { WinMode.Save(d, winMode, winAspect); winLoaded = winMode; aspectLoaded = winAspect; }
+                if (resDirty) { GameRes.Save(resIdx); resLoaded = resIdx; }
             }
             msg.Show(1, Mod.GameRunning()
                 ? UI.S("Đã lưu. Game đang mở: mod sẽ tự áp dụng trong khoảng 1 giây.", "Saved. The game is running: the mod applies it within about 1 second.")

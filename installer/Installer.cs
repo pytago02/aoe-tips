@@ -1,4 +1,4 @@
-﻿// Bộ cài AoE Tips Mod (WinForms, C# 5 — biên dịch bằng csc.exe có sẵn trong Windows).
+// Bộ cài AoE Tips Mod (WinForms, C# 5 — biên dịch bằng csc.exe có sẵn trong Windows).
 // Các file của mod được nhúng làm resource: aoetips_mod.dll, aoe_tips*.txt (VN + EN). Tab TÙY CHỈNH/TÍNH NĂNG ở Settings.cs.
 using System;
 using System.Diagnostics;
@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
@@ -95,14 +96,14 @@ static class Program
             var f = new MainForm(dir, true);
             if (page > 0) f.ShowPageNo(page);
             Application.Run(f);
-            dir = f.GameDir; page = f.Page;
+            dir = f.ClosedDir; page = f.Page;
         } while (Restart);
     }
 }
 
 static class Mod
 {
-    public const string Version = "1.5";
+    public const string Version = "1.5.1";
     public const string Repo = "pytago02/aoe-tips";
 
     public static bool IsGameDir(string d)
@@ -469,7 +470,7 @@ class MainForm : Form
 {
     TextField txtDir;
     Row rowStatus, rowEdit, rowLog, rowOpen;
-    Btn btnInstall, btnUninstall, btnUpdate;
+    Btn btnInstall, btnUninstall, btnUpdate, btnPlay;
     InfoBar lblMsg;
     NavItem[] nav = new NavItem[5];
     Panel pageInstall, pageGuide;
@@ -483,6 +484,7 @@ class MainForm : Form
     const int FW = 1100, FH = 660, NW = 220, P = 24;
 
     public string GameDir { get { return txtDir.Box.Text.Trim(); } }
+    public string ClosedDir { get; private set; }   // thư mục game lúc đóng cửa sổ (đọc sau khi cửa sổ đã huỷ)
     public int Page { get; private set; }
 
     public MainForm(string dir, bool checkUpdate)
@@ -505,6 +507,10 @@ class MainForm : Form
             nav[i].Click += delegate { ShowPageNo(k); };
             np.Controls.Add(nav[i]);
         }
+        // nút mở game ngay dưới các mục menu
+        btnPlay = new Btn(UI.S("Mở game", "Start the game"), true) { Bounds = new Rectangle(12, 84 + 5 * 44 + 14, NW - 24, 38), Glyph = "\uE768" };
+        btnPlay.Click += delegate { StartGame(); };
+        np.Controls.Add(btnPlay);
         btnUpdate = new Btn("", true) { Bounds = new Rectangle(12, FH - 128, NW - 24, 34), Glyph = "\uE896", Visible = false };
         btnUpdate.Click += delegate { if (updateUrl != null) try { Process.Start(updateUrl); } catch { } };
         np.Controls.Add(btnUpdate);
@@ -538,7 +544,9 @@ class MainForm : Form
         BuildGuidePage();
         ShowPageNo(0);
 
-        txtDir.Box.Text = dir ?? Mod.FindGameDir() ?? "";
+        // thư mục game: giữ khi đổi ngôn ngữ → thư mục đã chọn lần trước → tự dò
+        if (string.IsNullOrEmpty(dir) && Mod.IsGameDir(Prefs.GameDir)) dir = Prefs.GameDir;
+        txtDir.Box.Text = string.IsNullOrEmpty(dir) ? (Mod.FindGameDir() ?? "") : dir;
         Refresh2();
         pageSettings.Reload(true);
         HandleCreated += delegate { Theme.Window(Handle); };
@@ -553,7 +561,9 @@ class MainForm : Form
             if (Prefs.WinMax) WindowState = FormWindowState.Maximized;
         };
         FormClosing += delegate {
+            ClosedDir = GameDir;
             if (Program.Shot) return;
+            if (Mod.IsGameDir(GameDir)) Prefs.GameDir = GameDir;
             Prefs.WinMax = WindowState == FormWindowState.Maximized;
             var b = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
             Prefs.WinW = b.Width; Prefs.WinH = b.Height;
@@ -847,8 +857,39 @@ class MainForm : Form
         btnInstall.Enabled = ok;
         btnInstall.Text = inst ? UI.S("Cài lại / cập nhật", "Reinstall / update") : UI.S("Cài mod", "Install mod");
         btnUninstall.Enabled = inst;
-        rowOpen.Enabled = ok; rowEdit.Enabled = inst; rowLog.Enabled = ok;
+        rowOpen.Enabled = ok; rowEdit.Enabled = inst; rowLog.Enabled = ok; btnPlay.Enabled = ok;
         if (installHost != null) Reflow();
+    }
+
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int cmd);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
+
+    // mở game; game đang mở thì đưa cửa sổ game lên trước
+    void StartGame()
+    {
+        string d = GameDir;
+        if (!Mod.IsGameDir(d)) return;
+        foreach (var pr in Process.GetProcesses()) {
+            string n = pr.ProcessName.ToUpperInvariant();
+            if (!n.StartsWith("EMPIRESX") && n != "EMPIRES") continue;
+            IntPtr h = IntPtr.Zero; try { h = pr.MainWindowHandle; } catch { }
+            if (h != IntPtr.Zero) { if (IsIconic(h)) ShowWindow(h, 9); SetForegroundWindow(h); }
+            return;   // đã đưa cửa sổ game lên trước
+        }
+        try {
+            // UseShellExecute: Windows áp dụng chế độ tương thích (Run as admin...) đã đặt cho EMPIRESX.EXE
+            Process.Start(new ProcessStartInfo(Path.Combine(d, "EMPIRESX.EXE")) { WorkingDirectory = d, UseShellExecute = true });
+            if (!Mod.IsInstalled(d)) {
+                ShowPageNo(0);
+                lblMsg.Show(2, UI.S("Đang mở game. Mod chưa được cài nên KHÔNG có tips: bấm Cài mod trước.", "Starting the game. The mod is not installed, so there are no tips: click Install mod first."));
+                Reflow();
+            }
+        } catch (Exception ex) {
+            ShowPageNo(0);
+            lblMsg.Show(3, UI.S("KHÔNG mở được game: ", "Could not start the game: ") + ex.Message);
+            Reflow();
+        }
     }
 
     void Run(bool install)
