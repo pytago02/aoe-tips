@@ -37,8 +37,10 @@ Bộ cài có giao diện kiểu Windows 11, tự theo chế độ sáng/tối v
 | Trang Cài mod | Trang Tùy chỉnh |
 |---|---|
 | ![Bộ cài - trang Cài mod](docs/images/installer-install.png) | ![Bộ cài - trang Tùy chỉnh](docs/images/installer-settings.png) |
-| **Trang Tính năng** | **Trang Hướng dẫn** |
-| ![Bộ cài - trang Tính năng](docs/images/installer-features.png) | ![Bộ cài - trang Hướng dẫn](docs/images/installer-guide.png) |
+| **Trang Tính năng** | **Trang Thống kê** (số liệu mẫu) |
+| ![Bộ cài - trang Tính năng](docs/images/installer-features.png) | ![Bộ cài - trang Thống kê](docs/images/installer-stats.png) |
+| **Trang Hướng dẫn** | **Popup khi có bản mới** |
+| ![Bộ cài - trang Hướng dẫn](docs/images/installer-guide.png) | ![Popup báo có bản cập nhật](docs/images/installer-update.png) |
 
 Trang **Tùy chỉnh** gồm:
 
