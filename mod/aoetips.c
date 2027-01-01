@@ -246,6 +246,7 @@ static int g_onlyAge = 1;          // chỉ hiện mục của đời đang chơ
 static int g_enemyInfo = 1;        // hiện dân tộc đối thủ + cách đối phó
 static int g_hideDone = 1;         // ẩn nâng cấp đã nghiên cứu
 static int g_fixRClick = 1;        // click phải nhanh KHÔNG bị Windows nuốt thành double-click
+static int g_blockF1 = 1;          // F1 KHÔNG mở bảng trợ giúp của game (khỏi bấm nhầm)
 static int g_mapTips = 1;          // mục "Bản đồ nước": bật = hiện khi bản đồ có nhiều nước, tắt = KHÔNG hiện
 static int g_lang;                 // 0 tiếng Việt, 1 English
 static int g_d3kt = 1;             // 1 = hướng dẫn theo luật D3KT (Đời 3 Không Thành), 0 = luật tự do
@@ -414,6 +415,7 @@ static void load_cfg(void)
         else if (!strcmp(k, "hide_done_upgrades")) g_hideDone = n != 0;
         else if (!strcmp(k, "map_tips")) g_mapTips = n != 0;
         else if (!strcmp(k, "fix_rclick")) g_fixRClick = n != 0;
+        else if (!strcmp(k, "block_f1")) g_blockF1 = n != 0;
         else if (!strcmp(k, "lang")) g_lang = !_stricmp(v, "en");
         else if (!strcmp(k, "d3kt")) g_d3kt = n != 0;
         else if (!strcmp(k, "stats")) g_stats = n != 0;
@@ -444,10 +446,10 @@ static void save_cfg(void)
     put_color(f, "color_title", g_cTitle); put_color(f, "color_trait", g_cTrait); put_color(f, "color_head", g_cHead);
     put_color(f, "color_unit", g_cUnit); put_color(f, "color_text", g_cText);
     fprintf(f, "only_current_age=%d\r\nenemy_info=%d\r\nhide_done_upgrades=%d\r\n"
-               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\nfix_rclick=%d\r\nd3kt=%d\r\n"
+               "map_tips=%d\r\nlang=%s\r\nkey_home=F%d\r\nkey_toggle=F%d\r\nkey_civ=F%d\r\nkey_corner=F%d\r\nfix_rclick=%d\r\nblock_f1=%d\r\nd3kt=%d\r\n"
                "stats=%d\r\nstats_overlay=%d\r\n",
             g_onlyAge, g_enemyInfo, g_hideDone, g_mapTips, g_lang ? "en" : "vi",
-            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1, g_fixRClick, g_d3kt,
+            g_keyHome - VK_F1 + 1, g_keyToggle - VK_F1 + 1, g_keyCiv - VK_F1 + 1, g_keyCorner - VK_F1 + 1, g_fixRClick, g_blockF1, g_d3kt,
             g_stats, g_statsOverlay);
     fclose(f);
 }
@@ -467,7 +469,7 @@ static ULONGLONG file_stamp(const wchar_t *name)
 //  Chỉ ĐỌC bộ nhớ game, mỗi 2 giây (giờ trong game) lấy 1 mẫu; ghi file mỗi phút và lúc rời trận.
 //  world+4 = giờ trận (ms, dừng khi tạm dừng); player+0x80 = kết quả (0 đang chơi, 1 thắng -> viccheck.slp, khác = thua)
 //  Thuộc tính người chơi (float): 0 thực, 1 gỗ, 2 đá, 3 vàng, 4 chỗ trống nhà, 6 đời, 11 dân, 19 tổng quân,
-//  20 giết được, 21 số công nghệ, 22 % bản đồ đã khám phá. Mẫu [raw] ghi đủ 48 ô để đối chiếu.
+//  20 giết được, 21 số công nghệ, 22 % bản đồ đã khám phá, 32 giới hạn dân. Mẫu [raw] ghi đủ 48 ô để đối chiếu.
 #define ST_STEP   2       // giây giữa 2 mẫu
 #define ST_MAXS   4000    // ~2 giờ 13 phút
 #define ST_NATTR  48
@@ -650,8 +652,8 @@ static void rec_sample(int t)
         logf_("thong ke: len doi %d luc %d:%02d", age, t / 60, t % 60);
     }
     if (age >= 1 && age <= 4) r->prevAge = age;
-    // bị chặn nhà: hết chỗ trống nhưng chưa đạt giới hạn 50 dân
-    int housed = a[4] <= 0 && a[11] > 0 && a[11] < 50;
+    // bị chặn nhà: hết chỗ trống nhưng chưa đạt giới hạn dân của trận (ô 32)
+    int housed = a[4] <= 0 && a[11] > 0 && a[11] < (a[32] > 0 ? a[32] : 200);
     if (housed && r->housedFrom < 0) { r->housedFrom = t; r->housedCount++; }
     if (!housed && r->housedFrom >= 0) { r->housedTotal += t - r->housedFrom; r->housedFrom = -1; }
     if ((int)a[11] > r->maxPop) r->maxPop = (int)a[11];
@@ -1556,20 +1558,26 @@ static const BytePatch RCLICK[] = {
     {0x51cade, sizeof RC1_ORIG, RC1_ORIG, RC1_FIX},
     {0x45427c + 6 * 4, sizeof RC2_ORIG, RC2_ORIG, RC2_FIX},
 };
-static void apply_rclick_fix(void)
+// Tắt F1: hàm phím 0x5084f0 thấy F1 (0x70) thì mở trợ giúp của màn hình hiện tại. Vá 0x50853b:
+// "je 0x508546" (mở trợ giúp) -> "je 0x50858d" (coi như đã xử lý). Nút ? và Trợ giúp trong menu vẫn dùng được.
+// Phím của mod đọc bằng GetAsyncKeyState nên vẫn đặt được là F1.
+static const uint8_t F1_ORIG[] = {0x83, 0xf8, 0x70, 0x74, 0x09};
+static const uint8_t F1_FIX[]  = {0x83, 0xf8, 0x70, 0x74, 0x50};
+static const BytePatch BLOCKF1[] = {{0x508538, sizeof F1_ORIG, F1_ORIG, F1_FIX}};
+
+static void apply_patches(const char *name, const BytePatch *list, size_t n, int on, int *applied)
 {
-    static int applied = -1;
-    if (applied == g_fixRClick) return;
-    for (size_t i = 0; i < sizeof RCLICK / sizeof RCLICK[0]; i++) {
-        const BytePatch *bp = &RCLICK[i];
+    if (*applied == on) return;
+    for (size_t i = 0; i < n; i++) {
+        const BytePatch *bp = &list[i];
         uint8_t cur[16];
         if (!rd(bp->addr, cur, bp->len)) continue;
         int isOrig = !memcmp(cur, bp->orig, bp->len), isFix = !memcmp(cur, bp->fix, bp->len);
         if (!isOrig && !isFix) { // KHÔNG phải bản EMPIRESX HD đã biết: KHÔNG đụng vào
-            if (applied == -1) logf_("fix_rclick: bo qua %08x (byte khong khop)", (unsigned)bp->addr);
+            if (*applied == -1) logf_("%s: bo qua %08x (byte khong khop)", name, (unsigned)bp->addr);
             continue;
         }
-        const uint8_t *want = g_fixRClick ? bp->fix : bp->orig;
+        const uint8_t *want = on ? bp->fix : bp->orig;
         if (memcmp(cur, want, bp->len)) {
             DWORD old;
             if (VirtualProtect((void *)bp->addr, bp->len, PAGE_EXECUTE_READWRITE, &old)) {
@@ -1579,9 +1587,86 @@ static void apply_rclick_fix(void)
                 FlushInstructionCache(GetCurrentProcess(), (void *)bp->addr, bp->len);
             }
         }
-        logf_("fix_rclick=%d @%08x", g_fixRClick, (unsigned)bp->addr);
+        logf_("%s=%d @%08x", name, on, (unsigned)bp->addr);
     }
-    applied = g_fixRClick;
+    *applied = on;
+}
+static void apply_game_patches(void)
+{
+    static int rc = -1, f1 = -1;
+    apply_patches("fix_rclick", RCLICK, sizeof RCLICK / sizeof RCLICK[0], g_fixRClick, &rc);
+    apply_patches("block_f1", BLOCKF1, sizeof BLOCKF1 / sizeof BLOCKF1[0], g_blockF1, &f1);
+}
+
+/* ====================================================================== */
+/*  Luật D3KT: tự đặt cài đặt khi lập trận offline (chơi đơn)              */
+/* ====================================================================== */
+//  Hill Country, Conquest, tài nguyên và đời bắt đầu Default, KHÔNG lộ bản đồ, KHÔNG full công nghệ.
+//  Cỡ bản đồ KHÔNG thuộc luật nên để nguyên. Phòng chơi mạng (XArena) đã được đặt sẵn: KHÔNG đụng vào.
+//  Màn hình lập trận (0x489300) tự đặt mặc định mỗi lần mở (0x48a000), rồi bản HD gọi InitMPSetupScreen
+//  của ExWE.dll đúng 1 lần (dùng chung cho chơi đơn và chơi mạng). Mod móc vào ô import đó; sau đó người
+//  chơi vẫn chỉnh tay được trong bảng cài đặt.
+//  game+0x8fc (byte) = chơi màn dựng sẵn; game+0x97e (byte) = chơi mạng; game+0xae5 (byte) = Death Match
+typedef void (WINAPI *ExInit_t)(void);
+static ExInit_t o_ExInit;
+
+static void set_d3kt_room(void)
+{
+    int ok = 1; uint32_t game = rd32(ADDR_GAME, &ok);
+    uint8_t scen = 1, mp = 1, dm = 1;
+    if (!g_d3kt || !ok || !game || !rd(game + 0x8fc, &scen, 1) || !rd(game + 0x97e, &mp, 1) || !rd(game + 0xae5, &dm, 1)) return;
+    if (mp || scen || dm) return;
+    *(volatile uint32_t *)(game + 0xa80) = 7;   // bản đồ: Hill Country
+    *(volatile uint32_t *)(game + 0xa8c) = 1;   // điều kiện thắng: 0 Standard, 1 Conquest, 7 Time Limit, 8 Score
+    *(volatile uint32_t *)(game + 0xadc) = 0;   // tài nguyên: 0 Default, 1 Medium, 2 High
+    *(volatile uint32_t *)(game + 0xae0) = 0;   // đời bắt đầu: 0 Default
+    *(volatile uint8_t *)(game + 0x985) = 0;    // lộ bản đồ
+    *(volatile uint8_t *)(game + 0xad9) = 0;    // full công nghệ
+}
+// Giới hạn dân: chơi mạng đọc game+0xae6, còn offline hàm 0x507b70 trả số viết cứng 250 (0x507b84: mov al,0xfa; pop esi; ret).
+// Vá chỗ đó nhảy sang đây: trận offline theo D3KT thì 200, còn lại vẫn 250.
+#define ADDR_SP_POP 0x507b84
+static int WINAPI sp_pop_cap(uint8_t *game)
+{
+    uint8_t scen = 1, dm = 1; uint32_t camp = 1;   // +0x9a0 = chiến dịch
+    if (!g_d3kt || !rd((uintptr_t)game + 0x8fc, &scen, 1) || !rd((uintptr_t)game + 0xae5, &dm, 1) || !rd((uintptr_t)game + 0x9a0, &camp, 4)) return 250;
+    return scen || dm || camp ? 250 : 200;
+}
+static int (WINAPI *const volatile g_spPop)(uint8_t *) = sp_pop_cap;
+__attribute__((naked)) static void sp_pop_stub(void) // esi = game; trả về al
+{
+    __asm__ volatile("pushl %%esi\n\tcall *%0\n\tpopl %%esi\n\tret" ::"m"(g_spPop));
+}
+static int patch_sp_pop(void)
+{
+    static const uint8_t ORIG[] = {0xb0, 0xfa, 0x5e, 0xc3, 0x90};
+    uint8_t cur[5], jmp[5] = {0xe9}; DWORD old;
+    if (!rd(ADDR_SP_POP, cur, 5) || memcmp(cur, ORIG, 5)) return 0; // KHÔNG phải bản HD đã biết
+    int32_t rel = (int32_t)((uintptr_t)sp_pop_stub - (ADDR_SP_POP + 5));
+    memcpy(jmp + 1, &rel, 4);
+    if (!VirtualProtect((void *)ADDR_SP_POP, 5, PAGE_EXECUTE_READWRITE, &old)) return 0;
+    memcpy((void *)ADDR_SP_POP, jmp, 5);
+    VirtualProtect((void *)ADDR_SP_POP, 5, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), (void *)ADDR_SP_POP, 5);
+    return 1;
+}
+static void WINAPI h_ExInit(void) { o_ExInit(); set_d3kt_room(); }
+
+static int hook_setup(void)
+{
+    HMODULE ex = GetModuleHandleW(L"ExWE.dll");
+    void *fn = ex ? (void *)GetProcAddress(ex, "InitMPSetupScreen") : NULL;
+    uint8_t *base = (uint8_t *)GetModuleHandleW(NULL);
+    IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (!fn || !dir.VirtualAddress) return 0;
+    for (IMAGE_IMPORT_DESCRIPTOR *d = (IMAGE_IMPORT_DESCRIPTOR *)(base + dir.VirtualAddress); d->Name; d++) {
+        if (_stricmp((char *)base + d->Name, "ExWE.dll")) continue;
+        // các ô này KHÔNG có bảng tên riêng (OriginalFirstThunk = FirstThunk) nên so theo địa chỉ hàm
+        for (void **s = (void **)(base + d->FirstThunk); *s; s++)
+            if (*s == fn) { o_ExInit = (ExInit_t)fn; patch(s, h_ExInit); return 1; }
+    }
+    return 0; // KHÔNG phải bản HD đã biết: KHÔNG đụng vào
 }
 
 /* ====================================================================== */
@@ -1659,7 +1744,7 @@ static DWORD WINAPI key_thread(void *arg)
                     EnterCriticalSection(&g_cs);
                     load_cfg(); load_tips();
                     LeaveCriticalSection(&g_cs);
-                    apply_rclick_fix();
+                    apply_game_patches();
                     logf_("nap lai cau hinh: level=%d font=%d '%ls'", g_level, g_font, g_fontName);
                     request_redraw();
                 }
@@ -1761,9 +1846,11 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID r)
         InitializeCriticalSection(&g_cs);
         load_cfg();
         load_tips();
-        apply_rclick_fix();
+        apply_game_patches();
         int ok = hook_iat();
-        logf_("AoE Tips mod v1.5 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
+        logf_("tu dat tran offline theo D3KT: %s", hook_setup() ? "OK" : "bo qua (khong phai ban HD da biet)");
+        logf_("gioi han dan offline 200 (D3KT): %s", patch_sp_pop() ? "OK" : "bo qua");
+        logf_("AoE Tips mod v1.5.3 loaded; hook DirectDrawCreate: %s; %d civs", ok ? "OK" : "FAIL", g_ncivs);
         CloseHandle(CreateThread(NULL, 0, key_thread, NULL, 0, NULL));
     }
     return TRUE;

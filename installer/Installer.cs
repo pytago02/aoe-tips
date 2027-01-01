@@ -42,7 +42,7 @@ static class Program
         }
         if (args.Length >= 1 && args[0] == "--check-update") {   // kiểm tra bản mới, kết quả vào %TEMP%\aoe_tips_setup.txt
             string msg;
-            try { var r = Mod.CheckUpdate(); msg = r == null ? "latest " + Mod.Version : "new " + r[0] + " " + r[1]; }
+            try { var r = Mod.CheckUpdate(); msg = r == null ? "latest " + Mod.Version : "new " + r.Version + " " + (r.Url ?? r.Page) + " " + r.Sha256; }
             catch (Exception ex) { msg = "error " + ex.Message; }
             try { File.WriteAllText(Path.Combine(Path.GetTempPath(), "aoe_tips_setup.txt"), msg); } catch { }
             return;
@@ -53,11 +53,18 @@ static class Program
         if (args.Length >= 2 && args[0] == "--shot") {
             if (args.Length >= 4) UI.En = args[3] == "en";
             if (args.Length >= 5) Theme.Init(args[4]);
+            if (args.Length >= 3 && args[2].StartsWith("notes:")) {   // popup cập nhật, với mô tả đọc từ file JSON của GitHub
+                var d = new UpdateDialog(Mod.ParseRelease(File.ReadAllText(args[2].Substring(6), System.Text.Encoding.UTF8)));
+                d.Shown += delegate { Application.DoEvents(); using (var bmp = new Bitmap(d.Width, d.Height)) { d.DrawToBitmap(bmp, new Rectangle(0, 0, d.Width, d.Height)); bmp.Save(args[1]); } d.Close(); };
+                Application.Run(d);
+                return;
+            }
             Program.Shot = true; Prefs.WinW = Prefs.WinH = 0; Prefs.WinMax = false;
-            var f = new MainForm(null, false);
+            var f = new MainForm(Environment.GetEnvironmentVariable("AOETIPS_SHOT_DIR"), false);
             string sz = Environment.GetEnvironmentVariable("AOETIPS_SHOT_SIZE");
             if (!string.IsNullOrEmpty(sz)) { var p2 = sz.Split('x'); f.Load += delegate { f.MinimumSize = Size.Empty; f.ClientSize = new Size(int.Parse(p2[0]), int.Parse(p2[1])); }; }
             string pg = args.Length >= 3 ? args[2] : "install";
+            if (pg == "update") f.ShowUpdate(new UpdateInfo { Version = "9.9.9" }, false, false);
             if (pg == "settings") f.ShowPageNo(1); else if (pg == "features") f.ShowPageNo(2); else if (pg.StartsWith("stats")) { f.ShowPageNo(3); if (pg.Length > 6) f.ScrollStats(int.Parse(pg.Substring(6))); }
             else if (pg == "guide" || pg == "end") f.ShowGuide(pg == "end");
             if (pg == "popup") {   // mở danh sách font rồi chụp màn hình thật
@@ -90,10 +97,19 @@ static class Program
             return;
         }
         string dir = null; int page = 0;
+        // --updated <thư mục game> <pid bản cũ> <file bản cũ>: bản cũ vừa tải bản này về và mở lên
+        bool updated = args.Length >= 4 && args[0] == "--updated";
+        if (updated) {
+            if (Mod.IsGameDir(args[1])) dir = args[1];
+            int pid; int.TryParse(args[2], out pid);
+            string old = args[3];
+            ThreadPool.QueueUserWorkItem(delegate { Mod.CleanupOld(pid, old); });
+        }
         do {
             Restart = false;
             var f = new MainForm(dir, true);
             if (page > 0) f.ShowPageNo(page);
+            if (updated) { updated = false; f.Shown += delegate { f.AfterUpdate(); }; }
             Application.Run(f);
             dir = f.ClosedDir; page = f.Page;
         } while (Restart);
@@ -102,7 +118,7 @@ static class Program
 
 static class Mod
 {
-    public const string Version = "1.5.2";
+    public const string Version = "1.5.3";
     public const string Repo = "pytago02/aoe-tips";
 
     public static bool IsGameDir(string d)
@@ -116,6 +132,15 @@ static class Mod
     public static bool IsInstalled(string d)
     {
         return IsGameDir(d) && File.Exists(Path.Combine(d, "data", "dsound_o.dll"));
+    }
+
+    // mod trong thư mục game đúng là bản đi kèm bộ cài này, và đủ các file tips (nội dung có thể đã được sửa)
+    public static bool IsCurrent(string d)
+    {
+        try {
+            return IsInstalled(d) && File.ReadAllBytes(Path.Combine(d, "data", "dsound.dll")).SequenceEqual(Res("aoetips_mod.dll"))
+                && Cfg.AllFiles().All(n => File.Exists(Path.Combine(d, n)));
+        } catch { return false; }
     }
 
     public static bool GameRunning()
@@ -324,23 +349,132 @@ static class Mod
         return UI.S("Đã gỡ mod. Game đã trở về như trước khi cài.", "Mod removed. The game is back to how it was before.");
     }
 
-    // hỏi GitHub bản phát hành mới nhất; trả về (tag, url) nếu mới hơn bản này, KHÔNG thì null
-    public static string[] CheckUpdate()
+    // hỏi GitHub bản phát hành mới nhất; trả về null nếu bản này đã là mới nhất
+    public static UpdateInfo CheckUpdate()
     {
         ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072;   // TLS 1.2
-        using (var wc = new WebClient()) {
+        using (var wc = new WebClient { Encoding = System.Text.Encoding.UTF8 }) {   // mặc định là bảng mã của Windows: hỏng chữ tiếng Việt
             wc.Headers[HttpRequestHeader.UserAgent] = "AoE-Tips-Installer";
             wc.Headers[HttpRequestHeader.Accept] = "application/vnd.github+json";
-            string json = wc.DownloadString("https://api.github.com/repos/" + Repo + "/releases/latest");
-            var mt = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"v?([0-9][0-9.]*)\"");
-            var mu = Regex.Match(json, "\"html_url\"\\s*:\\s*\"(https://github\\.com/[^\"]+/releases/tag/[^\"]+)\"");
-            if (!mt.Success) return null;
-            System.Version latest, mine = new System.Version(Version);
-            if (!System.Version.TryParse(mt.Groups[1].Value.Contains(".") ? mt.Groups[1].Value : mt.Groups[1].Value + ".0", out latest)) return null;
-            if (latest <= mine) return null;
-            return new[] { mt.Groups[1].Value, mu.Success ? mu.Groups[1].Value : "https://github.com/" + Repo + "/releases/latest" };
+            return ParseRelease(wc.DownloadString("https://api.github.com/repos/" + Repo + "/releases/latest"));
         }
     }
+
+    public static UpdateInfo ParseRelease(string json)
+    {
+        var mt = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"v?([0-9][0-9.]*)\"");
+        if (!mt.Success) return null;
+        string ver = mt.Groups[1].Value;
+        System.Version latest, mine = new System.Version(Version);
+        if (!System.Version.TryParse(ver.Contains(".") ? ver : ver + ".0", out latest) || latest <= mine) return null;
+        var u = new UpdateInfo { Version = ver, Page = "https://github.com/" + Repo + "/releases/latest" };
+        var mb = Regex.Match(json, "\"body\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Singleline);
+        if (mb.Success) u.Notes = Summary(JsonText(mb.Groups[1].Value));
+        // file cài trong bản phát hành: tên, mã SHA-256 (GitHub tự tính) và link tải nằm theo thứ tự này trong mỗi asset
+        string name = "AoE-Tips-Mod-Setup-v" + ver + ".exe";
+        var ma = Regex.Match(json, "\"name\"\\s*:\\s*\"" + Regex.Escape(name) + "\"(?:(?!\"browser_download_url\").)*?\"digest\"\\s*:\\s*\"sha256:([0-9a-fA-F]{64})\"", RegexOptions.Singleline);
+        if (ma.Success) {
+            u.File = name; u.Sha256 = ma.Groups[1].Value.ToLowerInvariant();
+            u.Url = "https://github.com/" + Repo + "/releases/download/v" + ver + "/" + name;
+        }
+        return u;
+    }
+
+    // bỏ mã thoát của chuỗi JSON
+    static string JsonText(string s)
+    {
+        return Regex.Replace(s, @"\\(u[0-9a-fA-F]{4}|.)", m => {
+            string e = m.Groups[1].Value;
+            if (e.Length == 5) return ((char)Convert.ToInt32(e.Substring(1), 16)).ToString();
+            return e == "n" ? "\n" : e == "r" ? "" : e == "t" ? " " : e;
+        });
+    }
+
+    // tóm tắt mô tả bản phát hành (Markdown): chỉ lấy mục "##" đầu tiên (Mới trong v...), gồm tiêu đề nhỏ "###" và
+    // gạch đầu dòng chính; mục nhỏ KHÔNG có gạch đầu dòng thì lấy câu đầu. Mỗi phần tử: "#tiêu đề" hoặc nội dung.
+    public static System.Collections.Generic.List<string> Summary(string md)
+    {
+        var r = new System.Collections.Generic.List<string>();
+        bool inSec = false; string para = null;
+        foreach (var raw in md.Split('\n')) {
+            string l = raw.TrimEnd();
+            if (l.StartsWith("## ") || l.StartsWith("# ")) { if (inSec) break; inSec = true; continue; }
+            bool head = l.StartsWith("### "), item = l.StartsWith("- ") || l.StartsWith("* ");
+            if (!head && !item && (l.Length == 0 || l[0] == ' ')) continue;
+            string t = Regex.Replace(head ? l.Substring(4) : item ? l.Substring(2) : l, @"\[([^\]]+)\]\([^)]*\)", "$1").Replace("**", "").Replace("`", "").Trim().TrimEnd(':');
+            if (t.Length == 0) continue;
+            if (head) { if (para != null) r.Add(para); para = null; r.Add("#" + t); }
+            else if (item) { para = null; r.Add(t); }
+            else if (para == null && (r.Count == 0 || r[r.Count - 1][0] == '#')) para = Regex.Match(t, @"^.*?[.!?](?=\s|$)|^.*$").Value;
+            if (r.Count >= 40) break;
+        }
+        if (para != null) r.Add(para);
+        return r;
+    }
+
+    static string Sha256(Stream st)
+    {
+        using (var h = System.Security.Cryptography.SHA256.Create()) return BitConverter.ToString(h.ComputeHash(st)).Replace("-", "").ToLowerInvariant();
+    }
+
+    // tải bản mới vào thư mục dir, kiểm tra mã SHA-256; trả về đường dẫn file. Chạy ở luồng nền.
+    public static string Download(UpdateInfo u, string dir, Action<int> progress)
+    {
+        ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072;
+        var rq = (HttpWebRequest)WebRequest.Create(u.Url);
+        rq.UserAgent = "AoE-Tips-Installer"; rq.Timeout = 20000; rq.ReadWriteTimeout = 20000;
+        var ms = new MemoryStream();
+        using (var rs = rq.GetResponse())
+        using (var st = rs.GetResponseStream()) {
+            long total = rs.ContentLength; var buf = new byte[32768]; int n, last = -1;
+            while ((n = st.Read(buf, 0, buf.Length)) > 0) {
+                ms.Write(buf, 0, n);
+                if (ms.Length > 100L << 20) throw new Exception(UI.S("File tải về quá lớn.", "The download is too large."));
+                int pc = total > 0 ? (int)(ms.Length * 100 / total) : 0;
+                if (pc != last) { last = pc; progress(pc); }
+            }
+        }
+        ms.Position = 0;
+        if (Sha256(ms) != u.Sha256) throw new Exception(UI.S("File tải về bị lỗi (sai mã kiểm tra). Hãy thử lại.", "The download is damaged (checksum mismatch). Please try again."));
+        string path = Path.Combine(dir, u.File);
+        try { File.WriteAllBytes(path, ms.ToArray()); }
+        catch (Exception) {   // thư mục chỉ đọc, hoặc file trùng tên đang mở: dùng thư mục tạm
+            string tmp = Path.Combine(Path.GetTempPath(), "AoETipsMod-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(tmp);
+            path = Path.Combine(tmp, u.File); File.WriteAllBytes(path, ms.ToArray());
+        }
+        return path;
+    }
+
+    // mở bản vừa tải. Giữ file ở chế độ chỉ đọc từ lúc kiểm tra tới lúc chạy để KHÔNG bị tráo giữa chừng
+    public static void StartUpdated(UpdateInfo u, string path, string game)
+    {
+        using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read)) {
+            if (Sha256(fs) != u.Sha256) throw new Exception(UI.S("File tải về đã bị thay đổi.", "The downloaded file was changed."));
+            string a = "--updated \"" + (game ?? "").Replace("\"", "").TrimEnd('\\') + "\" " + Process.GetCurrentProcess().Id + " \"" + Application.ExecutablePath + "\"";
+            Process.Start(new ProcessStartInfo(path, a) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(path) });
+        }
+    }
+
+    // xoá file cài của bản cũ sau khi nó đóng. Chỉ xoá đúng file tên AoE-Tips-Mod-Setup-v<số>.exe và KHÔNG phải file đang chạy
+    public static void CleanupOld(int pid, string old)
+    {
+        try {
+            if (!Regex.IsMatch(Path.GetFileName(old), @"^AoE-Tips-Mod-Setup-v[0-9.]+\.exe$", RegexOptions.IgnoreCase)) return;
+            if (string.Equals(Path.GetFullPath(old), Path.GetFullPath(Application.ExecutablePath), StringComparison.OrdinalIgnoreCase)) return;
+            try { using (var p = Process.GetProcessById(pid)) p.WaitForExit(15000); } catch (ArgumentException) { }
+            for (int i = 0; i < 10; i++) {
+                try { File.Delete(old); return; } catch { Thread.Sleep(300); }
+            }
+        } catch { }
+    }
+}
+
+class UpdateInfo
+{
+    public string Version, Page;
+    public System.Collections.Generic.List<string> Notes = new System.Collections.Generic.List<string>();   // tóm tắt, xem Mod.Summary
+    public string File, Url, Sha256;   // null nếu bản phát hành KHÔNG kèm file cài đúng tên
 }
 
 // ---------------------------------------------------------------- giao diện
@@ -352,6 +486,8 @@ class GuideView : FControl
     int scroll, contentH, dragY = -1, dragStart;
     const int Pad = 24, KeyW = 124, Bar = 14;
     const TextFormatFlags Wrap = TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.TextBoxControl;
+
+    public bool WideBar;   // thanh cuộn luôn dày, dễ thấy (popup cập nhật)
 
     public GuideView() { SetStyle(ControlStyles.Selectable, true); }
     public void Add(int kind, string key, string text) { items.Add(new Item { Kind = kind, Key = key, Text = text }); Invalidate(); }
@@ -368,6 +504,12 @@ class GuideView : FControl
             if (it.Kind == 0) {
                 if (g != null) TextRenderer.DrawText(g, it.Text, fH, new Point(Pad, y), Theme.Text, TextFormatFlags.NoPrefix);
                 y += TextRenderer.MeasureText(it.Text, fH).Height + 8;
+                continue;
+            }
+            if (it.Kind == 4) {   // tiêu đề nhỏ
+                var hs = TextRenderer.MeasureText(it.Text, fK, new Size(w, 0), Wrap);
+                if (g != null) TextRenderer.DrawText(g, it.Text, fK, new Rectangle(Pad, y + 4, w, hs.Height), Theme.Text, Wrap);
+                y += hs.Height + 8;
                 continue;
             }
             int x = Pad, tw;
@@ -392,6 +534,7 @@ class GuideView : FControl
     int MaxScroll { get { return Math.Max(0, contentH - Height); } }
     public void End() { contentH = DoLayout(null); ScrollTo(MaxScroll); }
     void ScrollTo(int v) { scroll = Math.Max(0, Math.Min(MaxScroll, v)); Invalidate(); }
+    public void Wheel(int delta) { ScrollTo(scroll - delta / 2); }
     Rectangle Thumb()
     {
         if (contentH <= Height) return Rectangle.Empty;
@@ -412,12 +555,12 @@ class GuideView : FControl
         }
         var th = Thumb();
         if (!th.IsEmpty) {
-            float w = hover || dragY >= 0 ? 6 : 3;
+            float w = WideBar || hover || dragY >= 0 ? 6 : 3;
             Theme.Pill(g, new RectangleF(Width - Bar / 2f - w / 2, th.Y, w, th.Height), Theme.Text3);
         }
     }
     protected override void OnMouseEnter(EventArgs e) { Focus(); base.OnMouseEnter(e); }
-    protected override void OnMouseWheel(MouseEventArgs e) { ScrollTo(scroll - e.Delta / 2); }
+    protected override void OnMouseWheel(MouseEventArgs e) { Wheel(e.Delta); }
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e); Focus();
@@ -465,6 +608,39 @@ class NavPane : Panel
     }
 }
 
+// popup báo có bản mới, kèm tóm tắt nội dung. DialogResult.OK = cập nhật ngay
+class UpdateDialog : Form
+{
+    public UpdateDialog(UpdateInfo u)
+    {
+        const int W = 560, H = 440, M = 24;
+        Text = "AoE Tips Mod";
+        AutoScaleMode = AutoScaleMode.Dpi;
+        ClientSize = new Size(W, H);
+        FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = MinimizeBox = false; ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent; KeyPreview = true;
+        BackColor = Theme.Bg; ForeColor = Theme.Text; Font = Theme.F(10f);
+        Controls.Add(new Label { Text = UI.S("Có bản cập nhật v", "Update available: v") + u.Version, Location = new Point(M - 4, 16), AutoSize = true, Font = Theme.Display(16f), ForeColor = Theme.Text });
+        Controls.Add(new Label { Text = UI.S("Bạn đang dùng v" + Mod.Version + ". Cài đặt của bạn được giữ lại khi cập nhật.", "You have v" + Mod.Version + ". Your settings are kept when updating."),
+            Location = new Point(M - 2, 54), AutoSize = true, Font = Theme.F(9.5f), ForeColor = Theme.Text2 });
+        var v = new GuideView { Bounds = new Rectangle(M, 86, W - M * 2, H - 86 - 70), BackColor = Theme.Bg, WideBar = true };
+        v.Add(0, null, UI.S("Có gì mới", "What's new"));
+        foreach (var n in u.Notes) {
+            if (n[0] == '#') v.Add(4, null, n.Substring(1)); else v.Add(1, null, "   • " + n);
+        }
+        if (u.Notes.Count == 0) v.Add(1, null, UI.S("Bản này KHÔNG kèm mô tả.", "No notes for this version."));
+        Controls.Add(v);
+        var ok = new Btn(UI.S("Cập nhật ngay", "Update now"), true) { Bounds = new Rectangle(W - M - 170, H - 52, 170, 34), Glyph = "\uE896" };
+        var later = new Btn(UI.S("Để sau", "Later"), false) { Bounds = new Rectangle(W - M - 170 - 120, H - 52, 110, 34) };
+        ok.Click += delegate { DialogResult = DialogResult.OK; };
+        later.Click += delegate { DialogResult = DialogResult.Cancel; };
+        Controls.Add(ok); Controls.Add(later);
+        KeyDown += (o, e) => { if (e.KeyCode == Keys.Escape) DialogResult = DialogResult.Cancel; else if (e.KeyCode == Keys.Enter) DialogResult = DialogResult.OK; };
+        MouseWheel += (o, e) => v.Wheel(e.Delta);   // lăn chuột ngoài khung nội dung cũng cuộn
+        HandleCreated += delegate { Theme.Window(Handle); };
+    }
+}
+
 class MainForm : Form
 {
     TextField txtDir;
@@ -477,7 +653,7 @@ class MainForm : Form
     StatsPage pageStats;
     Switch tUpdate;
     NavPane navPane;
-    string updateUrl;
+    UpdateInfo update; bool updating, asking;
     const int FW = 1100, FH = 660, NW = 220, P = 24;
 
     public string GameDir { get { return txtDir.Box.Text.Trim(); } }
@@ -509,10 +685,9 @@ class MainForm : Form
         btnPlay.Click += delegate { StartGame(); };
         np.Controls.Add(btnPlay);
         btnUpdate = new Btn("", true) { Bounds = new Rectangle(12, FH - 128, NW - 24, 34), Glyph = "\uE896", Visible = false };
-        btnUpdate.Click += delegate { if (updateUrl != null) try { Process.Start(updateUrl); } catch { } };
+        btnUpdate.Click += delegate { if (update != null && !updating) AskUpdate(update); };
         np.Controls.Add(btnUpdate);
         np.Resize += delegate { LayoutNavBottom(); };
-        btnUpdate.VisibleChanged += delegate { LayoutNavBottom(); };
         var seg = new Segmented(new[] { "Tiếng Việt", "English" }, UI.En ? 1 : 0, NW - 24) { Location = new Point(12, FH - 54), Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
         seg.Picked += i => { UI.En = i == 1; Prefs.Save(); Program.Restart = true; Close(); };
         np.Controls.Add(seg);
@@ -570,41 +745,94 @@ class MainForm : Form
     {
         Page = i;
         for (int k = 0; k < 5; k++) { nav[k].Selected = k == i; nav[k].Invalidate(); }
+        LayoutNavBottom();
         pageInstall.Visible = i == 0; pageSettings.Visible = i == 1 || i == 2; pageStats.Visible = i == 3; pageGuide.Visible = i == 4;
         if (i == 3) pageStats.Reload();
         if (i == 1 || i == 2) { pageSettings.SetMode(i - 1); pageSettings.Reload(false); }
     }
 
-    // nút tải bản mới nằm ngay trên nút ngôn ngữ (cố định ở đáy cột trái)
+    // nút cập nhật nằm ngay trên nút ngôn ngữ (cố định ở đáy cột trái)
     void LayoutNavBottom()
     {
         if (navPane == null) return;
         btnUpdate.Top = navPane.Height - 86 - btnUpdate.Height;
+        // ở trang Cài mod, khi mod đã cài thì nút chính đã là nút Cập nhật: KHÔNG hiện thêm nút này
+        btnUpdate.Visible = update != null && !(Page == 0 && txtDir != null && Mod.IsInstalled(GameDir));
     }
 
     // kiểm tra bản mới trên GitHub (chạy nền, lỗi mạng thì im lặng trừ khi người dùng bấm kiểm tra)
     void StartUpdateCheck(bool manual)
     {
         ThreadPool.QueueUserWorkItem(delegate {
-            string[] r = null; bool fail = false;
+            UpdateInfo r = null; bool fail = false;
             try { r = Mod.CheckUpdate(); } catch { fail = true; }
+            try { BeginInvoke((Action)delegate { 
+                if (updating || asking) return;
+                ShowUpdate(r, fail, manual);
+                if (r != null) AskUpdate(r);
+            }); } catch { }
+        });
+    }
+
+    void AskUpdate(UpdateInfo r)
+    {
+        asking = true;
+        bool yes;
+        try { using (var d = new UpdateDialog(r)) yes = d.ShowDialog(this) == DialogResult.OK; } finally { asking = false; }
+        if (yes) StartUpdate();
+    }
+
+    public void ShowUpdate(UpdateInfo r, bool fail, bool manual)
+    {
+        if (r != null) {
+            update = r;
+            btnUpdate.Text = UI.S("Cập nhật lên v", "Update to v") + r.Version;
+            Refresh2();
+        }
+        if (r != null)
+            lblMsg.Show(0, UI.S("Có bản mới v" + r.Version + " (bạn đang dùng v" + Mod.Version + "). Bấm \"Cập nhật lên v" + r.Version + "\" để xem nội dung và cập nhật.",
+                                "Version v" + r.Version + " is available (you have v" + Mod.Version + "). Click \"Update to v" + r.Version + "\" to see what is new and update."));
+        else if (manual)
+            lblMsg.Show(fail ? 3 : 1, fail ? UI.S("KHÔNG kiểm tra được bản mới (KHÔNG mạng?).", "Could not check for updates (offline?).")
+                : UI.S("Bạn đang dùng bản mới nhất (v" + Mod.Version + ").", "You have the latest version (v" + Mod.Version + ")."));
+        Reflow();
+    }
+
+    // tải bản mới, mở nó rồi đóng cửa sổ này; bản mới tự cài mod (xem AfterUpdate)
+    void StartUpdate()
+    {
+        var u = update;
+        if (u == null || updating) return;
+        if (u.Url == null) { try { Process.Start(u.Page); } catch { } return; }   // bản phát hành KHÔNG kèm file cài
+        updating = true; btnUpdate.Enabled = false; btnInstall.Enabled = btnUninstall.Enabled = false;
+        btnInstall.Text = btnUpdate.Text = UI.S("Đang tải...", "Downloading...");
+        string dir = Path.GetDirectoryName(Application.ExecutablePath), game = GameDir;
+        ThreadPool.QueueUserWorkItem(delegate {
+            string err = null;
+            try {
+                string path = Mod.Download(u, dir, pc => {
+                    try { BeginInvoke((Action)delegate { btnInstall.Text = btnUpdate.Text = UI.S("Đang tải ", "Downloading ") + pc + "%"; btnInstall.Invalidate(); btnUpdate.Invalidate(); }); } catch { }
+                });
+                if (IsDisposed) return;   // đã đóng cửa sổ trong lúc tải
+                Mod.StartUpdated(u, path, game);
+            } catch (Exception ex) { err = ex.Message; }
             try {
                 BeginInvoke((Action)delegate {
-                    if (r != null) {
-                        updateUrl = r[1];
-                        btnUpdate.Text = UI.S("Tải bản mới v", "Get version v") + r[0];
-                        btnUpdate.Visible = true;
-                    }
-                    if (manual) {
-                        lblMsg.Show(fail ? 3 : r != null ? 2 : 1,
-                            fail ? UI.S("KHÔNG kiểm tra được bản mới (KHÔNG mạng?).", "Could not check for updates (offline?).")
-                            : r != null ? UI.S("Có bản mới v" + r[0] + ". Bấm nút \"Tải bản mới\" ở cột bên trái.", "Version v" + r[0] + " is available. Click \"Get version\" on the left.")
-                            : UI.S("Bạn đang dùng bản mới nhất (v" + Mod.Version + ").", "You have the latest version (v" + Mod.Version + ")."));
-                        Reflow();
-                    }
+                    if (err == null) { Close(); return; }
+                    updating = false; btnUpdate.Enabled = true;
+                    Refresh2(); ShowUpdate(u, false, false); ShowPageNo(0);
+                    lblMsg.Show(3, UI.S("KHÔNG cập nhật được: ", "Could not update: ") + err);
+                    Reflow();
                 });
             } catch { }
         });
+    }
+
+    // vừa được bản cũ mở lên sau khi cập nhật: cài mod luôn nếu trước đó đã cài
+    public void AfterUpdate()
+    {
+        if (Mod.IsInstalled(GameDir)) Run(true);
+        else { lblMsg.Show(1, UI.S("Đã cập nhật bộ cài lên v" + Mod.Version + ". Bấm Cài đặt để cài mod.", "The installer is now v" + Mod.Version + ". Click Install to install the mod.")); Reflow(); }
     }
 
     // nội dung tips cho khung xem trước: ưu tiên file trong thư mục game (có thể đã được sửa)
@@ -636,7 +864,7 @@ class MainForm : Form
         // trạng thái + nút cài/gỡ
         var acts = new Panel { Size = new Size(316, 34) };
         btnInstall = new Btn("", true) { Bounds = new Rectangle(0, 0, 196, 34), BackColor = Theme.Card };
-        btnInstall.Click += delegate { Run(true); };
+        btnInstall.Click += delegate { if (update != null && Mod.IsInstalled(GameDir)) AskUpdate(update); else Run(true); };
         btnUninstall = new Btn(UI.S("Gỡ mod", "Uninstall"), false) { Bounds = new Rectangle(206, 0, 110, 34), BackColor = Theme.Card };
         btnUninstall.Click += delegate { Run(false); };
         acts.Controls.Add(btnInstall); acts.Controls.Add(btnUninstall);
@@ -708,11 +936,11 @@ class MainForm : Form
         T("   1. Ở trang Cài mod, kiểm tra ô Thư mục game. Bộ cài đã tự tìm thư mục game.", "   1. On the Install page, check the Game folder box. The installer looks for it by itself.");
         T("       Nếu ô trống hoặc sai, bấm \"Chọn...\" và chọn thư mục AoE-HD (có file EMPIRESX.EXE).", "       If it is empty or wrong, click \"Browse...\" and pick the AoE-HD folder (with EMPIRESX.EXE).");
         T("       Mặc định thường là C:\\Program Files\\XArena\\Game\\AoE-HD", "       It is usually C:\\Program Files\\XArena\\Game\\AoE-HD");
-        T("   2. Bấm Cài mod. Khi thẻ trạng thái báo \"Mod đã được cài\" là xong.", "   2. Click Install mod. When the status card says \"The mod is installed\", you are done.");
+        T("   2. Bấm Cài đặt. Khi thẻ trạng thái báo \"Mod đã được cài\" là xong.", "   2. Click Install. When the status card says \"The mod is installed\", you are done.");
         T("   3. Nếu game đang mở, hãy thoát rồi mở lại game.", "   3. If the game is running, close it and start it again.");
         T("   4. (Tuỳ chọn) Chỉnh ở trang Tùy chỉnh và Tính năng rồi bấm Lưu cài đặt.", "   4. (Optional) Adjust the Appearance and Features pages, then click Save settings.");
         T("Mẹo: chép file cài này vào thư mục game rồi chạy, bộ cài sẽ nhận đúng thư mục ngay.", "Tip: copy this installer into the game folder and run it there; it picks the right folder at once.");
-        T("Có bản mod mới thì chỉ cần chạy bản mới và bấm Cài mod, KHÔNG cần gỡ bản cũ. Cài đặt của bạn được giữ lại.", "For a new version, just run it and click Install mod; no need to uninstall first. Your settings are kept.");
+        T("Khi có bản mới, nút này thành Cập nhật: bấm là xong, KHÔNG cần gỡ bản cũ. Cài đặt của bạn được giữ lại.", "When there is a new version, this button becomes Update: just click it, no need to uninstall first. Your settings are kept.");
         Gap();
         H("Phím tắt trong trận (mặc định, đổi được ở trang Tính năng)", "In-match hotkeys (defaults, change them on the Features page)");
         K("F7", "Ẩn / hiện tips", "Show / hide the tips");
@@ -729,7 +957,7 @@ class MainForm : Form
         K2("Hiển thị", "Display", "Góc màn hình; tự ẩn sau N phút; ẩn/hiện dòng mạnh/yếu, nâng cấp; tự bật F4/F11", "Screen corner; auto-hide after N minutes; strengths/weaknesses and upgrade lines; auto F4/F11");
         Gap();
         H("Trang Tính năng (mỗi tính năng đều bật/tắt được)", "Features page (each one can be turned on or off)");
-        K2("Luật D3KT", "D3KT rules", "Bật: hướng dẫn theo luật Đời 3 KHÔNG Thành. Tắt: luật tự do (có thành, chòi)", "On: guide for D3KT rules. Off: open rules (walls, towers allowed)");
+        K2("Luật D3KT", "D3KT rules", "Bật: hướng dẫn theo luật Đời 3 KHÔNG Thành, tự đặt trận offline (Hill Country, Conquest, Default, dân 200). Tắt: luật tự do (có thành, chòi)", "On: guide for D3KT rules, and offline game setup (Hill Country, Conquest, Default, 200 pop). Off: open rules (walls, towers allowed)");
         K2("Theo đời", "By age", "Chỉ hiện mục của đời bạn đang ở", "Show only the section for the age you are in");
         K2("Nâng cấp", "Upgrades", "Nâng cấp đã nghiên cứu tự biến mất khỏi danh sách", "Researched upgrades drop off the list");
         K2("Đối thủ", "Enemies", "Dân tộc của đối thủ và cách đánh với họ", "Enemy civilizations and how to beat them");
@@ -751,8 +979,8 @@ class MainForm : Form
         T("Lọc theo dân tộc, luật và số trận; bấm một trận trong bảng để xem chi tiết.", "Filter by civilization, rules and number of matches; click a match in the table for details.");
         Gap();
         H("Bản mới", "Updates");
-        T("Bộ cài tự hỏi GitHub xem có bản mới KHÔNG (tắt được ở trang Cài mod). Có bản mới thì nút \"Tải bản mới\" hiện ở cột bên trái.",
-          "The installer asks GitHub whether a new version exists (you can turn this off on the Install page). If there is one, a \"Get version\" button appears on the left.");
+        T("Bộ cài tự hỏi GitHub xem có bản mới KHÔNG (tắt được ở trang Cài mod). Có bản mới thì hiện thông báo kèm tóm tắt nội dung: bấm \"Cập nhật ngay\" là tự tải và cài, KHÔNG cần vào GitHub. Chọn \"Để sau\" thì nút Cập nhật vẫn còn ở trang Cài mod. Cập nhật xong thì thoát và mở lại game.",
+          "The installer asks GitHub whether a new version exists (you can turn this off on the Install page). If there is one, a popup shows what is new: click \"Update now\" to download and install it, no need to visit GitHub. If you choose \"Later\", the Update button stays on the Install page. Restart the game afterwards.");
         Gap();
         H("Gỡ mod", "Uninstall");
         T("Thoát game, mở bộ cài này và bấm \"Gỡ mod\". Game sẽ trở về như trước khi cài mod.", "Close the game, open this installer and click \"Uninstall\". The game goes back to how it was.");
@@ -796,23 +1024,32 @@ class MainForm : Form
     {
         string d = GameDir;
         bool ok = Mod.IsGameDir(d);
-        bool inst = ok && Mod.IsInstalled(d);
+        bool inst = ok && Mod.IsInstalled(d), cur = inst && Mod.IsCurrent(d);
         if (!ok) {
             rowStatus.Glyph = "\uEB90"; rowStatus.GlyphColor = Theme.Error;
             rowStatus.SetText(d.Length == 0 ? UI.S("Chưa chọn thư mục game", "No game folder chosen") : UI.S("KHÔNG phải thư mục game", "This is not the game folder"),
                 UI.S("Chọn thư mục AoE-HD ở bên dưới.", "Pick the AoE-HD folder below."));
         } else if (inst) {
             rowStatus.Glyph = "\uEC61"; rowStatus.GlyphColor = Theme.Success;
+            string nv = update != null ? update.Version : cur ? null : Mod.Version;   // bản có thể cập nhật lên
             rowStatus.SetText(UI.S("Mod đã được cài", "The mod is installed"),
-                UI.S("Cài lại để cập nhật lên v", "Reinstall to update to v") + Mod.Version + UI.S(". Cài đặt của bạn được giữ lại.", ". Your settings are kept."));
+                nv == null ? UI.S("Phiên bản v", "Version v") + Mod.Version + "."
+                : UI.S("Có bản mới v" + nv + ". Cài đặt của bạn được giữ lại khi cập nhật.", "Version v" + nv + " is available. Your settings are kept when updating."));
         } else {
             rowStatus.Glyph = "\uE896"; rowStatus.GlyphColor = Theme.Accent;
             rowStatus.SetText(UI.S("Đã tìm thấy game, chưa cài mod", "Game found, mod not installed"),
                 UI.S("Có thể cài khi game đang mở; mod chạy từ lần mở game tiếp theo.", "You can install while the game runs; the mod starts the next time the game opens."));
         }
-        btnInstall.Enabled = ok;
-        btnInstall.Text = inst ? UI.S("Cài lại / cập nhật", "Reinstall / update") : UI.S("Cài mod", "Install mod");
-        btnUninstall.Enabled = inst;
+        // nút chính: chưa cài = Cài đặt; có bản mới (trên GitHub, hoặc bộ cài này mới hơn mod trong game) = Cập nhật; còn lại = Đã cài đặt
+        if (!updating) {
+            btnInstall.Enabled = ok && (!inst || !cur || update != null);
+            btnInstall.Text = !inst ? UI.S("Cài đặt", "Install")
+                : update != null ? UI.S("Cập nhật lên v", "Update to v") + update.Version
+                : !cur ? UI.S("Cập nhật", "Update") : UI.S("Đã cài đặt", "Installed");
+            btnInstall.Invalidate();
+            btnUninstall.Enabled = inst;
+        }
+        LayoutNavBottom();
         rowOpen.Enabled = ok; rowEdit.Enabled = inst; rowLog.Enabled = ok; btnPlay.Enabled = ok;
         if (installHost != null) Reflow();
     }
@@ -838,7 +1075,7 @@ class MainForm : Form
             Process.Start(new ProcessStartInfo(Path.Combine(d, "EMPIRESX.EXE")) { WorkingDirectory = d, UseShellExecute = true });
             if (!Mod.IsInstalled(d)) {
                 ShowPageNo(0);
-                lblMsg.Show(2, UI.S("Đang mở game. Mod chưa được cài nên KHÔNG có tips: bấm Cài mod trước.", "Starting the game. The mod is not installed, so there are no tips: click Install mod first."));
+                lblMsg.Show(2, UI.S("Đang mở game. Mod chưa được cài nên KHÔNG có tips: bấm Cài đặt trước.", "Starting the game. The mod is not installed, so there are no tips: click Install first."));
                 Reflow();
             }
         } catch (Exception ex) {

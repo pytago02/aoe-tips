@@ -57,7 +57,7 @@ class Cfg
     public int Corner = 1, Font = 0, Bold = 0, Outline = 1, Level = 1, Visible = 1, Width = 36,
                MarginX = 8, MarginY = 0, AutoHide = 0, ShowTraits = 1, ShowUpg = 1, AutoF4 = 1, AutoF11 = 1;
     // tính năng v1.2
-    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, MapTips = 1, FixRClick = 1, Lang = 0, D3kt = 1, Stats = 1, StatsOverlay = 1,
+    public int OnlyAge = 1, EnemyInfo = 1, HideDone = 1, MapTips = 1, FixRClick = 1, BlockF1 = 1, Lang = 0, D3kt = 1, Stats = 1, StatsOverlay = 1,
                KeyHome = 6, KeyToggle = 7, KeyCiv = 8, KeyCorner = 9;
     public string FontName = "Arial";
     public Color CTitle = Color.FromArgb(255, 220, 80), CTrait = Color.FromArgb(120, 210, 255),
@@ -141,6 +141,7 @@ class Cfg
                 case "hide_done_upgrades": c.HideDone = n != 0 ? 1 : 0; break;
                 case "map_tips": c.MapTips = n != 0 ? 1 : 0; break;
                 case "fix_rclick": c.FixRClick = n != 0 ? 1 : 0; break;
+                case "block_f1": c.BlockF1 = n != 0 ? 1 : 0; break;
                 case "d3kt": c.D3kt = n != 0 ? 1 : 0; break;
                 case "stats": c.Stats = n != 0 ? 1 : 0; break;
                 case "stats_overlay": c.StatsOverlay = n != 0 ? 1 : 0; break;
@@ -168,7 +169,7 @@ class Cfg
         W("only_current_age", OnlyAge); W("enemy_info", EnemyInfo); W("hide_done_upgrades", HideDone); W("map_tips", MapTips);
         W("lang", Lang == 1 ? "en" : "vi");
         W("key_home", "F" + KeyHome); W("key_toggle", "F" + KeyToggle); W("key_civ", "F" + KeyCiv); W("key_corner", "F" + KeyCorner);
-        W("fix_rclick", FixRClick); W("d3kt", D3kt); W("stats", Stats); W("stats_overlay", StatsOverlay);
+        W("fix_rclick", FixRClick); W("block_f1", BlockF1); W("d3kt", D3kt); W("stats", Stats); W("stats_overlay", StatsOverlay);
         File.WriteAllText(Path.Combine(gameDir, "aoe_tips.ini"), sb.ToString(), new UTF8Encoding(false));
     }
 
@@ -551,7 +552,7 @@ class SettingsPage : Panel
     bool winAspect, aspectLoaded;
     Switch tAspect;
     DropDown[] cbKey = new DropDown[4];
-    Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick, tStats, tStatsOv;
+    Switch tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick, tF1, tStats, tStatsOv;
     Swatch[] sw = new Swatch[5];
     PreviewBox preview;
     InfoBar msg;
@@ -619,7 +620,7 @@ class SettingsPage : Panel
         Controls.Add(feat);
         feat.Add(new Section(UI.S("Trong trận", "In the match"), W), 0);
         tD3kt = new Switch(); feat.Add(new Row(W, "\uE8A5", UI.S("Hướng dẫn theo luật D3KT", "Guide for D3KT rules"),
-            UI.S("Bật: luật Đời 3 KHÔNG Thành (KHÔNG thành, chòi). Tắt: luật tự do", "On: D3KT rules (NO walls, NO towers). Off: open rules"), tD3kt), 6);
+            UI.S("Bật: KHÔNG thành, chòi; tự đặt trận offline theo luật. Tắt: luật tự do", "On: NO walls, NO towers; sets up offline games. Off: open rules"), tD3kt), 6);
         tOnlyAge = new Switch(); feat.Add(new Row(W, "\uE81C", UI.S("Chỉ hiện đời hiện tại", "Show only the current age"),
             UI.S("Đang Đời 3 thì chỉ hiện mục Đời 3; chưa tới thì hiện mục sắp tới", "In Age 3 only the Age 3 section shows; before that, the next one"), tOnlyAge), 4);
         tHideDone = new Switch(); feat.Add(new Row(W, "\uE73E", UI.S("Ẩn nâng cấp đã làm", "Hide researched upgrades"),
@@ -638,6 +639,8 @@ class SettingsPage : Panel
         feat.Add(new Section(UI.S("Sửa lỗi game", "Game fixes"), W), 18);
         tRClick = new Switch(); feat.Add(new Row(W, "\uE962", UI.S("Sửa lỗi mất click chuột phải", "Fix missed right-clicks"),
             UI.S("Click nhanh hoặc vừa rê chuột vừa click (đi quân, cắm cờ) KHÔNG còn mất lệnh", "Fast clicks or clicks while moving the mouse (move, rally point) no longer get dropped"), tRClick), 6);
+        tF1 = new Switch(); feat.Add(new Row(W, "\uE897", UI.S("Tắt phím F1 (trợ giúp của game)", "Disable F1 (the game's help)"),
+            UI.S("Bấm nhầm F1 KHÔNG còn mở bảng hướng dẫn của game", "Pressing F1 by accident no longer opens the game's help"), tF1), 4);
 
         feat.Add(new Section(UI.S("Ngôn ngữ", "Language"), W), 18);
         cbLang = new DropDown(140); feat.Add(new Row(W, "\uE8C1", UI.S("Ngôn ngữ của tips", "Tips language"), null, cbLang), 6);
@@ -699,7 +702,7 @@ class SettingsPage : Panel
         EventHandler ch = delegate { if (!loading) Read(); };
         foreach (var c in new[] { cbFont, cbSize, cbCorner, cbHide, cbWidth, cbLang }) c.SelectedIndexChanged += ch;
         foreach (var c in cbKey) c.SelectedIndexChanged += ch;
-        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick, tStats, tStatsOv }) t.Changed += ch;
+        foreach (var t in new[] { tBold, tOutline, tTraits, tUpg, tF4, tF11, tD3kt, tOnlyAge, tHideDone, tEnemy, tMap, tRClick, tF1, tStats, tStatsOv }) t.Changed += ch;
         foreach (var s in sw) s.Changed += delegate { if (!loading) { Read(); loading = true; cbPalette.SelectedIndex = PalIndex(); loading = false; } };
         cbPalette.SelectedIndexChanged += delegate {
             if (loading || cbPalette.SelectedIndex >= Cfg.PaletteName.Length) return;
@@ -778,7 +781,7 @@ class SettingsPage : Panel
         sw[0].Color = cfg.CTitle; sw[1].Color = cfg.CTrait; sw[2].Color = cfg.CHead; sw[3].Color = cfg.CUnit; sw[4].Color = cfg.CText;
         cbPalette.SelectedIndex = PalIndex();
         tD3kt.On = cfg.D3kt != 0;
-        tOnlyAge.On = cfg.OnlyAge != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0; tRClick.On = cfg.FixRClick != 0;
+        tOnlyAge.On = cfg.OnlyAge != 0; tHideDone.On = cfg.HideDone != 0; tEnemy.On = cfg.EnemyInfo != 0; tMap.On = cfg.MapTips != 0; tRClick.On = cfg.FixRClick != 0; tF1.On = cfg.BlockF1 != 0;
         tStats.On = cfg.Stats != 0; tStatsOv.On = cfg.StatsOverlay != 0;
         cbLang.SelectedIndex = cfg.Lang;
         cbWin.SelectedIndex = winMode; tAspect.On = winAspect;
@@ -800,7 +803,7 @@ class SettingsPage : Panel
         cfg.AutoF4 = tF4.On ? 1 : 0; cfg.AutoF11 = tF11.On ? 1 : 0;
         cfg.CTitle = sw[0].Color; cfg.CTrait = sw[1].Color; cfg.CHead = sw[2].Color; cfg.CUnit = sw[3].Color; cfg.CText = sw[4].Color;
         cfg.D3kt = tD3kt.On ? 1 : 0;
-        cfg.OnlyAge = tOnlyAge.On ? 1 : 0; cfg.HideDone = tHideDone.On ? 1 : 0; cfg.EnemyInfo = tEnemy.On ? 1 : 0; cfg.MapTips = tMap.On ? 1 : 0; cfg.FixRClick = tRClick.On ? 1 : 0;
+        cfg.OnlyAge = tOnlyAge.On ? 1 : 0; cfg.HideDone = tHideDone.On ? 1 : 0; cfg.EnemyInfo = tEnemy.On ? 1 : 0; cfg.MapTips = tMap.On ? 1 : 0; cfg.FixRClick = tRClick.On ? 1 : 0; cfg.BlockF1 = tF1.On ? 1 : 0;
         cfg.Stats = tStats.On ? 1 : 0; cfg.StatsOverlay = tStatsOv.On ? 1 : 0;
         cfg.Lang = Math.Max(0, cbLang.SelectedIndex);
         cfg.KeyHome = Cfg.KeyOpts[Math.Max(0, cbKey[0].SelectedIndex)]; cfg.KeyToggle = Cfg.KeyOpts[Math.Max(0, cbKey[1].SelectedIndex)];

@@ -28,7 +28,7 @@ Tips chỉ hiện trong trận.
 1. Chạy `AoE-Tips-Mod-Setup-v1.5.2.exe`, rồi chọn **Yes** khi Windows hỏi quyền Administrator.
    Nếu SmartScreen chặn, bấm **More info**, rồi **Run anyway** (file chưa có chữ ký số).
 2. Kiểm tra ô *Thư mục game*. Bộ cài tự tìm thư mục (qua registry, game đang chạy và các đường dẫn XArena thường gặp); nếu sai, bấm **Chọn...** và chọn thư mục AoE-HD (thư mục có `EMPIRESX.EXE`). Chọn nhầm thư mục `data`, `XArena` hay file `EMPIRESX.EXE` cũng được, bộ cài tự chuyển về đúng thư mục game.
-3. Bấm **CÀI MOD**, rồi bấm **Mở game** ở cột trái (hoặc mở game như bình thường) và vào trận.
+3. Bấm **Cài đặt** (đã cài bản cũ thì nút này là **Cập nhật**), rồi bấm **Mở game** ở cột trái (hoặc mở game như bình thường) và vào trận.
 
 Muốn gỡ mod: thoát game, chạy lại bộ cài và bấm **Gỡ mod**.
 
@@ -60,11 +60,12 @@ Trang **Tính năng** (mỗi mục đều bật/tắt được):
 | Thông tin đối thủ | Tên, dân tộc của từng đối thủ và cách đánh với dân đó |
 | Mẹo bản đồ nước | Mục "Bản đồ nước" chỉ hiện khi bản đồ có nhiều nước |
 | Sửa lỗi mất click chuột phải | Click phải nhanh hoặc vừa rê chuột vừa click vẫn ra lệnh đủ (xem [Sửa lỗi click chuột phải](#sửa-lỗi-click-chuột-phải)) |
-| Luật D3KT | Bật: hướng dẫn theo luật Đời 3 KHÔNG Thành (mặc định). Tắt: hướng dẫn theo luật tự do |
+| Tắt phím F1 | Bấm nhầm F1 KHÔNG còn mở bảng trợ giúp của game (mặc định bật; `block_f1=0` để dùng lại F1) |
+| Luật D3KT | Bật: hướng dẫn theo luật Đời 3 KHÔNG Thành (mặc định), và tự đặt trận **chơi offline** theo luật mỗi khi mở màn hình lập trận: Hill Country, Conquest, tài nguyên và đời bắt đầu Default, dân số 200 (game gốc là 250), KHÔNG lộ bản đồ, KHÔNG full công nghệ (vẫn chỉnh lại được; cỡ bản đồ để nguyên). Phòng chơi mạng XArena, Death Match và màn dựng sẵn thì mod KHÔNG đụng vào. Tắt: hướng dẫn theo luật tự do, game tự đặt như cũ |
 | Ngôn ngữ của tips | Tiếng Việt hoặc English |
 | Phím tắt | Chọn phím cho từng việc trong F1, F2, F6–F9, F12 |
 
-Trang **Cài mod** còn có các nút mở thư mục game, sửa nội dung tips bằng Notepad, xem log của mod và kiểm tra bản mới. Bộ cài tự hỏi GitHub khi mở xem có bản mới KHÔNG (tắt được). Ô **Tiếng Việt | English** ở góc dưới bên trái đổi ngôn ngữ giao diện.
+Trang **Cài mod** còn có các nút mở thư mục game, sửa nội dung tips bằng Notepad, xem log của mod và kiểm tra bản mới. Bộ cài tự hỏi GitHub khi mở xem có bản mới KHÔNG (tắt được). Có bản mới thì hiện popup tóm tắt nội dung mới (lấy từ mô tả bản phát hành trên GitHub); bấm **Cập nhật ngay** là bộ cài tự tải bản mới, đối chiếu mã SHA-256 do GitHub công bố, mở bản mới và cài mod, giữ lại cài đặt của bạn (có từ v1.5.3). Ô **Tiếng Việt | English** ở góc dưới bên trái đổi ngôn ngữ giao diện.
 
 ## Phím tắt trong trận (mặc định, đổi được ở trang Tính năng)
 

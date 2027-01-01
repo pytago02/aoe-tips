@@ -17,6 +17,7 @@ class MatchRec
     public string Path;
     public DateTime Start;
     public int Civ, Map = -1, D3kt = 1, Players, Duration;
+    public int PopCap = 200;                                  // giới hạn dân của trận (ô thuộc tính 32 trong [raw])
     public string Player = "", Result = "unknown";
     public int[] Age = { -1, -1, -1, -1, -1 };              // giây lên xong đời 2..4
     public List<KeyValuePair<int, string>> Enemies = new List<KeyValuePair<int, string>>();
@@ -82,6 +83,10 @@ class MatchRec
                 var v = new float[p.Length - 1];
                 for (int i = 1; i < p.Length; i++) float.TryParse(p[i], NumberStyles.Float, inv, out v[i - 1]);
                 ts.Add(t); rows.Add(v);
+            } else if (sec == "[raw]") {
+                var p = l.Split(',');   // t, rồi ô 0..47
+                float cap;
+                if (p.Length > 33 && float.TryParse(p[33], NumberStyles.Float, inv, out cap) && cap > 0) m.PopCap = (int)cap;
             }
         }
         m.T = ts.ToArray();
@@ -101,7 +106,7 @@ class MatchRec
     }
     public int MaxPop { get { return Pop.Length == 0 ? 0 : (int)Pop.Max(); } }
     public int KillCount { get { return Kills.Length == 0 ? 0 : (int)Kills[Kills.Length - 1]; } }
-    public bool Housed(int i) { return Room[i] <= 0 && Pop[i] > 0 && Pop[i] < Stats.PopCap; }
+    public bool Housed(int i) { return Room[i] <= 0 && Pop[i] > 0 && Pop[i] < PopCap; }
 }
 
 // một nhận xét: tốt / cần cải thiện
@@ -112,7 +117,6 @@ class Finding
 
 static class Stats
 {
-    public const int PopCap = 50;
     // mục tiêu lên đời (giây), theo luật: [luật D3KT? 1 : 0][đời]
     public static readonly int[][] Target = {
         new[] { 0, 0, 9 * 60 + 30, 17 * 60, 28 * 60 },   // luật tự do
@@ -121,8 +125,8 @@ static class Stats
     // tên dân tộc giữ nguyên tiếng Anh như trong game, KHÔNG dịch
     static readonly string[] CivNames = { "?", "Egyptian", "Greek", "Babylonian", "Assyrian", "Minoan", "Hittite", "Phoenician", "Sumerian",
         "Persian", "Shang", "Yamato", "Choson", "Roman", "Carthaginian", "Palmyran", "Macedonian" };
-    static readonly string[] MapNames = { "Small Islands", "Large Islands", "Coastal", "Continental", "Hill Country", "Inland",
-        "Mediterranean", "Highland", "Narrows" };
+    static readonly string[] MapNames = { "Small Islands", "Large Islands", "Coastal", "Inland", "Highland", "Continental",
+        "Mediterranean", "Hill Country", "Narrows" };
 
     public static string Civ(int id) { return id >= 1 && id < CivNames.Length ? CivNames[id] : "?"; }
     public static int CivCount { get { return CivNames.Length - 1; } }
@@ -267,7 +271,7 @@ static class Stats
         // 6. dân tối đa
         if (m.Duration > 900) {
             int mp = m.MaxPop;
-            if (mp >= PopCap - 2) f.Add(new Finding { Good = true, Title = UI.S("Đạt dân tối đa " + mp, "Reached max population " + mp), Detail = UI.S("Dùng hết giới hạn dân.", "You used the full population cap."), Weight = 4 });
+            if (mp >= m.PopCap - 2) f.Add(new Finding { Good = true, Title = UI.S("Đạt dân tối đa " + mp, "Reached max population " + mp), Detail = UI.S("Dùng hết giới hạn dân.", "You used the full population cap."), Weight = 4 });
             else if (mp > 0 && mp < 35) f.Add(new Finding { Title = UI.S("Dân tối đa chỉ " + mp, "Peak population only " + mp),
                 Detail = UI.S("Trận dài " + Time(m.Duration) + " nhưng dân KHÔNG vượt " + mp + ". Ra thêm dân và quân.", "The match lasted " + Time(m.Duration) + " but you never passed " + mp + " population."), Weight = 18 });
         }
@@ -620,7 +624,7 @@ class MatchDetail : CardView
                 cap = UI.S("Đời ", "Age ") + a; val = Stats.Time(t);
                 if (t > 0 && avg > 0) { note = Stats.Diff(t - avg) + UI.S(" so với TB", " vs avg"); nc = t <= avg ? Draw.Good : Draw.Bad; }
                 else if (t > 0) { note = UI.S("mục tiêu ", "target ") + Stats.Time(tg[a]); nc = t <= tg[a] ? Draw.Good : Theme.Text3; }
-            } else if (k == 3) { cap = UI.S("Dân tối đa", "Peak pop"); val = m.MaxPop.ToString(); note = UI.S("giới hạn ", "cap ") + Stats.PopCap; }
+            } else if (k == 3) { cap = UI.S("Dân tối đa", "Peak pop"); val = m.MaxPop.ToString(); note = UI.S("giới hạn ", "cap ") + m.PopCap; }
             else { cap = UI.S("Giết được", "Kills"); val = m.KillCount.ToString(); note = UI.S("quân + nhà", "units + buildings"); }
             Draw.Text(g, cap, Theme.F(8.5f), new Rectangle(r.X + 12, r.Y + 6, tw - 16, 16), Theme.Text2, Draw.L);
             Draw.Text(g, val, Theme.F(14f, true), new Rectangle(r.X + 11, r.Y + 21, tw - 16, 24), Theme.Text, Draw.L);
@@ -636,8 +640,8 @@ class MatchDetail : CardView
         using (var p = new Pen(Theme.Accent, 2f)) g.DrawLine(p, leg.X, leg.Y + 11, leg.X + 16, leg.Y + 11);
         Draw.Text(g, UI.S("dân", "population"), Theme.F(8.5f), new Rectangle(leg.X + 22, leg.Y, 90, 22), Theme.Text2, Draw.L);
         var pp = new Rectangle(Pad + 40, y0 + 30, w - 48, PopH - 52);
-        float pmax = Math.Max(Stats.PopCap, m.Pop.Length > 0 ? m.Pop.Max() : 0);
-        PlotFrame(g, pp, pmax, 10);
+        float pmax = Math.Max(50, (float)Math.Ceiling(m.MaxPop / 25f) * 25);
+        PlotFrame(g, pp, pmax, pmax <= 50 ? 10 : pmax <= 125 ? 25 : 50);
         foreach (var s in Stats.HousedSpans(m)) {
             float x1 = TX(pp, s[0]), x2 = Math.Max(TX(pp, s[1]), x1 + 2);
             using (var b = new SolidBrush(Theme.Mix(Draw.Bad, Theme.Card, 0.3f))) g.FillRectangle(b, x1, pp.Y, x2 - x1, pp.Height);
